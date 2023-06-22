@@ -10,4 +10,4 @@
 
 `npm start`
 
-To view, Open the url <http://localhost:8080/>
+To view, Open the url http://localhost:8080/
