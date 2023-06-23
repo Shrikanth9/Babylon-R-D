@@ -1,7 +1,7 @@
 import "@babylonjs/core/Debug/debugLayer";
 import "@babylonjs/inspector";
 import "@babylonjs/loaders/glTF";
-import { Engine, Scene, Vector3, Vector4, HemisphericLight, Mesh, MeshBuilder, ArcRotateCamera, StandardMaterial, Color3, Texture } from "@babylonjs/core";
+import { Animation, Engine, Scene, Vector3, Vector4, HemisphericLight, Mesh, MeshBuilder, ArcRotateCamera, StandardMaterial, Color3, Texture } from "@babylonjs/core";
 import earcut from "earcut"
 class App {
     constructor() {
@@ -118,6 +118,15 @@ class App {
             const wheelMat = new StandardMaterial("wheelMat");
             wheelMat.diffuseTexture = new Texture("https://assets.babylonjs.com/environments/wheel.png");
 
+            //wheel Animation
+            const wheelAnim = new Animation("wheelAnimation", "rotation.y", 30, Animation.ANIMATIONTYPE_FLOAT, Animation.ANIMATIONLOOPMODE_CYCLE)
+
+            const wheelKeys = [];
+    
+            wheelKeys.push({frame : 0, value : 0});
+            wheelKeys.push({frame : 30, value : 2 * Math.PI})
+    
+            wheelAnim.setKeys(wheelKeys)
             
             const wheelRB = MeshBuilder.CreateCylinder("wheelRB", {diameter: 0.125, height: 0.05, faceUV : wheelUV})
             wheelRB.parent = car;
@@ -126,20 +135,51 @@ class App {
             wheelRB.position.y = 0.035;
             wheelRB.material = wheelMat
 
+            wheelRB.animations.push(wheelAnim)
+            scene.beginAnimation(wheelRB, 0, 30, true)
+
             const wheelRF = wheelRB.clone("wheelRF");
             wheelRF.position.x = 0.1;
             wheelRF.material = wheelMat
+
+            wheelRF.animations.push(wheelAnim)
+            scene.beginAnimation(wheelRF, 0, 30, true);
 
             const wheelLB = wheelRB.clone("wheelLB");
             wheelLB.position.y = -0.2 - 0.035;
             wheelLB.material = wheelMat
 
+            wheelLB.animations.push(wheelAnim)
+            scene.beginAnimation(wheelLB, 0, 30 ,true)
+
             const wheelLF = wheelRF.clone("wheelLF");
             wheelLF.position.y = -0.2 - 0.035;
             wheelLF.material = wheelMat
 
+            wheelLF.animations.push(wheelAnim)
+            scene.beginAnimation(wheelLF, 0, 30 ,true)
 
+            const animCar = new Animation("carAnimation", "position.x", 30, Animation.ANIMATIONTYPE_FLOAT, Animation.ANIMATIONLOOPMODE_CYCLE);
+            const carKeys = [];
+
+            carKeys.push({
+                frame: 0,
+                value: -4
+            });
             
+            carKeys.push({
+                frame: 150,
+                value: 4
+            });
+            
+            carKeys.push({
+                frame: 210,
+                value: 4
+            });
+            animCar.setKeys(carKeys);
+
+            car.animations.push(animCar);
+            scene.beginAnimation(car, 0, 210, true)
 
             return car;
         }
@@ -201,8 +241,7 @@ class App {
         }
 
         const car = buildCar();
-        car.rotation.x = -Math.PI / 2
-
+        car.rotation.x = -Math.PI / 2;
 
 
         // hide/show the Inspector
