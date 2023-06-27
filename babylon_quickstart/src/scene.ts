@@ -10,13 +10,15 @@ import {
   Color3,
   Animation,
   Tools,
+  PhysicsImpostor,
+  Mesh,
 } from "@babylonjs/core";
 
 function createCamera(canvas: HTMLCanvasElement, scene: Scene): void {
   const alpha = -Math.PI / 2;
   const beta = Math.PI / 2.5;
   const radius = 20;
-  const target: Vector3 = new Vector3(0, 6, 0);
+  const target: Vector3 = new Vector3(0, 2, 0);
 
   new ArcRotateCamera(
     "Camera",
@@ -126,6 +128,27 @@ export const createPowerMeter = function (scene: Scene) {
   powerMeter.animations.push(powerMeterAnim);
 
   return powerMeter;
+};
+
+export const applyImpulse = (
+  sphere: Mesh,
+  power: number,
+  direction: number
+) => {
+  const impulseDirection = new Vector3(0, 0, 1);
+
+  sphere.physicsImpostor = new PhysicsImpostor(
+    sphere,
+    PhysicsImpostor.SphereImpostor,
+    { mass: 10, restitution: 0.1 },
+    scene
+  );
+
+  sphere.physicsImpostor.applyImpulse(
+    impulseDirection.scale(power),
+    sphere.getAbsolutePosition()
+  );
+  sphere.position.x += direction;
 };
 
 export const canvas = createCanvas();

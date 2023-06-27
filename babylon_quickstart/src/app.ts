@@ -1,41 +1,46 @@
-import {
-  AmmoJSPlugin,
-  Curve3,
-  MeshBuilder,
-  PhysicsImpostor,
-  Vector3,
-} from "@babylonjs/core";
+import { AmmoJSPlugin, Curve3, Vector3 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
-import { scene, engine, createArrow, createPowerMeter } from "./scene";
-import { makeGround } from "./ground";
+import {
+  scene,
+  engine,
+  createArrow,
+  createPowerMeter,
+  applyImpulse,
+} from "./scene";
 import { makeSphere } from "./sphere";
 import { makeCylinder } from "./cylinder";
 import { makePinShape } from "./pinshape";
+import { makePlatform } from "./platform";
+import { createButton } from "./button";
+import { createText } from "./text";
+import { AdvancedDynamicTexture } from "@babylonjs/gui";
+import { text } from "body-parser";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
   const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
   scene.enablePhysics(new Vector3(0, -9.81, 0), physics);
 
-  const ground = makeGround(6, 60);
-  var sphere = makeSphere();
+  const laneLength = 90;
+  const ballSize = 2.2
 
-  sphere.position.y = 1;
-  sphere.position.z = -25;
-  const impulseDirection = new Vector3(0, 0, 1);
+  const platform = makePlatform(laneLength, ballSize);
+  const advancedTextures = [AdvancedDynamicTexture.CreateFullscreenUI("myUI", true, scene)];
 
-  sphere.physicsImpostor = new PhysicsImpostor(
-    sphere,
-    PhysicsImpostor.SphereImpostor,
-    { mass: 10, restitution: 0.1 },
-    scene
-  );
+  var ball = makeSphere(ballSize);
 
-  sphere.physicsImpostor.applyImpulse(
-    impulseDirection.scale(300),
-    sphere.getAbsolutePosition()
-  );
-  sphere.position.x += 0.5 + 2 * Math.random();
+  var button = createButton();
+  advancedTextures[0].addControl(button);
+
+  // var text1 = createText("1. Click on the BOWL button to throw the ball")
+  // advancedTextures[0].addControl(text1)
+
+  // var text2 = createText("2. Red bar is for rotation and white bar is for setting power");
+  // advancedTextures[0].addControl(text2);
+  
+
+  ball.position.y = 2;
+  ball.position.z = -laneLength * 0.2;
 
   var qbPoint1 = Curve3.CreateQuadraticBezier(
     new Vector3(0.5, 0, 0),
@@ -71,19 +76,19 @@ async function main(): Promise<void> {
   ];
 
   var cylinder = makeCylinder();
-  var pinShape = makePinShape(smoothShape)
+  var pinShape = makePinShape(smoothShape);
 
   var pinPositions = [
-    new Vector3(0, 0.3, 20),
-    new Vector3(-0.5, 0.3, 22),
-    new Vector3(0.5, 0.3, 22),
-    new Vector3(-1, 0.3, 24),
-    new Vector3(0, 0.3, 24),
-    new Vector3(1, 0.3, 24),
-    new Vector3(-1.5, 0.3, 26),
-    new Vector3(-0.5, 0.3, 26),
-    new Vector3(0.5, 0.3, 26),
-    new Vector3(1.5, 0.3, 26),
+    new Vector3(0, 0.3, 35),
+    new Vector3(-0.5, 0.3, 37),
+    new Vector3(0.5, 0.3, 37),
+    new Vector3(-1, 0.3, 39),
+    new Vector3(0, 0.3, 39),
+    new Vector3(1, 0.3, 39),
+    new Vector3(-1.5, 0.3, 41),
+    new Vector3(-0.5, 0.3, 41),
+    new Vector3(0.5, 0.3, 41),
+    new Vector3(1.5, 0.3, 41),
   ];
 
   for (var i = 0; i < pinPositions.length; i++) {
@@ -104,11 +109,23 @@ async function main(): Promise<void> {
 
   var frameRate = 30;
 
-    var arrow = createArrow(scene);
-    scene.beginAnimation(arrow,0,2*frameRate,true);
+  var arrow = createArrow(scene);
+  scene.beginAnimation(arrow, 0, 2 * frameRate, true);
 
-    var powerMeter = createPowerMeter(scene);
-    scene.beginAnimation(powerMeter,0,2*frameRate,true);
+  var powerMeter = createPowerMeter(scene);
+  scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
+
+  button.onPointerUpObservable.add(function () {       
+    button.isEnabled = false
+    button.alpha = 0
+
+    let random = Math.random();
+
+    console.log(random);
+
+    applyImpulse(ball, 200 * powerMeter.scaling.x, random);
+    
+});
 
   // run the main render loop
   engine.runRenderLoop(() => scene.render());
