@@ -5,14 +5,12 @@ This setup includes TypeScript, AmmoJS Physics Engine, Webpack, and of course Ba
 
 How to Use this Repo:
 
-1. git clone https://github.com/austinbeaufort/babylon_quickstart.git
+1. cd babylon_quickstart
 
-2. cd babylon_quickstart
+2. npm install // installs dependencies required for the quickstart repo
 
-3. npm install // installs dependencies required for the quickstart repo
+3. npm run build
 
-4. npm run build
+4. npm run start
 
-5. npm run start
-
-6. open your browser to localhost:8080 to see the kickstart project up and running.
+5. open your browser to localhost:8080 to see the kickstart project up and running.
