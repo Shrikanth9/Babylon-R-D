@@ -133,7 +133,6 @@ export const createPowerMeter = function (scene: Scene) {
 export const applyImpulse = (
   sphere: Mesh,
   power: number,
-  direction: number
 ) => {
   const impulseDirection = new Vector3(0, 0, 1);
 
@@ -148,7 +147,6 @@ export const applyImpulse = (
     impulseDirection.scale(power),
     sphere.getAbsolutePosition()
   );
-  sphere.position.x += direction;
 };
 
 export const canvas = createCanvas();
