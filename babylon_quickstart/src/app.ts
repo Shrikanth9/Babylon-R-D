@@ -40,7 +40,7 @@ async function main(): Promise<void> {
   
 
   ball.position.y = 2;
-  ball.position.z = -laneLength * 0.2;
+  ball.position.z = -laneLength * 0.25;
 
   var qbPoint1 = Curve3.CreateQuadraticBezier(
     new Vector3(0.5, 0, 0),
@@ -128,7 +128,7 @@ async function main(): Promise<void> {
     let random = Math.random();
 
     console.log(random);
-    ball.position.x = 0.3 + 10 * arrow.rotation.y;
+    ball.position.x = 0.3 + 8 * arrow.rotation.y;
     applyImpulse(ball, 300 * powerMeter.scaling.z);
 
     scene.stopAllAnimations();
