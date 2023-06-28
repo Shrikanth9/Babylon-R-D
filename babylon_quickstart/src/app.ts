@@ -128,7 +128,7 @@ async function main(): Promise<void> {
     let random = Math.random();
 
     console.log(random);
-    ball.position.x = 0.3 + 4 * arrow.rotation.y;
+    ball.position.x = 0.3 + 10 * arrow.rotation.y;
     applyImpulse(ball, 300 * powerMeter.scaling.z);
 
     scene.stopAllAnimations();

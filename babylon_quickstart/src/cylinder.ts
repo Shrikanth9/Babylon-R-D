@@ -12,7 +12,7 @@ export const makeCylinder = () => {
   cylinder.physicsImpostor = new PhysicsImpostor(
     cylinder,
     PhysicsImpostor.CylinderImpostor,
-    { mass: 1.0, restitution: 0.02 },
+    { mass: 1.0, restitution: 0.02, friction : 0.5 },
     scene
   );
 
