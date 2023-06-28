@@ -1,7 +1,7 @@
 # #!/bin/bash
 # #Please refer https://docs.google.com/document/d/1ipWb9rrulJ4rOJDJ1vee0QXP1X4L3mXJliOYrCvkUBE/edit?usp=sharing for more details
-export PROJECT_PATH="./SnakeMeasuringGame"        #Change this to relative path if your project doesn't reside in root
-# UPLOAD_TO_HTML_UPLOADER=true  #Change this to true if you want jenkins to upload the build to internal html uploader
+export PROJECT_PATH="./babylon_quickstart/dist"        #Change this to relative path if your project doesn't reside in root
+UPLOAD_TO_HTML_UPLOADER=true  #Change this to true if you want jenkins to upload the build to internal html uploader
 
 # COCOS_VERSION="$(node jenkins/get_cocos_version.js)"
 

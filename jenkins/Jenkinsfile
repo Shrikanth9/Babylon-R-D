@@ -4,9 +4,7 @@ pipeline {
     stages {
         stage('build') {
             
-            steps { 
-                
-                echo "Hello jenkins"           
+            steps {           
                 sh 'chmod +x ./jenkins/build'
                 sh './jenkins/build'
                 archiveArtifacts artifacts: 'web-build.zip', fingerprint: true
