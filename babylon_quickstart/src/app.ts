@@ -124,6 +124,13 @@ async function main(): Promise<void> {
     console.log(random);
 
     applyImpulse(ball, 200 * powerMeter.scaling.x, random);
+
+    setTimeout(() => {
+      ball.physicsImpostor.dispose()
+      ball.position = new Vector3(0, 2, -laneLength * 0.2)
+      button.isEnabled = true;
+      button.alpha = 1;
+    }, 5000);
     
 });
 
