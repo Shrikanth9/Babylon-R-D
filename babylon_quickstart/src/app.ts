@@ -27,7 +27,7 @@ async function main(): Promise<void> {
   const platform = makePlatform(laneLength, ballSize);
   const advancedTextures = [AdvancedDynamicTexture.CreateFullscreenUI("myUI", true, scene)];
 
-  var ball = makeSphere(ballSize);
+  var ball = makeSphere(ballSize)
 
   var button = createButton();
   advancedTextures[0].addControl(button);
@@ -91,18 +91,24 @@ async function main(): Promise<void> {
     new Vector3(1.5, 0.3, 41),
   ];
 
-  for (var i = 0; i < pinPositions.length; i++) {
-    var pinClone = pinShape.clone("pinClone" + i);
-    pinClone.position = pinPositions[i];
-    // pinClone.visibility = 0;
+  
+  const rackPins = () => {
+    for (var i = 0; i < pinPositions.length; i++) {
+      var pinClone = pinShape.clone("pinClone" + i);
+      pinClone.position = pinPositions[i];
+      // pinClone.visibility = 0;
+      
+      var cylinderClone = cylinder.clone("cylinderClone" + i);
+      cylinderClone.position.x = pinPositions[i].x;
+      cylinderClone.position.z = pinPositions[i].z;
+      cylinderClone.position.y = 0.8;
+      
+      pinClone.setParent(cylinderClone);
+    }
 
-    var cylinderClone = cylinder.clone("cylinderClone" + i);
-    cylinderClone.position.x = pinPositions[i].x;
-    cylinderClone.position.z = pinPositions[i].z;
-    cylinderClone.position.y = 0.8;
-
-    pinClone.setParent(cylinderClone);
+    return [pinClone, cylinderClone]
   }
+  var pins = rackPins()
 
   pinShape.dispose();
   cylinder.dispose();
@@ -123,14 +129,9 @@ async function main(): Promise<void> {
 
     console.log(random);
 
-    applyImpulse(ball, 200 * powerMeter.scaling.x, random);
+    applyImpulse(ball, 200 * powerMeter.scaling.z, arrow.rotation.y);
 
-    setTimeout(() => {
-      ball.physicsImpostor.dispose()
-      ball.position = new Vector3(0, 2, -laneLength * 0.2)
-      button.isEnabled = true;
-      button.alpha = 1;
-    }, 5000);
+    scene.stopAllAnimations();
     
 });
 
