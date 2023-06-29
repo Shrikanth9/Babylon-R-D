@@ -22,12 +22,14 @@ async function main(): Promise<void> {
   scene.enablePhysics(new Vector3(0, -9.81, 0), physics);
 
   const laneLength = 90;
-  const ballSize = 2.2
+  const ballSize = 2.2;
 
   const platform = makePlatform(laneLength, ballSize);
-  const advancedTextures = [AdvancedDynamicTexture.CreateFullscreenUI("myUI", true, scene)];
+  const advancedTextures = [
+    AdvancedDynamicTexture.CreateFullscreenUI("myUI", true, scene),
+  ];
 
-  var ball = makeSphere(ballSize)
+  var ball = makeSphere(ballSize);
 
   var button = createButton();
   advancedTextures[0].addControl(button);
@@ -37,7 +39,6 @@ async function main(): Promise<void> {
 
   // var text2 = createText("2. Red bar is for rotation and white bar is for setting power");
   // advancedTextures[0].addControl(text2);
-  
 
   ball.position.y = 2;
   ball.position.z = -laneLength * 0.25;
@@ -91,24 +92,23 @@ async function main(): Promise<void> {
     new Vector3(1.5, 0.3, 41),
   ];
 
-  
   const rackPins = () => {
     for (var i = 0; i < pinPositions.length; i++) {
       var pinClone = pinShape.clone("pinClone" + i);
       pinClone.position = pinPositions[i];
       // pinClone.visibility = 0;
-      
+
       var cylinderClone = cylinder.clone("cylinderClone" + i);
       cylinderClone.position.x = pinPositions[i].x;
       cylinderClone.position.z = pinPositions[i].z;
       cylinderClone.position.y = 0.8;
-      
+
       pinClone.setParent(cylinderClone);
     }
 
-    return [pinClone, cylinderClone]
-  }
-  var pins = rackPins()
+    return [pinClone, cylinderClone];
+  };
+  var pins = rackPins();
 
   pinShape.dispose();
   cylinder.dispose();
@@ -121,9 +121,9 @@ async function main(): Promise<void> {
   var powerMeter = createPowerMeter(scene);
   scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
 
-  button.onPointerUpObservable.add(function () {       
-    button.isEnabled = false
-    button.alpha = 0
+  button.onPointerUpObservable.add(function () {
+    button.isEnabled = false;
+    button.alpha = 0;
 
     let random = Math.random();
 
@@ -132,8 +132,23 @@ async function main(): Promise<void> {
     applyImpulse(ball, 300 * powerMeter.scaling.z);
 
     scene.stopAllAnimations();
-    
-});
+
+    setTimeout(() => {
+
+      button.isEnabled = true;
+      button.alpha = 1;
+
+      scene.beginAnimation(arrow, 0, 2 * frameRate, true);
+      scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
+
+      ball.physicsImpostor.dispose();
+
+      ball.position.x = 0;
+      ball.position.y = 2;
+      ball.position.z = -laneLength * 0.25;
+
+    }, 7000);
+  });
 
   // run the main render loop
   engine.runRenderLoop(() => scene.render());
