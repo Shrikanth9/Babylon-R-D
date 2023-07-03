@@ -78,9 +78,9 @@ async function main(): Promise<void> {
   ];
 
   var cylinder = makeCylinder();
-  // var cylinderMat = new StandardMaterial("cylinderMat", scene);
-  // cylinderMat.diffuseTexture = new Texture("https://media.istockphoto.com/id/484096068/photo/wooden-texture-background.webp", scene);
-  // cylinder.material = cylinderMat;
+  var cylinderMat = new StandardMaterial("cylinderMat", scene);
+  cylinderMat.diffuseTexture = new Texture("https://static.vecteezy.com/system/resources/thumbnails/002/174/599/small/realistic-brown-wood-template-free-vector.jpg", scene);
+  cylinder.material = cylinderMat;
 
   // var pinShape = makePinShape(smoothShape);
 
