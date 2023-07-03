@@ -1,4 +1,4 @@
-import { AmmoJSPlugin, Curve3, Vector3 } from "@babylonjs/core";
+import { AmmoJSPlugin, Curve3, StandardMaterial, Texture, TextureUsage, Vector3 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
 import {
   scene,
@@ -28,6 +28,9 @@ async function main(): Promise<void> {
   ];
 
   var ball = makeSphere(ballSize);
+  var ballMat = new StandardMaterial("ballTexture", scene);
+  ballMat.diffuseTexture = new Texture("https://cdn.dribbble.com/users/124935/screenshots/4042789/media/06028ada246638b0b62c7966f9d4a251.png");
+  ball.material = ballMat;
 
   var button = createButton();
   advancedTextures[0].addControl(button);
@@ -75,6 +78,10 @@ async function main(): Promise<void> {
   ];
 
   var cylinder = makeCylinder();
+  // var cylinderMat = new StandardMaterial("cylinderMat", scene);
+  // cylinderMat.diffuseTexture = new Texture("https://media.istockphoto.com/id/484096068/photo/wooden-texture-background.webp", scene);
+  // cylinder.material = cylinderMat;
+
   // var pinShape = makePinShape(smoothShape);
 
   var pinPositions = [
@@ -118,16 +125,17 @@ async function main(): Promise<void> {
 
   var powerMeter = createPowerMeter(scene);
   scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
+  
 
-  button.onPointerUpObservable.add(function () {
-    button.isEnabled = false;
-    button.alpha = 0;
-
+  button.onPointerUpObservable.add(() => {
+    
     let random = Math.random();
 
     console.log(random);
     // ball.position.x = 0.3 + 8 * arrow.rotation.y;
-    applyImpulse(ball, 300 * powerMeter.scaling.z, arrow.rotation.y);
+      applyImpulse(ball, 300 * powerMeter.scaling.z, arrow.rotation.y);
+      button.isEnabled = false;
+      button.alpha = 0;
 
     scene.stopAllAnimations();
 
