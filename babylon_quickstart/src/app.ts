@@ -121,7 +121,6 @@ async function main(): Promise<void> {
   var frameRate = 30;
 
   var arrow = createArrow(scene);
-  scene.beginAnimation(arrow, 0, 2 * frameRate, true);
 
   var powerMeter = createPowerMeter(scene);
   scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
@@ -133,11 +132,28 @@ async function main(): Promise<void> {
 
     console.log(random);
     // ball.position.x = 0.3 + 8 * arrow.rotation.y;
+
+    if(button.textBlock.text == "BOWL") {
+      scene.stopAllAnimations();
       applyImpulse(ball, 300 * powerMeter.scaling.z, arrow.rotation.y);
       button.isEnabled = false;
       button.alpha = 0;
+    }
 
-    scene.stopAllAnimations();
+    if(button.textBlock.text == "SET ROTATION") {
+      scene.stopAnimation(arrow, "arrowAnim")
+      button.textBlock.text = "BOWL";
+    }
+
+    if(button.textBlock.text == "SET POWER") {
+      scene.stopAnimation(powerMeter, "powerMeterAnim")
+      scene.beginAnimation(arrow, 0, 2 * frameRate, true);
+      button.textBlock.text = "SET ROTATION"
+    }
+
+   
+
+    // scene.stopAllAnimations();
 
     // setTimeout(() => {
     //   button.isEnabled = true;

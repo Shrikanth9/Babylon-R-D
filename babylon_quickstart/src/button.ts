@@ -1,7 +1,7 @@
 import { Button, Control } from "@babylonjs/gui";
 
 export const createButton = () => {
-  var button = Button.CreateSimpleButton("but", "BOWL");
+  var button = Button.CreateSimpleButton("but", "SET POWER");
   button.width = 0.2;
   button.height = "40px";
   button.color = "white";
