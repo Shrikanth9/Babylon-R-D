@@ -1,4 +1,4 @@
-import { AmmoJSPlugin, Curve3, StandardMaterial, Texture, TextureUsage, Vector3 } from "@babylonjs/core";
+import { Action, ActionManager, AmmoJSPlugin, Color3, Curve3, ExecuteCodeAction, InterpolateValueAction, PointerDragBehavior, StandardMaterial, Texture, TextureUsage, Vector3 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
 import {
   scene,
@@ -9,7 +9,6 @@ import {
 } from "./scene";
 import { makeSphere } from "./sphere";
 import { makeCylinder } from "./cylinder";
-import { makePinShape } from "./pinshape";
 import { makePlatform } from "./platform";
 import { createButton } from "./button";
 import { AdvancedDynamicTexture } from "@babylonjs/gui";
@@ -31,6 +30,40 @@ async function main(): Promise<void> {
   var ballMat = new StandardMaterial("ballTexture", scene);
   ballMat.diffuseTexture = new Texture("https://cdn.dribbble.com/users/124935/screenshots/4042789/media/06028ada246638b0b62c7966f9d4a251.png");
   ball.material = ballMat;
+
+  // ball.actionManager = new ActionManager(scene);
+
+  // ball.actionManager.registerAction(new ExecuteCodeAction(ActionManager.OnKeyUpTrigger, (event) => {
+  //     console.log("Touch start position ", event.pointerX);
+  // }))
+  
+  // Ball swiping logic.
+  var pointerDragBehavior = new PointerDragBehavior();
+  ball.addBehavior(pointerDragBehavior);
+
+  pointerDragBehavior.useObjectOrientationForDragging = false;
+  pointerDragBehavior.updateDragPlane = false;
+  pointerDragBehavior.moveAttached = false;
+
+  var SwipeStart : Vector3;
+  var SwipeEnd : Vector3;
+
+  pointerDragBehavior.onDragStartObservable.add((event) => {
+      SwipeStart = event.dragPlanePoint;
+      
+  })
+
+  pointerDragBehavior.onDragEndObservable.add((event) => {
+    SwipeEnd = event.dragPlanePoint;
+
+    console.log("Swipestart ", SwipeStart);
+    console.log("Swipeend ", SwipeEnd);
+    
+    // applyImpulse(ball, 300, SwipeEnd.x);
+})
+
+
+
 
   var button = createButton();
   advancedTextures[0].addControl(button);
@@ -136,6 +169,8 @@ async function main(): Promise<void> {
     if(button.textBlock.text == "BOWL") {
       scene.stopAllAnimations();
       applyImpulse(ball, 300 * powerMeter.scaling.z, arrow.rotation.y);
+      console.log("Arrow Y rotation ", arrow.rotation.y);
+      console.log("Arrow Y pos ", arrow.position.y)
       button.isEnabled = false;
       button.alpha = 0;
     }

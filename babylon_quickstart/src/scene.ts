@@ -27,7 +27,7 @@ function createCamera(canvas: HTMLCanvasElement, scene: Scene): void {
     radius,
     target,
     scene
-  ).attachControl(canvas, true);
+  ).detachControl();
 }
 
 function createLight(scene: Scene): void {
@@ -129,6 +129,8 @@ export const createPowerMeter = function (scene: Scene) {
 
   return powerMeter;
 };
+
+
 
 export const applyImpulse = (sphere: Mesh, power: number, Yangle : number) => {
   const impulseDirection = new Vector3(Yangle, 0, 1);
