@@ -1,4 +1,4 @@
-import { MeshBuilder, PhysicsImpostor, Vector3 } from "@babylonjs/core";
+import { MeshBuilder, Vector3 } from "@babylonjs/core";
 import { scene } from "./scene";
 
 export const makePinShape = (smoothShape: Vector3[]) => {

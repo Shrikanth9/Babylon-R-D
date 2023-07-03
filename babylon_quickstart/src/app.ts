@@ -12,9 +12,7 @@ import { makeCylinder } from "./cylinder";
 import { makePinShape } from "./pinshape";
 import { makePlatform } from "./platform";
 import { createButton } from "./button";
-import { createText } from "./text";
 import { AdvancedDynamicTexture } from "@babylonjs/gui";
-import { text } from "body-parser";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -24,7 +22,7 @@ async function main(): Promise<void> {
   const laneLength = 90;
   const ballSize = 2.2;
 
-  const platform = makePlatform(laneLength, ballSize);
+  makePlatform(laneLength, ballSize);
   const advancedTextures = [
     AdvancedDynamicTexture.CreateFullscreenUI("myUI", true, scene),
   ];
@@ -105,10 +103,10 @@ async function main(): Promise<void> {
 
       pinClone.setParent(cylinderClone);
     }
-
-    return [pinClone, cylinderClone];
   };
-  var pins = rackPins();
+
+  // Arrange the pins.
+  rackPins();
 
   pinShape.dispose();
   cylinder.dispose();
@@ -134,7 +132,6 @@ async function main(): Promise<void> {
     scene.stopAllAnimations();
 
     setTimeout(() => {
-
       button.isEnabled = true;
       button.alpha = 1;
 
@@ -146,7 +143,6 @@ async function main(): Promise<void> {
       ball.position.x = 0;
       ball.position.y = 2;
       ball.position.z = -laneLength * 0.25;
-
     }, 7000);
   });
 

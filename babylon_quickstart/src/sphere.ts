@@ -1,7 +1,7 @@
-import { MeshBuilder, PhysicsImpostor } from "@babylonjs/core";
+import { MeshBuilder } from "@babylonjs/core";
 import { scene } from "./scene";
 
-export const makeSphere = (ballSize : number) => {
+export const makeSphere = (ballSize: number) => {
   var sphere = MeshBuilder.CreateSphere(
     "sphere",
     { diameter: ballSize, segments: 32 },
