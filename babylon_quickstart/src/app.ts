@@ -20,7 +20,7 @@ async function main(): Promise<void> {
   scene.enablePhysics(new Vector3(0, -9.81, 0), physics);
 
   const laneLength = 90;
-  const ballSize = 2.2;
+  const ballSize = 1;
 
   makePlatform(laneLength, ballSize);
   const advancedTextures = [
@@ -38,8 +38,8 @@ async function main(): Promise<void> {
   // var text2 = createText("2. Red bar is for rotation and white bar is for setting power");
   // advancedTextures[0].addControl(text2);
 
-  ball.position.y = 2;
-  ball.position.z = -laneLength * 0.25;
+  ball.position.y = 4;
+  ball.position.z = -laneLength * 0.1;
 
   var qbPoint1 = Curve3.CreateQuadraticBezier(
     new Vector3(0.5, 0, 0),
@@ -75,25 +75,25 @@ async function main(): Promise<void> {
   ];
 
   var cylinder = makeCylinder();
-  var pinShape = makePinShape(smoothShape);
+  // var pinShape = makePinShape(smoothShape);
 
   var pinPositions = [
     new Vector3(0, 0.3, 35),
-    new Vector3(-0.5, 0.3, 37),
-    new Vector3(0.5, 0.3, 37),
-    new Vector3(-1, 0.3, 39),
-    new Vector3(0, 0.3, 39),
-    new Vector3(1, 0.3, 39),
-    new Vector3(-1.5, 0.3, 41),
-    new Vector3(-0.5, 0.3, 41),
-    new Vector3(0.5, 0.3, 41),
-    new Vector3(1.5, 0.3, 41),
+    new Vector3(-0.5, 0.3, 35),
+    new Vector3(0.5, 0.3, 35),
+    // new Vector3(-1, 0.3, 39),
+    // new Vector3(0, 0.3, 39),
+    // new Vector3(1, 0.3, 39),
+    // new Vector3(-1.5, 0.3, 41),
+    // new Vector3(-0.5, 0.3, 41),
+    // new Vector3(0.5, 0.3, 41),
+    // new Vector3(1.5, 0.3, 41),
   ];
 
   const rackPins = () => {
-    for (var i = 0; i < pinPositions.length; i++) {
-      var pinClone = pinShape.clone("pinClone" + i);
-      pinClone.position = pinPositions[i];
+    for (var i = 0; i < 3; i++) {
+      // var pinClone = pinShape.clone("pinClone" + i);
+      // pinClone.position = pinPositions[i];
       // pinClone.visibility = 0;
 
       var cylinderClone = cylinder.clone("cylinderClone" + i);
@@ -101,14 +101,14 @@ async function main(): Promise<void> {
       cylinderClone.position.z = pinPositions[i].z;
       cylinderClone.position.y = 0.8;
 
-      pinClone.setParent(cylinderClone);
+      // pinClone.setParent(cylinderClone);
     }
   };
 
   // Arrange the pins.
   rackPins();
 
-  pinShape.dispose();
+  // pinShape.dispose();
   cylinder.dispose();
 
   var frameRate = 30;
@@ -126,24 +126,24 @@ async function main(): Promise<void> {
     let random = Math.random();
 
     console.log(random);
-    ball.position.x = 0.3 + 8 * arrow.rotation.y;
-    applyImpulse(ball, 300 * powerMeter.scaling.z);
+    // ball.position.x = 0.3 + 8 * arrow.rotation.y;
+    applyImpulse(ball, 300 * powerMeter.scaling.z, arrow.rotation.y);
 
     scene.stopAllAnimations();
 
-    setTimeout(() => {
-      button.isEnabled = true;
-      button.alpha = 1;
+    // setTimeout(() => {
+    //   button.isEnabled = true;
+    //   button.alpha = 1;
 
-      scene.beginAnimation(arrow, 0, 2 * frameRate, true);
-      scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
+    //   scene.beginAnimation(arrow, 0, 2 * frameRate, true);
+    //   scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
 
-      ball.physicsImpostor.dispose();
+    //   ball.physicsImpostor.dispose();
 
-      ball.position.x = 0;
-      ball.position.y = 2;
-      ball.position.z = -laneLength * 0.25;
-    }, 7000);
+    //   ball.position.x = 0;
+    //   ball.position.y = 2;
+    //   ball.position.z = -laneLength * 0.25;
+    // }, 7000);
   });
 
   // run the main render loop
