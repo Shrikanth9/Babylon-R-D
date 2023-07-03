@@ -48,22 +48,34 @@ async function main(): Promise<void> {
   var SwipeStart : Vector3;
   var SwipeEnd : Vector3;
 
+  var startTime : number;
+
   pointerDragBehavior.onDragStartObservable.add((event) => {
       SwipeStart = event.dragPlanePoint;
-      
+      startTime = Date.now();
   })
 
   pointerDragBehavior.onDragEndObservable.add((event) => {
+
+    ball.removeBehavior(pointerDragBehavior);
+
     SwipeEnd = event.dragPlanePoint;
 
+    var duration = (Date.now() - startTime) / 1000;
     console.log("Swipestart ", SwipeStart);
     console.log("Swipeend ", SwipeEnd);
 
     var direction = SwipeEnd.subtract(SwipeStart).normalize();
 
     console.log(direction);
-    
-    applyImpulse(ball, 300, direction);
+
+    if(direction.x < -0.1 || duration > 1) {
+        applyImpulse(ball, 0, direction);
+    }
+
+    else {
+      applyImpulse(ball, duration * 1000, direction);
+    }
 })
 
 
