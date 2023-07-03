@@ -169,10 +169,10 @@ async function main(): Promise<void> {
 
   var frameRate = 30;
 
-  var arrow = createArrow(scene);
+  // var arrow = createArrow(scene);
 
-  var powerMeter = createPowerMeter(scene);
-  scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
+  // var powerMeter = createPowerMeter(scene);
+  // scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
   
 
   // button.onPointerUpObservable.add(() => {
