@@ -1,4 +1,4 @@
-import { CSG, MeshBuilder, PhysicsImpostor } from "@babylonjs/core";
+import { CSG, MeshBuilder, PhysicsImpostor, StandardMaterial, Texture } from "@babylonjs/core";
 import { scene } from "./scene";
 
 export function makePlatform(laneLength : number, ballSize : number): void {
@@ -38,18 +38,22 @@ export function makePlatform(laneLength : number, ballSize : number): void {
   const stepB = stepA.subtract(gutterBCSG);
   const lane = stepB.toMesh("lane", null, scene);
 
-  const wallA = MeshBuilder.CreateBox(
-    "left",
-    { width: 0.5, height: 10, depth: 10 },
-    scene
-  );
-  wallA.position.set(
-    laneWidth * 0.5 + laneTrim + 0.25,
-    0,
-    laneLength * 0.5 - 3
-  );
-  const wallB = wallA.createInstance("wallB");
-  wallB.position.x *= -1;
+  var laneMat = new StandardMaterial("laneMat", scene);
+  laneMat.diffuseTexture = new Texture("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSII8xpXG4x-l8MIV4prOiIaX7owRSXGoMWg7v6cwvv-ddA0ieuVZ_1jpEaIqX3MacAPf8", scene);
+  lane.material = laneMat;
+
+  // const wallA = MeshBuilder.CreateBox(
+  //   "left",
+  //   { width: 0.5, height: 10, depth: 10 },
+  //   scene
+  // );
+  // wallA.position.set(
+  //   laneWidth * 0.5 + laneTrim + 0.25,
+  //   0,
+  //   laneLength * 0.5 - 3
+  // );
+  // const wallB = wallA.createInstance("wallB");
+  // wallB.position.x *= -1;
 
   laneBase.dispose();
   gutterA.dispose();

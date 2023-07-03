@@ -136,7 +136,7 @@ export const applyImpulse = (sphere: Mesh, power: number, Yangle : number) => {
   sphere.physicsImpostor = new PhysicsImpostor(
     sphere,
     PhysicsImpostor.SphereImpostor,
-    { mass: 10, restitution: 3},
+    { mass: 10, restitution: 5},
     scene
   );
 
