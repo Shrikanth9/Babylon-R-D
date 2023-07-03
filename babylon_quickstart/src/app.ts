@@ -58,15 +58,19 @@ async function main(): Promise<void> {
 
     console.log("Swipestart ", SwipeStart);
     console.log("Swipeend ", SwipeEnd);
+
+    var direction = SwipeEnd.subtract(SwipeStart).normalize();
+
+    console.log(direction);
     
-    // applyImpulse(ball, 300, SwipeEnd.x);
+    applyImpulse(ball, 300, direction);
 })
 
 
 
 
-  var button = createButton();
-  advancedTextures[0].addControl(button);
+  // var button = createButton();
+  // advancedTextures[0].addControl(button);
 
   // var text1 = createText("1. Click on the BOWL button to throw the ball")
   // advancedTextures[0].addControl(text1)
@@ -159,32 +163,32 @@ async function main(): Promise<void> {
   scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
   
 
-  button.onPointerUpObservable.add(() => {
+  // button.onPointerUpObservable.add(() => {
     
-    let random = Math.random();
+  //   let random = Math.random();
 
-    console.log(random);
-    // ball.position.x = 0.3 + 8 * arrow.rotation.y;
+  //   console.log(random);
+  //   // ball.position.x = 0.3 + 8 * arrow.rotation.y;
 
-    if(button.textBlock.text == "BOWL") {
-      scene.stopAllAnimations();
-      applyImpulse(ball, 300 * powerMeter.scaling.z, arrow.rotation.y);
-      console.log("Arrow Y rotation ", arrow.rotation.y);
-      console.log("Arrow Y pos ", arrow.position.y)
-      button.isEnabled = false;
-      button.alpha = 0;
-    }
+  //   if(button.textBlock.text == "BOWL") {
+  //     scene.stopAllAnimations();
+  //     applyImpulse(ball, 300 * powerMeter.scaling.z, arrow.rotation.y);
+  //     console.log("Arrow Y rotation ", arrow.rotation.y);
+  //     console.log("Arrow Y pos ", arrow.position.y)
+  //     button.isEnabled = false;
+  //     button.alpha = 0;
+  //   }
 
-    if(button.textBlock.text == "SET ROTATION") {
-      scene.stopAnimation(arrow, "arrowAnim")
-      button.textBlock.text = "BOWL";
-    }
+  //   if(button.textBlock.text == "SET ROTATION") {
+  //     scene.stopAnimation(arrow, "arrowAnim")
+  //     button.textBlock.text = "BOWL";
+  //   }
 
-    if(button.textBlock.text == "SET POWER") {
-      scene.stopAnimation(powerMeter, "powerMeterAnim")
-      scene.beginAnimation(arrow, 0, 2 * frameRate, true);
-      button.textBlock.text = "SET ROTATION"
-    }
+  //   if(button.textBlock.text == "SET POWER") {
+  //     scene.stopAnimation(powerMeter, "powerMeterAnim")
+  //     scene.beginAnimation(arrow, 0, 2 * frameRate, true);
+  //     button.textBlock.text = "SET ROTATION"
+  //   }
 
    
 
@@ -203,7 +207,7 @@ async function main(): Promise<void> {
     //   ball.position.y = 2;
     //   ball.position.z = -laneLength * 0.25;
     // }, 7000);
-  });
+  // });
 
   // run the main render loop
   engine.runRenderLoop(() => scene.render());
