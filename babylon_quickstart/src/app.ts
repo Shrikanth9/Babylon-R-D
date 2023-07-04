@@ -10,7 +10,6 @@ import {
 import { makeSphere } from "./sphere";
 import { makeCylinder } from "./cylinder";
 import { makePlatform } from "./platform";
-import { createButton } from "./button";
 import { AdvancedDynamicTexture } from "@babylonjs/gui";
 
 async function main(): Promise<void> {

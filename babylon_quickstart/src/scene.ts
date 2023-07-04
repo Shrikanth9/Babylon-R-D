@@ -134,7 +134,7 @@ export const createPowerMeter = function (scene: Scene) {
 
 
 export const applyImpulse = (sphere: Mesh, power: number, direction : Vector3) => {
-  const impulseDirection = new Vector3(direction.x, direction.y * 0.1, 2 * direction.z);
+  const impulseDirection = new Vector3(0.5 * direction.x, direction.y * 0.05, 2 * direction.z);
 
   sphere.physicsImpostor = new PhysicsImpostor(
     sphere,
