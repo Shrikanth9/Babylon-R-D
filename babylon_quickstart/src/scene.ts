@@ -12,6 +12,7 @@ import {
   Tools,
   PhysicsImpostor,
   Mesh,
+  IAnimationKey,
 } from "@babylonjs/core";
 
 function createCamera(canvas: HTMLCanvasElement, scene: Scene): void {
@@ -111,7 +112,7 @@ export const createPowerMeter = function (scene: Scene) {
     Animation.ANIMATIONTYPE_FLOAT,
     Animation.ANIMATIONLOOPMODE_CYCLE
   );
-  const keyFrames = [];
+  const keyFrames : IAnimationKey[] = [];
   keyFrames.push({
     frame: 0,
     value: 0,

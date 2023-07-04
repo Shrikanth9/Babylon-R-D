@@ -83,7 +83,7 @@ async function main(): Promise<void> {
 
 const calcPower = (duration : number) : number => {
 
-   var power = 600 - (duration * 600)
+   var power = Math.abs(600 - (duration * 600));
 
    console.log("Power is ", power);
 
