@@ -20,6 +20,7 @@ async function main(): Promise<void> {
 
   const laneLength = 90;
   const ballSize = 1;
+  var ballthrown = false;
 
   makePlatform(laneLength, ballSize);
   const advancedTextures = [
@@ -64,19 +65,30 @@ async function main(): Promise<void> {
     var duration = (Date.now() - startTime) / 1000;
     console.log("Swipestart ", SwipeStart);
     console.log("Swipeend ", SwipeEnd);
+    console.log("Duration ", duration);
+    
 
     var direction = SwipeEnd.subtract(SwipeStart).normalize();
-
-    console.log(direction);
-
-    if(direction.x < -0.1 || duration > 1) {
-        applyImpulse(ball, 0, direction);
+    
+    console.log("Direction ", direction)
+    
+   if(direction.y > 0.5 && SwipeEnd.y > 4.5) {
+     applyImpulse(ball, calcPower(duration), direction)
     }
-
     else {
-      applyImpulse(ball, duration * 1000, direction);
-    }
+     applyImpulse(ball, 0, direction)
+   }
 })
+
+
+const calcPower = (duration : number) : number => {
+
+   var power = 600 - (duration * 600)
+
+   console.log("Power is ", power);
+
+   return power;
+}
 
 
 
