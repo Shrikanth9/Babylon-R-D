@@ -1,4 +1,4 @@
-import { Action, ActionManager, AmmoJSPlugin, Color3, Curve3, ExecuteCodeAction, InterpolateValueAction, PointerDragBehavior, StandardMaterial, Texture, TextureUsage, Vector3 } from "@babylonjs/core";
+import { Action, ActionManager, AmmoJSPlugin, Color3, Curve3, ExecuteCodeAction, InterpolateValueAction, Mesh, PointerDragBehavior, StandardMaterial, Texture, TextureUsage, Vector3 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
 import {
   scene,
@@ -49,6 +49,8 @@ async function main(): Promise<void> {
   var SwipeStart : Vector3;
   var SwipeEnd : Vector3;
 
+  var cylinderArray : Mesh[] = [];
+
   var startTime : number;
 
   pointerDragBehavior.onDragStartObservable.add((event) => {
@@ -78,6 +80,28 @@ async function main(): Promise<void> {
     else {
      applyImpulse(ball, 0, direction)
    }
+
+   setTimeout(() => {
+
+      for(let i=0; i<cylinderArray.length; ++i) {
+          cylinderArray[i].dispose();
+      }
+
+      ball.physicsImpostor.dispose();
+      ball.rotation = Vector3.Zero();
+      ball.position.x = 0;
+      ball.position.y = 4;
+      ball.position.z = -laneLength * 0.1;
+      ball.addBehavior(pointerDragBehavior);
+
+      cylinder = makeCylinder();
+      var cylinderMat = new StandardMaterial("cylinderMat", scene);
+      cylinderMat.diffuseTexture = new Texture("https://static.vecteezy.com/system/resources/thumbnails/002/174/599/small/realistic-brown-wood-template-free-vector.jpg", scene);
+      cylinder.material = cylinderMat;
+      rackPins();
+      cylinder.dispose();
+      
+   }, 5000);
 })
 
 
@@ -137,6 +161,7 @@ const calcPower = (duration : number) : number => {
     ...qbPoint2.getPoints(),
     new Vector3(0, 0, 0),
   ];
+  
 
   var cylinder = makeCylinder();
   var cylinderMat = new StandardMaterial("cylinderMat", scene);
@@ -168,6 +193,8 @@ const calcPower = (duration : number) : number => {
       cylinderClone.position.x = pinPositions[i].x;
       cylinderClone.position.z = pinPositions[i].z;
       cylinderClone.position.y = 0.8;
+
+      cylinderArray.push(cylinderClone);
 
       // pinClone.setParent(cylinderClone);
     }
