@@ -11,6 +11,7 @@ import { makeSphere } from "./sphere";
 import { makeCylinder } from "./cylinder";
 import { makePlatform } from "./platform";
 import { AdvancedDynamicTexture } from "@babylonjs/gui";
+import "@babylonjs/loaders"
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -73,7 +74,7 @@ async function main(): Promise<void> {
     
     console.log("Direction ", direction)
     
-   if(direction.y > 0.5 && SwipeEnd.y > 4.5) {
+   if(direction.y > 0.5 && SwipeEnd.y > 4.5 && duration < 1) {
      applyImpulse(ball, calcPower(duration), direction)
     }
     else {
@@ -89,7 +90,7 @@ async function main(): Promise<void> {
       ball.physicsImpostor.dispose();
       ball.rotation = Vector3.Zero();
       ball.position.x = 0;
-      ball.position.y = 4;
+      ball.position.y = 5;
       ball.position.z = -laneLength * 0.1;
       ball.addBehavior(pointerDragBehavior);
 
@@ -125,7 +126,7 @@ const calcPower = (duration : number) : number => {
   // var text2 = createText("2. Red bar is for rotation and white bar is for setting power");
   // advancedTextures[0].addControl(text2);
 
-  ball.position.y = 4;
+  ball.position.y = 5;
   ball.position.z = -laneLength * 0.1;
 
   var qbPoint1 = Curve3.CreateQuadraticBezier(
