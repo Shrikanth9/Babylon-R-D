@@ -1,4 +1,4 @@
-import { AmmoJSPlugin, Color3,  Curve3, Mesh, PointerDragBehavior, SceneLoader, StandardMaterial, Texture, Vector3 } from "@babylonjs/core";
+import { AmmoJSPlugin, Color3, Mesh, PointerDragBehavior, StandardMaterial, Texture, Vector3 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
 import {
   scene,
@@ -8,9 +8,7 @@ import {
 import { makeSphere } from "./ball";
 import { makeCylinder } from "./cylinder";
 import { makePlatform } from "./platform";
-import { AdvancedDynamicTexture } from "@babylonjs/gui";
 import "@babylonjs/loaders"
-import { createParticle } from "./particles";
 import { makeGround } from "./ground";
 
 async function main(): Promise<void> {
@@ -34,10 +32,7 @@ async function main(): Promise<void> {
   // const _squaredWalls = await SceneLoader.ImportMeshAsync('', '/assets/', "fire-particles", scene);
 
   // console.log(_squaredWalls);
-  
-  const advancedTextures = [
-    AdvancedDynamicTexture.CreateFullscreenUI("myUI", true, scene),
-  ];
+
 
   var ball = makeSphere(ballSize);
   var ballMat = new StandardMaterial("ballTexture", scene);
@@ -126,53 +121,8 @@ const calcPower = (duration : number) : number => {
    return power;
 }
 
-
-
-
-  // var button = createButton();
-  // advancedTextures[0].addControl(button);
-
-  // var text1 = createText("1. Click on the BOWL button to throw the ball")
-  // advancedTextures[0].addControl(text1)
-
-  // var text2 = createText("2. Red bar is for rotation and white bar is for setting power");
-  // advancedTextures[0].addControl(text2);
-
   ball.position.y = 5;
   ball.position.z = -laneLength * 0.1;
-
-  var qbPoint1 = Curve3.CreateQuadraticBezier(
-    new Vector3(0.5, 0, 0),
-    new Vector3(1.5, 2, 0),
-    new Vector3(0.5, 4, 0),
-    10
-  );
-
-  var cbPoint1 = Curve3.CreateCubicBezier(
-    new Vector3(0.5, 4.3, 0),
-    new Vector3(1.8, 6.5, 0),
-    new Vector3(-1.8, 6.5, 0),
-    new Vector3(-0.5, 4.3, 0),
-    20
-  );
-
-  var qbPoint2 = Curve3.CreateQuadraticBezier(
-    new Vector3(-0.5, 4, 0),
-    new Vector3(-1.5, 2, 0),
-    new Vector3(-0.5, 0, 0),
-    10
-  );
-
-  var smoothShape = [
-    new Vector3(0, 0, 0),
-    new Vector3(0.5, 0, 0),
-    ...qbPoint1.getPoints(),
-    new Vector3(0.5, 4.3, 0),
-    ...cbPoint1.getPoints().splice(1),
-    new Vector3(-0.5, 4, 0),
-    ...qbPoint2.getPoints(),
-    new Vector3(0, 0, 0),
-  ];
   
 
   var cylinder = makeCylinder();
@@ -186,91 +136,23 @@ const calcPower = (duration : number) : number => {
     new Vector3(0, 0.3, 35),
     new Vector3(-0.5, 0.3, 35),
     new Vector3(0.5, 0.3, 35),
-    // new Vector3(-1, 0.3, 39),
-    // new Vector3(0, 0.3, 39),
-    // new Vector3(1, 0.3, 39),
-    // new Vector3(-1.5, 0.3, 41),
-    // new Vector3(-0.5, 0.3, 41),
-    // new Vector3(0.5, 0.3, 41),
-    // new Vector3(1.5, 0.3, 41),
   ];
 
   const rackPins = () => {
     for (var i = 0; i < 3; i++) {
-      // var pinClone = pinShape.clone("pinClone" + i);
-      // pinClone.position = pinPositions[i];
-      // pinClone.visibility = 0;
-
       var cylinderClone = cylinder.clone("cylinderClone" + i);
       cylinderClone.position.x = pinPositions[i].x;
       cylinderClone.position.z = pinPositions[i].z;
       cylinderClone.position.y = 0.8;
 
       cylinderArray.push(cylinderClone);
-
-      // pinClone.setParent(cylinderClone);
     }
   };
 
   // Arrange the pins.
   rackPins();
 
-  // pinShape.dispose();
   cylinder.dispose();
-
-  var frameRate = 30;
-
-  // var arrow = createArrow(scene);
-
-  // var powerMeter = createPowerMeter(scene);
-  // scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
-  
-
-  // button.onPointerUpObservable.add(() => {
-    
-  //   let random = Math.random();
-
-  //   console.log(random);
-  //   // ball.position.x = 0.3 + 8 * arrow.rotation.y;
-
-  //   if(button.textBlock.text == "BOWL") {
-  //     scene.stopAllAnimations();
-  //     applyImpulse(ball, 300 * powerMeter.scaling.z, arrow.rotation.y);
-  //     console.log("Arrow Y rotation ", arrow.rotation.y);
-  //     console.log("Arrow Y pos ", arrow.position.y)
-  //     button.isEnabled = false;
-  //     button.alpha = 0;
-  //   }
-
-  //   if(button.textBlock.text == "SET ROTATION") {
-  //     scene.stopAnimation(arrow, "arrowAnim")
-  //     button.textBlock.text = "BOWL";
-  //   }
-
-  //   if(button.textBlock.text == "SET POWER") {
-  //     scene.stopAnimation(powerMeter, "powerMeterAnim")
-  //     scene.beginAnimation(arrow, 0, 2 * frameRate, true);
-  //     button.textBlock.text = "SET ROTATION"
-  //   }
-
-   
-
-    // scene.stopAllAnimations();
-
-    // setTimeout(() => {
-    //   button.isEnabled = true;
-    //   button.alpha = 1;
-
-    //   scene.beginAnimation(arrow, 0, 2 * frameRate, true);
-    //   scene.beginAnimation(powerMeter, 0, 2 * frameRate, true);
-
-    //   ball.physicsImpostor.dispose();
-
-    //   ball.position.x = 0;
-    //   ball.position.y = 2;
-    //   ball.position.z = -laneLength * 0.25;
-    // }, 7000);
-  // });
 
   // run the main render loop
   engine.runRenderLoop(() => scene.render());

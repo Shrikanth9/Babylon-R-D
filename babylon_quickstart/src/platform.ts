@@ -42,19 +42,6 @@ export function makePlatform(laneLength : number, ballSize : number): void {
   laneMat.diffuseTexture = new Texture("https://pbs.twimg.com/media/DHCQORGWsAA0nyE.jpg", scene);
   lane.material = laneMat;
 
-  // const wallA = MeshBuilder.CreateBox(
-  //   "left",
-  //   { width: 0.5, height: 10, depth: 10 },
-  //   scene
-  // );
-  // wallA.position.set(
-  //   laneWidth * 0.5 + laneTrim + 0.25,
-  //   0,
-  //   laneLength * 0.5 - 3
-  // );
-  // const wallB = wallA.createInstance("wallB");
-  // wallB.position.x *= -1;
-
   laneBase.dispose();
   gutterA.dispose();
   gutterB.dispose();
