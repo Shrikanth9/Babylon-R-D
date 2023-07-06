@@ -39,7 +39,7 @@ export function makePlatform(laneLength : number, ballSize : number): void {
   const lane = stepB.toMesh("lane", null, scene);
 
   var laneMat = new StandardMaterial("laneMat", scene);
-  laneMat.diffuseTexture = new Texture("https://pbs.twimg.com/media/DHCQORGWsAA0nyE.jpg", scene);
+  laneMat.diffuseTexture = new Texture("assets/platform_texture.jpg", scene);
   lane.material = laneMat;
 
   laneBase.dispose();

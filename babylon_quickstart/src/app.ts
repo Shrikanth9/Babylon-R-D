@@ -36,7 +36,7 @@ async function main(): Promise<void> {
 
   var ball = makeSphere(ballSize);
   var ballMat = new StandardMaterial("ballTexture", scene);
-  ballMat.diffuseTexture = new Texture("https://cdn.dribbble.com/users/124935/screenshots/4042789/media/06028ada246638b0b62c7966f9d4a251.png");
+  ballMat.diffuseTexture = new Texture("assets/ball_texture.png");
   ball.material = ballMat;
 
   // Create and Play the particle effect.
@@ -103,7 +103,7 @@ async function main(): Promise<void> {
 
       cylinder = makeCylinder();
       var cylinderMat = new StandardMaterial("cylinderMat", scene);
-      cylinderMat.diffuseTexture = new Texture("https://static.vecteezy.com/system/resources/thumbnails/002/174/599/small/realistic-brown-wood-template-free-vector.jpg", scene);
+      cylinderMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);
       cylinder.material = cylinderMat;
       rackPins();
       cylinder.dispose();
@@ -127,7 +127,7 @@ const calcPower = (duration : number) : number => {
 
   var cylinder = makeCylinder();
   var cylinderMat = new StandardMaterial("cylinderMat", scene);
-  cylinderMat.diffuseTexture = new Texture("https://static.vecteezy.com/system/resources/thumbnails/002/174/599/small/realistic-brown-wood-template-free-vector.jpg", scene);
+  cylinderMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);
   cylinder.material = cylinderMat;
 
   // var pinShape = makePinShape(smoothShape);
