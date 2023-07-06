@@ -1,17 +1,17 @@
-import { Action, ActionManager, AmmoJSPlugin, Color3, Curve3, ExecuteCodeAction, InterpolateValueAction, Mesh, PointerDragBehavior, StandardMaterial, Texture, TextureUsage, Vector3 } from "@babylonjs/core";
+import { AmmoJSPlugin, Color3,  Curve3, Mesh, PointerDragBehavior, SceneLoader, StandardMaterial, Texture, Vector3 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
 import {
   scene,
   engine,
-  createArrow,
-  createPowerMeter,
   applyImpulse,
 } from "./scene";
-import { makeSphere } from "./sphere";
+import { makeSphere } from "./ball";
 import { makeCylinder } from "./cylinder";
 import { makePlatform } from "./platform";
 import { AdvancedDynamicTexture } from "@babylonjs/gui";
 import "@babylonjs/loaders"
+import { createParticle } from "./particles";
+import { makeGround } from "./ground";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -20,9 +20,18 @@ async function main(): Promise<void> {
 
   const laneLength = 90;
   const ballSize = 1;
-  var ballthrown = false;
+
+
+  const ground = makeGround();
+
+  var groundMat = new StandardMaterial("groundMat");
+  groundMat.diffuseColor = Color3.Green();
+  ground.material = groundMat
+
 
   makePlatform(laneLength, ballSize);
+
+  // const _squaredWalls = await SceneLoader.ImportMeshAsync('', '', cubeMesh, scene, undefined, '.glb');
   const advancedTextures = [
     AdvancedDynamicTexture.CreateFullscreenUI("myUI", true, scene),
   ];
@@ -31,6 +40,14 @@ async function main(): Promise<void> {
   var ballMat = new StandardMaterial("ballTexture", scene);
   ballMat.diffuseTexture = new Texture("https://cdn.dribbble.com/users/124935/screenshots/4042789/media/06028ada246638b0b62c7966f9d4a251.png");
   ball.material = ballMat;
+
+  // Create and Play the particle effect.
+
+  // var particle = createParticle();
+
+  // particle.emitter = ball.getAbsolutePosition();
+
+  // particle.start();
 
   // ball.actionManager = new ActionManager(scene);
 

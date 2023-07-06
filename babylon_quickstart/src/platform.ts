@@ -11,7 +11,7 @@ export function makePlatform(laneLength : number, ballSize : number): void {
     "base",
     {
       width: laneWidth + gutterSize * 2 + laneTrim * 0.2,
-      height: 2,
+      height: 1,
       depth: laneLength,
     },
     scene
@@ -39,7 +39,7 @@ export function makePlatform(laneLength : number, ballSize : number): void {
   const lane = stepB.toMesh("lane", null, scene);
 
   var laneMat = new StandardMaterial("laneMat", scene);
-  laneMat.diffuseTexture = new Texture("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSII8xpXG4x-l8MIV4prOiIaX7owRSXGoMWg7v6cwvv-ddA0ieuVZ_1jpEaIqX3MacAPf8", scene);
+  laneMat.diffuseTexture = new Texture("https://pbs.twimg.com/media/DHCQORGWsAA0nyE.jpg", scene);
   lane.material = laneMat;
 
   // const wallA = MeshBuilder.CreateBox(
