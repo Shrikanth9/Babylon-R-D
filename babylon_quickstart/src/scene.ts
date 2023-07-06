@@ -28,7 +28,7 @@ function createCamera(canvas: HTMLCanvasElement, scene: Scene): void {
     radius,
     target,
     scene
-  ).attachControl(canvas, true);
+  ).detachControl();
 }
 
 function createLight(scene: Scene): void {

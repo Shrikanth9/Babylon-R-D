@@ -31,7 +31,10 @@ async function main(): Promise<void> {
 
   makePlatform(laneLength, ballSize);
 
-  // const _squaredWalls = await SceneLoader.ImportMeshAsync('', '', cubeMesh, scene, undefined, '.glb');
+  // const _squaredWalls = await SceneLoader.ImportMeshAsync('', '/assets/', "fire-particles", scene);
+
+  // console.log(_squaredWalls);
+  
   const advancedTextures = [
     AdvancedDynamicTexture.CreateFullscreenUI("myUI", true, scene),
   ];
@@ -42,18 +45,10 @@ async function main(): Promise<void> {
   ball.material = ballMat;
 
   // Create and Play the particle effect.
-
   // var particle = createParticle();
-
   // particle.emitter = ball.getAbsolutePosition();
-
   // particle.start();
 
-  // ball.actionManager = new ActionManager(scene);
-
-  // ball.actionManager.registerAction(new ExecuteCodeAction(ActionManager.OnKeyUpTrigger, (event) => {
-  //     console.log("Touch start position ", event.pointerX);
-  // }))
   
   // Ball swiping logic.
   var pointerDragBehavior = new PointerDragBehavior();
