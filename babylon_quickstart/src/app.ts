@@ -1,4 +1,5 @@
 import { AmmoJSPlugin, Color3, Mesh, PointerDragBehavior, StandardMaterial, Texture, Vector3 } from "@babylonjs/core";
+import {Inspector} from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
 import {
   scene,
@@ -6,10 +7,11 @@ import {
   applyImpulse,
 } from "./scene";
 import { makeSphere } from "./ball";
-import { makeCylinder } from "./cylinder";
+import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
 import "@babylonjs/loaders"
 import { makeGround } from "./ground";
+import { createParticle } from "./particles";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -33,19 +35,20 @@ async function main(): Promise<void> {
 
   // console.log(_squaredWalls);
 
-
   var ball = makeSphere(ballSize);
+
+  // Adding ball texture.
   var ballMat = new StandardMaterial("ballTexture", scene);
   ballMat.diffuseTexture = new Texture("assets/ball_texture.png");
   ball.material = ballMat;
 
-  // Create and Play the particle effect.
+  // // Create and Play the particle effect.
   // var particle = createParticle();
   // particle.emitter = ball.getAbsolutePosition();
   // particle.start();
 
   
-  // Ball swiping logic.
+  // Ball swiping events.
   var pointerDragBehavior = new PointerDragBehavior();
   ball.addBehavior(pointerDragBehavior);
 
@@ -56,7 +59,7 @@ async function main(): Promise<void> {
   var SwipeStart : Vector3;
   var SwipeEnd : Vector3;
 
-  var cylinderArray : Mesh[] = [];
+  var stumpArray : Mesh[] = [];
 
   var startTime : number;
 
@@ -88,10 +91,11 @@ async function main(): Promise<void> {
      applyImpulse(ball, 0, direction)
    }
 
+   // Reset ball and stumps.
    setTimeout(() => {
 
-      for(let i=0; i<cylinderArray.length; ++i) {
-          cylinderArray[i].dispose();
+      for(let i=0; i<stumpArray.length; ++i) {
+          stumpArray[i].dispose();
       }
 
       ball.physicsImpostor.dispose();
@@ -101,17 +105,17 @@ async function main(): Promise<void> {
       ball.position.z = -laneLength * 0.1;
       ball.addBehavior(pointerDragBehavior);
 
-      cylinder = makeCylinder();
-      var cylinderMat = new StandardMaterial("cylinderMat", scene);
-      cylinderMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);
-      cylinder.material = cylinderMat;
-      rackPins();
-      cylinder.dispose();
+      stump = makeStump();
+      var stumpMat = new StandardMaterial("cylinderMat", scene);
+      stumpMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);
+      stump.material = stumpMat;
+      rackStumps();
+      stump.dispose();
       
    }, 5000);
 })
 
-
+// Calculate power based on swiping duration.
 const calcPower = (duration : number) : number => {
 
    var power = Math.abs(600 - (duration * 600));
@@ -125,37 +129,39 @@ const calcPower = (duration : number) : number => {
   ball.position.z = -laneLength * 0.1;
   
 
-  var cylinder = makeCylinder();
-  var cylinderMat = new StandardMaterial("cylinderMat", scene);
-  cylinderMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);
-  cylinder.material = cylinderMat;
+  var stump = makeStump();
+  var stumpMat = new StandardMaterial("cylinderMat", scene);
+  stumpMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);
+  stump.material = stumpMat;
 
   // var pinShape = makePinShape(smoothShape);
 
-  var pinPositions = [
+  var stumpPositions = [
     new Vector3(0, 0.3, 35),
     new Vector3(-0.5, 0.3, 35),
     new Vector3(0.5, 0.3, 35),
   ];
 
-  const rackPins = () => {
+  const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
-      var cylinderClone = cylinder.clone("cylinderClone" + i);
-      cylinderClone.position.x = pinPositions[i].x;
-      cylinderClone.position.z = pinPositions[i].z;
-      cylinderClone.position.y = 0.8;
+      var stumpClone = stump.clone("cylinderClone" + i);
+      stumpClone.position.x = stumpPositions[i].x;
+      stumpClone.position.z = stumpPositions[i].z;
+      stumpClone.position.y = 0.8;
 
-      cylinderArray.push(cylinderClone);
+      stumpArray.push(stumpClone);
     }
   };
 
-  // Arrange the pins.
-  rackPins();
+  // Arrange the stumps.
+  rackStumps();
 
-  cylinder.dispose();
+  stump.dispose();
 
   // run the main render loop
   engine.runRenderLoop(() => scene.render());
+
+  Inspector.Show(scene, {});
 }
 
 main();

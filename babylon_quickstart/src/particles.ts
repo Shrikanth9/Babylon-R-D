@@ -2,8 +2,8 @@ import { ParticleSystem, Texture } from "@babylonjs/core"
 import {scene} from "./scene"
 
 export const createParticle = () => {
-    const particleSystem = new ParticleSystem("particles", 2000, scene);
-    particleSystem.particleTexture = new Texture("https://img1a.flixcart.com/linchpin-web/batman-returns/firered.plist", scene);
+    const particleSystem = new ParticleSystem("particles", 1, scene);
+    particleSystem.particleTexture = new Texture("assets/fire-particles.png", scene);
 
     return particleSystem;
 }
