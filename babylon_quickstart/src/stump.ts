@@ -8,7 +8,7 @@ export const makeStump = () => {
     scene
   );
   stump.position = new Vector3(0, 0.8, 20);
-  // cylinder.visibility = 0;
+
   stump.physicsImpostor = new PhysicsImpostor(
     stump,
     PhysicsImpostor.CylinderImpostor,

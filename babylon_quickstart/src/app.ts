@@ -12,6 +12,7 @@ import { makePlatform } from "./platform";
 import "@babylonjs/loaders"
 import { makeGround } from "./ground";
 import { createParticle } from "./particles";
+import { makeBat } from "./bat";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -23,6 +24,8 @@ async function main(): Promise<void> {
 
 
   const ground = makeGround();
+
+  var bat = makeBat();
 
   var groundMat = new StandardMaterial("groundMat");
   groundMat.diffuseColor = Color3.Green();

@@ -7,6 +7,8 @@ export const makeGround = () => {
     ground.position.y = -3;
 
 
+    console.log("This is ground ", ground);
+
     ground.physicsImpostor = new PhysicsImpostor(
         ground,
         PhysicsImpostor.PlaneImpostor,
