@@ -87,15 +87,19 @@ async function main(): Promise<void> {
       console.log("Direction ", direction);
 
       if (direction.y > 0.5 && SwipeEnd.y > 4.5 && duration < 1) {
+
+
         applyImpulseToBall(ball, calcPower(duration), direction);
-        camera.targetHost = ball;
+        ball.physicsImpostor.registerOnPhysicsCollide([bat.physicsImpostor], () => {
+              camera.targetHost = ball;
+              camera.alpha = Math.PI / 2;
+        })
       } else {
         applyImpulseToBall(ball, 0, direction);
       }
 
       // Reset ball and stumps.
       setTimeout(() => {
-
         camera.restoreState();
 
         for (let i = 0; i < stumpArray.length; ++i) {
@@ -116,7 +120,7 @@ async function main(): Promise<void> {
         stump.material = stumpMat;
         rackStumps();
         stump.dispose();
-      }, 5000);
+      }, 8000);
     });
   };
 

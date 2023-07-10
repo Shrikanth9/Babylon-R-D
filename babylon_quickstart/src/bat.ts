@@ -17,6 +17,7 @@ export const makeBat = async() => {
     }
   );
 
+  
   return physicsRoot;
 };
 
