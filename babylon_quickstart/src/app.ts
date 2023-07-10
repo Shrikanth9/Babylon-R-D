@@ -124,34 +124,9 @@ async function main(): Promise<void> {
     pointerDragBehavior.useObjectOrientationForDragging = false;
     pointerDragBehavior.updateDragPlane = false;
     pointerDragBehavior.moveAttached = false;
-
-    var SwipeStart: Vector3;
-    var SwipeEnd: Vector3;
-
-    var startTime: number;
-
-    pointerDragBehavior.onDragStartObservable.add((event) => {
-      startTime = Date.now();
-    });
     
     pointerDragBehavior.onDragObservable.add((event) => {
       bat.position = event.dragPlanePoint;
-    })
-
-    pointerDragBehavior.onDragEndObservable.add((event) => {
-      bat.removeBehavior(pointerDragBehavior);
-
-      SwipeEnd = event.dragPlanePoint;
-
-      var duration = (Date.now() - startTime) / 1000;
-      console.log("Swipestart ", SwipeStart);
-      console.log("Swipeend ", SwipeEnd);
-      console.log("Duration ", duration);
-
-      var direction = SwipeEnd.subtract(SwipeStart).normalize();
-
-      console.log("Direction ", direction);
-    
     })
 }
 

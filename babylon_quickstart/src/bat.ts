@@ -9,9 +9,9 @@ import {
 import { scene } from "./scene";
 
 export const makeBat = async() => {
-  var physicsRoot =  await SceneLoader.ImportMeshAsync("", "assets/", "cricket_bat.babylon", scene).then(
+  var physicsRoot =  await SceneLoader.ImportMeshAsync("", "assets/", "updated_cricket_bat.glb", scene).then(
     (batMeshes) => {
-      var physicsRoot = makePhysicsObject(batMeshes.meshes, scene, 0.7);
+      var physicsRoot = makePhysicsObject(batMeshes.meshes, scene, 0.5);
 
       return physicsRoot;
     }
@@ -50,7 +50,7 @@ function makePhysicsObject(
   physicsRoot.rotation.y = Math.PI / 2;
   // Scale the root object and turn it into a physics impsotor
   physicsRoot.scaling.scaleInPlace(scaling);
-  physicsRoot.position = new Vector3(0, -2, 25);
+  physicsRoot.position = new Vector3(0, 3, 25);
   // physicsRoot.position.z += 20;
   physicsRoot.physicsImpostor = new PhysicsImpostor(
     physicsRoot,
