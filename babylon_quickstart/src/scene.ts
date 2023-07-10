@@ -51,13 +51,21 @@ function makeScene(): Scene {
   return scene;
 }
 
-export const applyImpulse = (sphere: Mesh, power: number, direction : Vector3) => {
-  const impulseDirection = new Vector3(0.5 * direction.x, direction.y * 0.05, 2 * direction.z);
+export const applyImpulse = (
+  sphere: Mesh,
+  power: number,
+  direction: Vector3
+) => {
+  const impulseDirection = new Vector3(
+    0.5 * direction.x,
+    direction.y * 0.05,
+    2 * direction.z
+  );
 
   sphere.physicsImpostor = new PhysicsImpostor(
     sphere,
     PhysicsImpostor.SphereImpostor,
-    { mass: 10, restitution: 5},
+    { mass: 10, restitution: 5 },
     scene
   );
 

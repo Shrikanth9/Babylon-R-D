@@ -1,17 +1,20 @@
-import { AmmoJSPlugin, Color3, Mesh, PointerDragBehavior, StandardMaterial, Texture, Vector3 } from "@babylonjs/core";
-import {Inspector} from "@babylonjs/inspector";
-import Ammo from "ammojs-typed";
 import {
-  scene,
-  engine,
-  applyImpulse,
-} from "./scene";
+  AmmoJSPlugin,
+  Color3,
+  Mesh,
+  PointerDragBehavior,
+  StandardMaterial,
+  Texture,
+  Vector3,
+} from "@babylonjs/core";
+import { Inspector } from "@babylonjs/inspector";
+import Ammo from "ammojs-typed";
+import { scene, engine, applyImpulse as applyImpulseToBall, applyImpulse } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
-import "@babylonjs/loaders"
+import "@babylonjs/loaders";
 import { makeGround } from "./ground";
-import { createParticle } from "./particles";
 import { makeBat } from "./bat";
 
 async function main(): Promise<void> {
@@ -22,15 +25,13 @@ async function main(): Promise<void> {
   const laneLength = 90;
   const ballSize = 1;
 
-
   const ground = makeGround();
 
-  var bat = makeBat();
+  var bat = await makeBat();
 
   var groundMat = new StandardMaterial("groundMat");
   groundMat.diffuseColor = Color3.Green();
-  ground.material = groundMat
-
+  ground.material = groundMat;
 
   makePlatform(laneLength, ballSize);
 
@@ -50,87 +51,124 @@ async function main(): Promise<void> {
   // particle.emitter = ball.getAbsolutePosition();
   // particle.start();
 
-  
+  var stumpArray: Mesh[] = [];
+
   // Ball swiping events.
-  var pointerDragBehavior = new PointerDragBehavior();
-  ball.addBehavior(pointerDragBehavior);
+  const initBallSwipe = (): void => {
+    var pointerDragBehavior = new PointerDragBehavior();
+    ball.addBehavior(pointerDragBehavior);
 
-  pointerDragBehavior.useObjectOrientationForDragging = false;
-  pointerDragBehavior.updateDragPlane = false;
-  pointerDragBehavior.moveAttached = false;
+    pointerDragBehavior.useObjectOrientationForDragging = false;
+    pointerDragBehavior.updateDragPlane = false;
+    pointerDragBehavior.moveAttached = false;
 
-  var SwipeStart : Vector3;
-  var SwipeEnd : Vector3;
+    var SwipeStart: Vector3;
+    var SwipeEnd: Vector3;
 
-  var stumpArray : Mesh[] = [];
+    var startTime: number;
 
-  var startTime : number;
-
-  pointerDragBehavior.onDragStartObservable.add((event) => {
+    pointerDragBehavior.onDragStartObservable.add((event) => {
       SwipeStart = event.dragPlanePoint;
       startTime = Date.now();
-  })
+    });
 
-  pointerDragBehavior.onDragEndObservable.add((event) => {
+    pointerDragBehavior.onDragEndObservable.add((event) => {
+      ball.removeBehavior(pointerDragBehavior);
 
-    ball.removeBehavior(pointerDragBehavior);
+      SwipeEnd = event.dragPlanePoint;
 
-    SwipeEnd = event.dragPlanePoint;
+      var duration = (Date.now() - startTime) / 1000;
+      console.log("Swipestart ", SwipeStart);
+      console.log("Swipeend ", SwipeEnd);
+      console.log("Duration ", duration);
 
-    var duration = (Date.now() - startTime) / 1000;
-    console.log("Swipestart ", SwipeStart);
-    console.log("Swipeend ", SwipeEnd);
-    console.log("Duration ", duration);
-    
+      var direction = SwipeEnd.subtract(SwipeStart).normalize();
 
-    var direction = SwipeEnd.subtract(SwipeStart).normalize();
-    
-    console.log("Direction ", direction)
-    
-   if(direction.y > 0.5 && SwipeEnd.y > 4.5 && duration < 1) {
-     applyImpulse(ball, calcPower(duration), direction)
-    }
-    else {
-     applyImpulse(ball, 0, direction)
-   }
+      console.log("Direction ", direction);
 
-   // Reset ball and stumps.
-   setTimeout(() => {
-
-      for(let i=0; i<stumpArray.length; ++i) {
-          stumpArray[i].dispose();
+      if (direction.y > 0.5 && SwipeEnd.y > 4.5 && duration < 1) {
+        applyImpulseToBall(ball, calcPower(duration), direction);
+      } else {
+        applyImpulseToBall(ball, 0, direction);
       }
 
-      ball.physicsImpostor.dispose();
-      ball.rotation = Vector3.Zero();
-      ball.position.x = 0;
-      ball.position.y = 5;
-      ball.position.z = -laneLength * 0.1;
-      ball.addBehavior(pointerDragBehavior);
+      // Reset ball and stumps.
+      setTimeout(() => {
+        for (let i = 0; i < stumpArray.length; ++i) {
+          stumpArray[i].dispose();
+        }
 
-      stump = makeStump();
-      var stumpMat = new StandardMaterial("cylinderMat", scene);
-      stumpMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);
-      stump.material = stumpMat;
-      rackStumps();
-      stump.dispose();
-      
-   }, 5000);
-})
+        ball.physicsImpostor.dispose();
+        ball.rotation = Vector3.Zero();
+        ball.position = new Vector3(0, 5, -laneLength * 0.1);
+        ball.addBehavior(pointerDragBehavior);
 
-// Calculate power based on swiping duration.
-const calcPower = (duration : number) : number => {
+        stump = makeStump();
+        stumpMat = new StandardMaterial("cylinderMat", scene);
+        stumpMat.diffuseTexture = new Texture(
+          "assets/stump_texture.jpg",
+          scene
+        );
+        stump.material = stumpMat;
+        rackStumps();
+        stump.dispose();
+      }, 5000);
+    });
+  };
 
-   var power = Math.abs(600 - (duration * 600));
+  const initBatEvents = (): void => {
 
-   console.log("Power is ", power);
+    var pointerDragBehavior = new PointerDragBehavior();
+    bat.addBehavior(pointerDragBehavior);
 
-   return power;
+    pointerDragBehavior.useObjectOrientationForDragging = false;
+    pointerDragBehavior.updateDragPlane = false;
+    pointerDragBehavior.moveAttached = false;
+
+    var SwipeStart: Vector3;
+    var SwipeEnd: Vector3;
+
+    var startTime: number;
+
+    pointerDragBehavior.onDragStartObservable.add((event) => {
+      startTime = Date.now();
+    });
+    
+    pointerDragBehavior.onDragObservable.add((event) => {
+      bat.position = event.dragPlanePoint;
+    })
+
+    pointerDragBehavior.onDragEndObservable.add((event) => {
+      bat.removeBehavior(pointerDragBehavior);
+
+      SwipeEnd = event.dragPlanePoint;
+
+      var duration = (Date.now() - startTime) / 1000;
+      console.log("Swipestart ", SwipeStart);
+      console.log("Swipeend ", SwipeEnd);
+      console.log("Duration ", duration);
+
+      var direction = SwipeEnd.subtract(SwipeStart).normalize();
+
+      console.log("Direction ", direction);
+    
+    })
 }
+
+  initBallSwipe();
+  initBatEvents();
+
+  // Calculate power based on swiping duration.
+  const calcPower = (duration: number): number => {
+    var power = Math.abs(600 - duration * 600);
+
+    console.log("Power is ", power);
+
+    return power;
+  };
 
   ball.position.y = 5;
   ball.position.z = -laneLength * 0.1;
-  
 
   var stump = makeStump();
   var stumpMat = new StandardMaterial("cylinderMat", scene);

@@ -1,7 +1,5 @@
 import {
   AbstractMesh,
-  FreeCamera,
-  ISceneLoaderAsyncResult,
   Mesh,
   PhysicsImpostor,
   Scene,
@@ -10,15 +8,19 @@ import {
 } from "@babylonjs/core";
 import { scene } from "./scene";
 
-export const makeBat = () => {
-  SceneLoader.ImportMeshAsync("", "assets/", "cricket_bat.babylon", scene).then(
+export const makeBat = async() => {
+  var physicsRoot =  await SceneLoader.ImportMeshAsync("", "assets/", "cricket_bat.babylon", scene).then(
     (batMeshes) => {
-      var physicsRoot = makePhysicsObject(batMeshes.meshes, scene, 1);
+      var physicsRoot = makePhysicsObject(batMeshes.meshes, scene, 0.7);
 
       return physicsRoot;
     }
   );
+
+  return physicsRoot;
 };
+
+
 
 function makePhysicsObject(
   newMeshes: AbstractMesh[],
@@ -45,9 +47,10 @@ function makePhysicsObject(
     scene
   );
 
+  physicsRoot.rotation.y = Math.PI / 2;
   // Scale the root object and turn it into a physics impsotor
   physicsRoot.scaling.scaleInPlace(scaling);
-  physicsRoot.position = new Vector3(0, -4, 25);
+  physicsRoot.position = new Vector3(0, -2, 25);
   // physicsRoot.position.z += 20;
   physicsRoot.physicsImpostor = new PhysicsImpostor(
     physicsRoot,
