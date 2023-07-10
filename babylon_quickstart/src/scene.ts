@@ -9,20 +9,24 @@ import {
   Mesh,
 } from "@babylonjs/core";
 
-function createCamera(canvas: HTMLCanvasElement, scene: Scene): void {
+function createCamera(canvas: HTMLCanvasElement, scene: Scene) {
   const alpha = -Math.PI / 2;
   const beta = Math.PI / 2.5;
   const radius = 20;
   const target: Vector3 = new Vector3(0, 2, 0);
 
-  new ArcRotateCamera(
+  const camera = new ArcRotateCamera(
     "Camera",
     alpha,
     beta,
     radius,
     target,
     scene
-  ).detachControl();
+  );
+
+  camera.attachControl(canvas, true);
+
+  return camera;
 }
 
 function createLight(scene: Scene): void {
@@ -44,14 +48,14 @@ function createCanvas() {
 
 function makeScene(): Scene {
   const scene = new Scene(engine);
-  createCamera(canvas, scene);
+  // createCamera(canvas, scene);
   createLight(scene);
   setBackground(scene);
 
   return scene;
 }
 
-export const applyImpulse = (
+export const applyImpulseToBall = (
   sphere: Mesh,
   power: number,
   direction: Vector3
@@ -78,3 +82,4 @@ export const applyImpulse = (
 export const canvas = createCanvas();
 export const engine = new Engine(canvas, true);
 export const scene = makeScene();
+export const camera = createCamera(canvas, scene);

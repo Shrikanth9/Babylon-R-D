@@ -9,7 +9,7 @@ import {
 } from "@babylonjs/core";
 import { Inspector } from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
-import { scene, engine, applyImpulse as applyImpulseToBall, applyImpulse } from "./scene";
+import { scene, engine, applyImpulseToBall } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
@@ -117,22 +117,21 @@ async function main(): Promise<void> {
   };
 
   const initBatEvents = (): void => {
-
     var pointerDragBehavior = new PointerDragBehavior();
     bat.addBehavior(pointerDragBehavior);
 
     pointerDragBehavior.useObjectOrientationForDragging = false;
     pointerDragBehavior.updateDragPlane = false;
     pointerDragBehavior.moveAttached = false;
-    
+
     pointerDragBehavior.onDragObservable.add((event) => {
-    if(event.dragPlanePoint.x > -3 && event.dragPlanePoint.x < 3)
-      bat.position.x = event.dragPlanePoint.x;
-      if(event.dragPlanePoint.y > 3 && event.dragPlanePoint.y < 6) {
-        bat.position.y = event.dragPlanePoint.y; 
+      if (event.dragPlanePoint.x > -3 && event.dragPlanePoint.x < 3)
+        bat.position.x = event.dragPlanePoint.x;
+      if (event.dragPlanePoint.y > 3 && event.dragPlanePoint.y < 6) {
+        bat.position.y = event.dragPlanePoint.y;
       }
-    })
-}
+    });
+  };
 
   initBallSwipe();
   initBatEvents();
