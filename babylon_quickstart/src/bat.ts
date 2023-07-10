@@ -1,24 +1,60 @@
-import { PhysicsImpostor, SceneLoader, Vector3} from "@babylonjs/core"
-import {scene} from "./scene"
+import {
+  AbstractMesh,
+  FreeCamera,
+  ISceneLoaderAsyncResult,
+  Mesh,
+  PhysicsImpostor,
+  Scene,
+  SceneLoader,
+  Vector3,
+} from "@babylonjs/core";
+import { scene } from "./scene";
 
 export const makeBat = () => {
+  SceneLoader.ImportMeshAsync("", "assets/", "cricket_bat.babylon", scene).then(
+    (batMeshes) => {
+      var physicsRoot = makePhysicsObject(batMeshes.meshes, scene, 1);
 
-    SceneLoader.ImportMeshAsync("", "assets/", "cricket_bat.babylon", scene).then((batMesh) => {
-          console.log(batMesh.meshes);
+      return physicsRoot;
+    }
+  );
+};
 
-          batMesh.meshes[0].position = new Vector3(0, -4, 35);
+function makePhysicsObject(
+  newMeshes: AbstractMesh[],
+  scene: Scene,
+  scaling: number
+) {
+  // Create physics root and position it to be the center of mass for the imported mesh
+  var physicsRoot = new Mesh("physicsRoot", scene);
+  physicsRoot.addChild(newMeshes[1]);
 
-          batMesh.meshes[1].scaling = new Vector3(4, 4, 4)
+  console.log(newMeshes);
 
+  // Add all root nodes within the loaded gltf to the physics root
+  newMeshes.forEach((m: AbstractMesh) => {
+    if (m.parent == null) {
+      physicsRoot.addChild(m);
+    }
+  });
 
-          var hitBat = batMesh.meshes[1];
+  newMeshes[1].physicsImpostor = new PhysicsImpostor(
+    newMeshes[1],
+    PhysicsImpostor.BoxImpostor,
+    { mass: 0 },
+    scene
+  );
 
+  // Scale the root object and turn it into a physics impsotor
+  physicsRoot.scaling.scaleInPlace(scaling);
+  physicsRoot.position = new Vector3(0, -4, 25);
+  // physicsRoot.position.z += 20;
+  physicsRoot.physicsImpostor = new PhysicsImpostor(
+    physicsRoot,
+    PhysicsImpostor.BoxImpostor,
+    { mass: 0 },
+    scene
+  );
 
-        //   hitBat.scaling = new Vector3(hitBat.scaling.x + 1, hitBat.scaling.y + 1, hitBat.scaling.z + 1)
-
-          hitBat.physicsImpostor = new PhysicsImpostor(hitBat, PhysicsImpostor.BoxImpostor, {mass : 0, restitution : 0.02, friction : 0.5});
-
-          return hitBat;
-    })
-
+  return physicsRoot;
 }
