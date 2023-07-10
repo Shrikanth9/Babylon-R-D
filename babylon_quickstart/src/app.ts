@@ -7,7 +7,6 @@ import {
   Texture,
   Vector3,
 } from "@babylonjs/core";
-import { Inspector } from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
 import { scene, engine, applyImpulseToBall, camera } from "./scene";
 import { makeSphere } from "./ball";
