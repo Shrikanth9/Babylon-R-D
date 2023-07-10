@@ -126,7 +126,11 @@ async function main(): Promise<void> {
     pointerDragBehavior.moveAttached = false;
     
     pointerDragBehavior.onDragObservable.add((event) => {
-      bat.position = event.dragPlanePoint;
+    if(event.dragPlanePoint.x > -3 && event.dragPlanePoint.x < 3)
+      bat.position.x = event.dragPlanePoint.x;
+      if(event.dragPlanePoint.y > 3 && event.dragPlanePoint.y < 6) {
+        bat.position.y = event.dragPlanePoint.y; 
+      }
     })
 }
 
