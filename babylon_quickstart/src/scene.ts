@@ -24,7 +24,9 @@ function createCamera(canvas: HTMLCanvasElement, scene: Scene) {
     scene
   );
 
-  camera.attachControl(canvas, true);
+  camera.detachControl();
+
+  camera.storeState();
 
   return camera;
 }

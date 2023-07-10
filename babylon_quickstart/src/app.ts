@@ -9,7 +9,7 @@ import {
 } from "@babylonjs/core";
 import { Inspector } from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
-import { scene, engine, applyImpulseToBall } from "./scene";
+import { scene, engine, applyImpulseToBall, camera } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
@@ -88,12 +88,16 @@ async function main(): Promise<void> {
 
       if (direction.y > 0.5 && SwipeEnd.y > 4.5 && duration < 1) {
         applyImpulseToBall(ball, calcPower(duration), direction);
+        camera.targetHost = ball;
       } else {
         applyImpulseToBall(ball, 0, direction);
       }
 
       // Reset ball and stumps.
       setTimeout(() => {
+
+        camera.restoreState();
+
         for (let i = 0; i < stumpArray.length; ++i) {
           stumpArray[i].dispose();
         }
