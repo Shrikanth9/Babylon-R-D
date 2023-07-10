@@ -2,7 +2,7 @@ import { MeshBuilder, PhysicsImpostor } from "@babylonjs/core";
 import {scene} from "./scene"
 
 export const makeGround = () => {
-    const ground = MeshBuilder.CreateGround("ground", {width : 150, height : 150}, scene);
+    const ground = MeshBuilder.CreateGround("ground", {width : 300, height : 300}, scene);
     ground.position.z = 3;
     ground.position.y = -3;
 
