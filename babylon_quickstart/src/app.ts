@@ -7,6 +7,7 @@ import {
   Texture,
   Vector3,
 } from "@babylonjs/core";
+import { Inspector } from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
 import { scene, engine, applyImpulseToBall, camera } from "./scene";
 import { makeSphere } from "./ball";
@@ -39,11 +40,6 @@ async function main(): Promise<void> {
   // console.log(_squaredWalls);
 
   var ball = makeSphere(ballSize);
-
-  // Adding ball texture.
-  var ballMat = new StandardMaterial("ballTexture", scene);
-  ballMat.diffuseTexture = new Texture("assets/ball_texture.png");
-  ball.material = ballMat;
 
   // // Create and Play the particle effect.
   // var particle = createParticle();
@@ -193,7 +189,7 @@ async function main(): Promise<void> {
   // run the main render loop
   engine.runRenderLoop(() => scene.render());
 
-  // Inspector.Show(scene, {});
+  Inspector.Show(scene, {});
 }
 
 main();
