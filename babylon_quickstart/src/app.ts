@@ -81,7 +81,7 @@ async function main(): Promise<void> {
 
       console.log("Direction ", direction);
 
-      if (direction.y > 0.5 && SwipeEnd.y > 4.5 && duration < 1) {
+      if (direction.y > 0.5 && SwipeEnd.y > 4.5) {
         applyImpulseToBall(ball, calcPower(duration), direction);
 
         // Camera follow the ball
@@ -189,7 +189,7 @@ async function main(): Promise<void> {
   // run the main render loop
   engine.runRenderLoop(() => scene.render());
 
-  Inspector.Show(scene, {});
+  // Inspector.Show(scene, {});
 }
 
 main();
