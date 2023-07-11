@@ -16,6 +16,7 @@ import { makePlatform } from "./platform";
 import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { makeBat } from "./bat";
+import { createParticle } from "./particles";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -43,7 +44,7 @@ async function main(): Promise<void> {
 
   // // Create and Play the particle effect.
   // var particle = createParticle();
-  // particle.emitter = ball.getAbsolutePosition();
+  // particle.emitter = ball;
   // particle.start();
 
   var stumpArray: Mesh[] = [];
@@ -67,6 +68,11 @@ async function main(): Promise<void> {
       startTime = Date.now();
     });
 
+    // pointerDragBehavior.onDragObservable.add((event) => {
+    //   if (event.dragPlanePoint.x > -1 && event.dragPlanePoint.x < 1)
+    //     ball.position.x = event.dragPlanePoint.x;
+    // });
+
     pointerDragBehavior.onDragEndObservable.add((event) => {
       ball.removeBehavior(pointerDragBehavior);
 
@@ -86,17 +92,19 @@ async function main(): Promise<void> {
 
         // Camera follow the ball
 
+        camera.targetHost = ball;
+        // camera.alpha = Math.PI / 2;
+
         // for (var i = 0; i < 3; ++i) {
         //   ball.physicsImpostor.registerOnPhysicsCollide(
         //     [stumpArray[i].physicsImpostor],
         //     () => {
-        //       camera.targetHost = ball;
-        //       camera.alpha = Math.PI / 2;
+        //       camera.alpha = -Math.PI / 2;
         //     }
         //   );
         // }
       } else {
-        applyImpulseToBall(ball, 0, direction);
+        applyImpulseToBall(ball, 10, direction);
       }
 
       // Reset ball and stumps.
@@ -121,7 +129,7 @@ async function main(): Promise<void> {
         stump.material = stumpMat;
         rackStumps();
         stump.dispose();
-      }, 8000);
+      }, 3000);
     });
   };
 
@@ -147,7 +155,9 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = Math.abs(600 - duration * 600);
+    var power = 600 - duration * 600;
+
+    if (power < 0) power = 10;
 
     console.log("Power is ", power);
 
@@ -165,9 +175,9 @@ async function main(): Promise<void> {
   // var pinShape = makePinShape(smoothShape);
 
   var stumpPositions = [
-    new Vector3(0, 0.3, 35),
-    new Vector3(-0.5, 0.3, 35),
-    new Vector3(0.5, 0.3, 35),
+    new Vector3(0, 0.5, 35),
+    new Vector3(-0.5, 0.5, 35),
+    new Vector3(0.5, 0.5, 35),
   ];
 
   const rackStumps = () => {
@@ -189,7 +199,7 @@ async function main(): Promise<void> {
   // run the main render loop
   engine.runRenderLoop(() => scene.render());
 
-  // Inspector.Show(scene, {});
+  Inspector.Show(scene, {});
 }
 
 main();

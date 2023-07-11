@@ -1,8 +1,13 @@
-import { CSG, MeshBuilder, PhysicsImpostor, StandardMaterial, Texture } from "@babylonjs/core";
+import {
+  CSG,
+  MeshBuilder,
+  PhysicsImpostor,
+  StandardMaterial,
+  Texture,
+} from "@babylonjs/core";
 import { scene } from "./scene";
 
-export function makePlatform(laneLength : number, ballSize : number): void {
-
+export function makePlatform(laneLength: number, ballSize: number): void {
   const gutterSize = ballSize * 0.5;
   const laneWidth = 5.8;
   const laneTrim = 1;
@@ -11,12 +16,12 @@ export function makePlatform(laneLength : number, ballSize : number): void {
     "base",
     {
       width: laneWidth + gutterSize * 2 + laneTrim * 0.2,
-      height: 0.1,
+      height: 0.001,
       depth: laneLength,
     },
     scene
   );
-  laneBase.position.y = -1.0;
+  laneBase.position.y = -1.5;
   const gutterA = MeshBuilder.CreateCylinder("gutterA", {
     height: laneLength + 2,
     diameter: gutterSize,
@@ -49,7 +54,7 @@ export function makePlatform(laneLength : number, ballSize : number): void {
   laneBase.physicsImpostor = new PhysicsImpostor(
     laneBase,
     PhysicsImpostor.PlaneImpostor,
-    { mass: 0, restitution: 0.2, friction: 0.2},
+    { mass: 0, restitution: 0.2, friction: 0.2 },
     scene
   );
 }
