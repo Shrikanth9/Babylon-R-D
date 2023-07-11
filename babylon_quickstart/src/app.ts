@@ -86,13 +86,14 @@ async function main(): Promise<void> {
       console.log("Direction ", direction);
 
       if (direction.y > 0.5 && SwipeEnd.y > 4.5 && duration < 1) {
-
-
         applyImpulseToBall(ball, calcPower(duration), direction);
-        ball.physicsImpostor.registerOnPhysicsCollide([bat.physicsImpostor], () => {
-              camera.targetHost = ball;
-              camera.alpha = Math.PI / 2;
-        })
+        ball.physicsImpostor.registerOnPhysicsCollide(
+          [bat.physicsImpostor],
+          () => {
+            camera.targetHost = ball;
+            camera.alpha = Math.PI / 2;
+          }
+        );
       } else {
         applyImpulseToBall(ball, 0, direction);
       }
