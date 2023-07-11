@@ -26,7 +26,7 @@ async function main(): Promise<void> {
 
   const ground = makeGround();
 
-  var bat = await makeBat();
+  // var bat = await makeBat();
 
   var groundMat = new StandardMaterial("groundMat");
   groundMat.diffuseColor = Color3.Green();
@@ -87,13 +87,18 @@ async function main(): Promise<void> {
 
       if (direction.y > 0.5 && SwipeEnd.y > 4.5 && duration < 1) {
         applyImpulseToBall(ball, calcPower(duration), direction);
-        ball.physicsImpostor.registerOnPhysicsCollide(
-          [bat.physicsImpostor],
-          () => {
-            camera.targetHost = ball;
-            camera.alpha = Math.PI / 2;
-          }
-        );
+
+        // Camera follow the ball
+
+        // for (var i = 0; i < 3; ++i) {
+        //   ball.physicsImpostor.registerOnPhysicsCollide(
+        //     [stumpArray[i].physicsImpostor],
+        //     () => {
+        //       camera.targetHost = ball;
+        //       camera.alpha = Math.PI / 2;
+        //     }
+        //   );
+        // }
       } else {
         applyImpulseToBall(ball, 0, direction);
       }
@@ -124,25 +129,25 @@ async function main(): Promise<void> {
     });
   };
 
-  const initBatEvents = (): void => {
-    var pointerDragBehavior = new PointerDragBehavior();
-    bat.addBehavior(pointerDragBehavior);
+  // const initBatEvents = (): void => {
+  //   var pointerDragBehavior = new PointerDragBehavior();
+  //   bat.addBehavior(pointerDragBehavior);
 
-    pointerDragBehavior.useObjectOrientationForDragging = false;
-    pointerDragBehavior.updateDragPlane = false;
-    pointerDragBehavior.moveAttached = false;
+  //   pointerDragBehavior.useObjectOrientationForDragging = false;
+  //   pointerDragBehavior.updateDragPlane = false;
+  //   pointerDragBehavior.moveAttached = false;
 
-    pointerDragBehavior.onDragObservable.add((event) => {
-      if (event.dragPlanePoint.x > -3 && event.dragPlanePoint.x < 3)
-        bat.position.x = event.dragPlanePoint.x;
-      if (event.dragPlanePoint.y > 3 && event.dragPlanePoint.y < 6) {
-        bat.position.y = event.dragPlanePoint.y;
-      }
-    });
-  };
+  //   pointerDragBehavior.onDragObservable.add((event) => {
+  //     if (event.dragPlanePoint.x > -3 && event.dragPlanePoint.x < 3)
+  //       bat.position.x = event.dragPlanePoint.x;
+  //     if (event.dragPlanePoint.y > 3 && event.dragPlanePoint.y < 6) {
+  //       bat.position.y = event.dragPlanePoint.y;
+  //     }
+  //   });
+  // };
 
   initBallSwipe();
-  initBatEvents();
+  // initBatEvents();
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
