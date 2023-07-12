@@ -74,8 +74,6 @@ async function main(): Promise<void> {
     // });
 
     pointerDragBehavior.onDragEndObservable.add((event) => {
-      ball.removeBehavior(pointerDragBehavior);
-
       SwipeEnd = event.dragPlanePoint;
 
       var duration = (Date.now() - startTime) / 1000;
@@ -90,6 +88,7 @@ async function main(): Promise<void> {
       if (direction.y > 0.5 && SwipeEnd.y > 4.5) {
         applyImpulseToBall(ball, calcPower(duration), direction);
 
+        ball.removeBehavior(pointerDragBehavior);
         // Camera follow the ball
 
         camera.targetHost = ball;
@@ -104,7 +103,7 @@ async function main(): Promise<void> {
         //   );
         // }
       } else {
-        applyImpulseToBall(ball, 10, direction);
+        return;
       }
 
       // Reset ball and stumps.
@@ -157,7 +156,7 @@ async function main(): Promise<void> {
   const calcPower = (duration: number): number => {
     var power = 600 - duration * 600;
 
-    if (power < 0) power = 10;
+    if (power < 0) power = 100;
 
     console.log("Power is ", power);
 
