@@ -199,7 +199,7 @@ async function main(): Promise<void> {
   // run the main render loop
   engine.runRenderLoop(() => scene.render());
 
-  Inspector.Show(scene, {});
+  // Inspector.Show(scene, {});
 }
 
 main();
