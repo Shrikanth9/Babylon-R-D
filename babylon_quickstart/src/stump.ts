@@ -12,9 +12,10 @@ export const makeStump = () => {
   stump.physicsImpostor = new PhysicsImpostor(
     stump,
     PhysicsImpostor.CylinderImpostor,
-    { mass: 50, restitution: 0.02, friction: 0.5 },
+    { mass: 20, restitution: 0.02, friction: 0.5 },
     scene
   );
 
   return stump;
+
 };

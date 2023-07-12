@@ -17,6 +17,7 @@ import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { makeBat } from "./bat";
 import { createParticle } from "./particles";
+import { makeUI } from "./ui";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -35,6 +36,13 @@ async function main(): Promise<void> {
   ground.material = groundMat;
 
   makePlatform(laneLength, ballSize);
+  var ui = makeUI();
+
+  ui.getControlByName("play").onPointerDownObservable.add(() => {
+       initBallSwipe();
+       ui.dispose();
+  })
+  
 
   // const _squaredWalls = await SceneLoader.ImportMeshAsync('', '/assets/', "fire-particles", scene);
 
@@ -149,7 +157,7 @@ async function main(): Promise<void> {
   //   });
   // };
 
-  initBallSwipe();
+  // initBallSwipe();
   // initBatEvents();
 
   // Calculate power based on swiping duration.
