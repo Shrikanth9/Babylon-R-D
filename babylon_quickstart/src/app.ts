@@ -17,7 +17,7 @@ import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { makeBat } from "./bat";
 import { createParticle } from "./particles";
-import { makeUI } from "./ui";
+import { makeGameUI, makeHomeUI } from "./ui";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -36,11 +36,13 @@ async function main(): Promise<void> {
   ground.material = groundMat;
 
   makePlatform(laneLength, ballSize);
-  var ui = makeUI();
+  var ui = makeHomeUI();
 
   ui.getControlByName("play").onPointerDownObservable.add(() => {
        initBallSwipe();
        ui.dispose();
+       ui = makeGameUI();
+
   })
   
 

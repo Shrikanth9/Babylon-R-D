@@ -1,8 +1,11 @@
+import { Color3 } from "@babylonjs/core";
 import { scene } from "./scene";
-import { AdvancedDynamicTexture, Button, Image} from "@babylonjs/gui";
+import { AdvancedDynamicTexture, Button, Image, TextBlock, Control, Rectangle} from "@babylonjs/gui";
 
 
-export const makeUI = () => {
+var advancedTexture : AdvancedDynamicTexture
+
+export const makeHomeUI = () => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
   // var image = new Image("home_logo", "assets/home_logo.png")
@@ -34,4 +37,35 @@ export const makeUI = () => {
   return advancedTexture;
 
 
+}
+
+export const makeGameUI = () => {
+   
+  advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
+
+  var scoreText = new TextBlock("scoreText", "HITS : 0");
+
+  scoreText.color = "white";
+  scoreText.fontSize = "100%"
+
+  var rect1 = createRectangle();
+  rect1.addControl(scoreText);
+
+  rect1.verticalAlignment = Control.VERTICAL_ALIGNMENT_TOP
+  rect1.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_CENTER
+
+  return advancedTexture;
+}
+
+
+var createRectangle = function() {
+  var rect1 = new Rectangle("score");
+  rect1.width = 0.2;
+  rect1.height = "40px";
+  rect1.cornerRadius = 20;
+  rect1.color = "Orange";
+  rect1.thickness = 4;
+  rect1.background = "green";
+  advancedTexture.addControl(rect1);    
+  return rect1;
 }
