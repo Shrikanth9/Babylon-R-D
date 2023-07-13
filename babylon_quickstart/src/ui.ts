@@ -54,15 +54,14 @@ export const makeGameUI = () => {
   rect1.verticalAlignment = Control.VERTICAL_ALIGNMENT_TOP
   rect1.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_CENTER
 
-  return advancedTexture;
+  return scoreText;
 }
 
 
 var createRectangle = function() {
   var rect1 = new Rectangle("score");
   rect1.width = 0.2;
-  rect1.height = "40px";
-  rect1.cornerRadius = 20;
+  rect1.height = 0.04;
   rect1.color = "Orange";
   rect1.thickness = 4;
   rect1.background = "green";

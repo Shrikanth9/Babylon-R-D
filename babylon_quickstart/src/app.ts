@@ -18,11 +18,16 @@ import { makeGround } from "./ground";
 import { makeBat } from "./bat";
 import { createParticle } from "./particles";
 import { makeGameUI, makeHomeUI } from "./ui";
+import { TextBlock } from "@babylonjs/gui";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
   const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
   scene.enablePhysics(new Vector3(0, -9.81, 0), physics);
+
+  var scoreText: TextBlock;
+  var hitcount = 0;
+  var collisionFlag = true;
 
   const laneLength = 90;
   const ballSize = 1;
@@ -39,9 +44,10 @@ async function main(): Promise<void> {
   var ui = makeHomeUI();
 
   ui.getControlByName("play").onPointerDownObservable.add(() => {
-       initBallSwipe();
-       ui.dispose();
-       ui = makeGameUI();
+    
+    initBallSwipe();
+    ui.dispose();
+    scoreText = makeGameUI();
 
   })
   
@@ -108,7 +114,14 @@ async function main(): Promise<void> {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
             () => {
-              camera.alpha = Math.PI / 2;
+              if(collisionFlag) {
+                collisionFlag = false;
+                ++hitcount;
+                scoreText.text = `HITS : ${hitcount}`
+                console.log(ui);
+                camera.alpha = Math.PI / 2;
+              } 
+              
             }
           );
         }
@@ -128,6 +141,8 @@ async function main(): Promise<void> {
         ball.rotation = Vector3.Zero();
         ball.position = new Vector3(0, 5, -laneLength * 0.1);
         ball.addBehavior(pointerDragBehavior);
+
+        collisionFlag = true;
 
         stump = makeStump();
         stumpMat = new StandardMaterial("cylinderMat", scene);
