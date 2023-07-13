@@ -118,9 +118,8 @@ async function main(): Promise<void> {
                 collisionFlag = false;
                 ++hitcount;
                 scoreText.text = `HITS : ${hitcount}`
-                console.log(ui);
-                camera.alpha = Math.PI / 2;
               } 
+              camera.alpha = Math.PI / 2;
               
             }
           );
