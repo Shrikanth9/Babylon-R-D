@@ -104,14 +104,14 @@ async function main(): Promise<void> {
         camera.targetHost = ball;
         // camera.alpha = Math.PI / 2;
 
-        // for (var i = 0; i < 3; ++i) {
-        //   ball.physicsImpostor.registerOnPhysicsCollide(
-        //     [stumpArray[i].physicsImpostor],
-        //     () => {
-        //       camera.alpha = -Math.PI / 2;
-        //     }
-        //   );
-        // }
+        for (var i = 0; i < 3; ++i) {
+          ball.physicsImpostor.registerOnPhysicsCollide(
+            [stumpArray[i].physicsImpostor],
+            () => {
+              camera.alpha = Math.PI / 2;
+            }
+          );
+        }
       } else {
         return;
       }
