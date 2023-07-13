@@ -63,7 +63,7 @@ var createRectangle = function() {
   rect1.width = 0.2;
   rect1.height = 0.04;
   rect1.color = "Orange";
-  rect1.thickness = 4;
+  rect1.thickness = 3;
   rect1.background = "green";
   advancedTexture.addControl(rect1);    
   return rect1;
