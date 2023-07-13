@@ -1,5 +1,4 @@
 import { Color3 } from "@babylonjs/core";
-import { scene } from "./scene";
 import { AdvancedDynamicTexture, Button, Image, TextBlock, Control, Rectangle} from "@babylonjs/gui";
 
 
