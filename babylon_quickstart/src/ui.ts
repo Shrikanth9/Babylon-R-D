@@ -1,5 +1,7 @@
 import { Color3 } from "@babylonjs/core";
 import { AdvancedDynamicTexture, Button, Image, TextBlock, Control, Rectangle} from "@babylonjs/gui";
+import {Animation} from "@babylonjs/core"
+import { scene } from "./scene";
 
 
 var advancedTexture : AdvancedDynamicTexture
@@ -13,6 +15,9 @@ export const makeHomeUI = () => {
 
   image1.width = "399px";
   image1.height = "150px";
+
+
+  
 
   playBtn.width = "120px";
   playBtn.height = "120px"
@@ -41,6 +46,35 @@ export const makeHomeUI = () => {
 export const makeGameUI = () => {
    
   advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
+
+  var pointer = new Image("helper", "assets/pointer.png");
+
+  pointer.width = "150px";
+  pointer.height = "150px";
+
+  pointer.animations = [];
+
+  var animationHideText = new Animation("myAnimation", "alpha", 30, Animation.ANIMATIONTYPE_FLOAT, Animation.ANIMATIONLOOPMODE_CONSTANT);
+
+  var keys = []; 
+
+    keys.push({
+        frame: 0,
+        value: 1
+    });
+
+    keys.push({
+        frame: 30,
+        value: 0
+    }); 
+
+    animationHideText.setKeys(keys);
+
+    pointer.animations.push(animationHideText);
+
+  advancedTexture.addControl(pointer);
+
+  scene.beginAnimation(pointer, 0, 400, true)
 
   var scoreText = new TextBlock("scoreText", "HITS : 0");
 
