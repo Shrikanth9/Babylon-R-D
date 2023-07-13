@@ -196,7 +196,7 @@ async function main(): Promise<void> {
       stumpClone.position.z = stumpPositions[i].z;
       stumpClone.position.y = 0.8;
 
-      stumpArray.push(stumpClone);
+      stumpArray[i] = stumpClone;
     }
   };
 
