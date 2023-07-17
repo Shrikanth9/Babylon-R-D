@@ -16,7 +16,7 @@ export function makePlatform(laneLength: number, ballSize: number): void {
     "base",
     {
       width: laneWidth + gutterSize * 2 + laneTrim * 0.2,
-      height: 0.0008,
+      height: 0.008,
       depth: laneLength,
     },
     scene
