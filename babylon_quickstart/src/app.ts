@@ -101,7 +101,8 @@ async function main(): Promise<void> {
 
       console.log("Direction ", direction);
 
-      if (direction.y > 0.5 && SwipeEnd.y > 4.5) {
+      if (true || direction.y > 0.5 && SwipeEnd.y > 4.5) {
+        
         applyImpulseToBall(ball, calcPower(duration), direction);
 
         ball.removeBehavior(pointerDragBehavior);
@@ -138,7 +139,7 @@ async function main(): Promise<void> {
 
         ball.physicsImpostor.dispose();
         ball.rotation = Vector3.Zero();
-        ball.position = new Vector3(0, 5, -laneLength * 0.1);
+        ball.position = new Vector3(0, 1, -laneLength * 0.1);
         ball.addBehavior(pointerDragBehavior);
 
         collisionFlag = true;
@@ -178,7 +179,7 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = 600 - duration * 600;
+    var power = 1500 - duration * 1500;
 
     if (power < 0) power = 100;
 
@@ -187,7 +188,7 @@ async function main(): Promise<void> {
     return power;
   };
 
-  ball.position.y = 5;
+  ball.position.y = 1;
   ball.position.z = -laneLength * 0.1;
 
   var stump = makeStump();

@@ -11,7 +11,7 @@ import {
 
 function createCamera(canvas: HTMLCanvasElement, scene: Scene) {
   const alpha = -Math.PI / 2;
-  const beta = Math.PI / 2.5;
+  const beta = Math.PI / 2;
   const radius = 20;
   const target: Vector3 = new Vector3(0, 2, 0);
 
