@@ -133,6 +133,17 @@ async function main(): Promise<void> {
 
       // Reset ball and stumps.
       setTimeout(() => {
+
+        if(!gameFlag) {
+            ball.dispose();
+
+            for (let i = 0; i < stumpArray.length; ++i) {
+              stumpArray[i].dispose();
+            }
+            
+            return;
+        }
+
         camera.restoreState();
 
         for (let i = 0; i < stumpArray.length; ++i) {
@@ -237,7 +248,6 @@ async function main(): Promise<void> {
 
         if (!remainingTime) {
           gameFlag = false;
-          ball.dispose();
         }
       }
     }
