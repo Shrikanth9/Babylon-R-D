@@ -45,7 +45,7 @@ export const makeHomeUI = () => {
 
 export const makeGameUI = () => {
    
-  // advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
+  advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
   // var pointer = new Image("helper", "assets/pointer.png");
 
