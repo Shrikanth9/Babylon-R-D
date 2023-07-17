@@ -45,36 +45,36 @@ export const makeHomeUI = () => {
 
 export const makeGameUI = () => {
    
-  advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
+  // advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
-  var pointer = new Image("helper", "assets/pointer.png");
+  // var pointer = new Image("helper", "assets/pointer.png");
 
-  pointer.width = "150px";
-  pointer.height = "150px";
+  // pointer.width = "150px";
+  // pointer.height = "150px";
 
-  pointer.animations = [];
+  // pointer.animations = [];
 
-  var animationHideText = new Animation("myAnimation", "alpha", 30, Animation.ANIMATIONTYPE_FLOAT, Animation.ANIMATIONLOOPMODE_CONSTANT);
+  // var animationHideText = new Animation("myAnimation", "alpha", 30, Animation.ANIMATIONTYPE_FLOAT, Animation.ANIMATIONLOOPMODE_CONSTANT);
 
-  var keys = []; 
+  // var keys = []; 
 
-    keys.push({
-        frame: 0,
-        value: 1
-    });
+  //   keys.push({
+  //       frame: 0,
+  //       value: 1
+  //   });
 
-    keys.push({
-        frame: 30,
-        value: 0
-    }); 
+  //   keys.push({
+  //       frame: 30,
+  //       value: 0
+  //   }); 
 
-    animationHideText.setKeys(keys);
+  //   animationHideText.setKeys(keys);
 
-    pointer.animations.push(animationHideText);
+  //   pointer.animations.push(animationHideText);
 
-  advancedTexture.addControl(pointer);
+  // advancedTexture.addControl(pointer);
 
-  scene.beginAnimation(pointer, 0, 400, true)
+  // scene.beginAnimation(pointer, 0, 400, true)
 
   var scoreText = new TextBlock("scoreText", "HITS : 0");
   scoreText.color = "white";
