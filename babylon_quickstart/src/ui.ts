@@ -77,18 +77,26 @@ export const makeGameUI = () => {
   scene.beginAnimation(pointer, 0, 400, true)
 
   var scoreText = new TextBlock("scoreText", "HITS : 0");
-
   scoreText.color = "white";
-  
-  var rect1 = createRectangle();
-  rect1.addControl(scoreText);
-
   scoreText.width = 1;
 
-  rect1.verticalAlignment = Control.VERTICAL_ALIGNMENT_TOP
-  rect1.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_CENTER
 
-  return scoreText;
+  var timerText = new TextBlock("timerText", "00 : 60")
+  timerText.color = "white";
+  timerText.width = 1;
+  
+  var rect1 = createRectangle();
+  rect1.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
+  rect1.addControl(scoreText);
+
+  var rect2 = createRectangle();
+  rect2.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_RIGHT
+  rect2.addControl(timerText);
+
+
+
+
+  return [scoreText, timerText];
 }
 
 
@@ -100,5 +108,6 @@ var createRectangle = function() {
   rect1.thickness = 3;
   rect1.background = "green";
   advancedTexture.addControl(rect1);    
+  rect1.verticalAlignment = Control.VERTICAL_ALIGNMENT_TOP
   return rect1;
 }

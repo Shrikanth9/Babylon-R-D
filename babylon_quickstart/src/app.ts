@@ -26,8 +26,14 @@ async function main(): Promise<void> {
   scene.enablePhysics(new Vector3(0, -9.81, 0), physics);
 
   var scoreText: TextBlock;
+  var timerText: TextBlock;
   var hitcount = 0;
   var collisionFlag = true;
+
+  var timer = 0;
+  var remainingTime = 60;
+
+  var gameFlag = false;
 
   const laneLength = 90;
   const ballSize = 1;
@@ -44,13 +50,11 @@ async function main(): Promise<void> {
   var ui = makeHomeUI();
 
   ui.getControlByName("play").onPointerDownObservable.add(() => {
-    
     initBallSwipe();
     ui.dispose();
-    scoreText = makeGameUI();
-
-  })
-  
+    [scoreText, timerText] = makeGameUI();
+    gameFlag = true;
+  });
 
   // const _squaredWalls = await SceneLoader.ImportMeshAsync('', '/assets/', "fire-particles", scene);
 
@@ -102,7 +106,6 @@ async function main(): Promise<void> {
       console.log("Direction ", direction);
 
       if (direction.y > 0.5 && SwipeEnd.y > 1) {
-        
         applyImpulseToBall(ball, calcPower(duration), direction);
 
         ball.removeBehavior(pointerDragBehavior);
@@ -115,13 +118,12 @@ async function main(): Promise<void> {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
             () => {
-              if(collisionFlag) {
+              if (collisionFlag) {
                 collisionFlag = false;
                 ++hitcount;
-                scoreText.text = `HITS : ${hitcount}`
-              } 
+                scoreText.text = `HITS : ${hitcount}`;
+              }
               // camera.alpha = Math.PI / 2;
-              
             }
           );
         }
@@ -221,7 +223,24 @@ async function main(): Promise<void> {
   stump.dispose();
 
   // run the main render loop
-  engine.runRenderLoop(() => scene.render());
+  engine.runRenderLoop(() => {
+    scene.render();
+    
+    if (gameFlag) {
+      timer += engine.getDeltaTime() / 1000;
+      
+      if (timer >= 1) {
+        remainingTime -= 1;
+        timer = 0;
+
+        timerText.text = remainingTime > 9 ? `00 : ${remainingTime}` : `00 : 0${remainingTime}`
+
+        if (!remainingTime) {
+          gameFlag = false;
+        }
+      }
+    }
+  });
 
   // Inspector.Show(scene, {});
 }
