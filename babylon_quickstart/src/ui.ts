@@ -79,10 +79,11 @@ export const makeGameUI = () => {
   var scoreText = new TextBlock("scoreText", "HITS : 0");
 
   scoreText.color = "white";
-  scoreText.fontSize = "100%"
-
+  
   var rect1 = createRectangle();
   rect1.addControl(scoreText);
+
+  scoreText.width = 1;
 
   rect1.verticalAlignment = Control.VERTICAL_ALIGNMENT_TOP
   rect1.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_CENTER
