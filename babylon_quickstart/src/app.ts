@@ -237,6 +237,7 @@ async function main(): Promise<void> {
 
         if (!remainingTime) {
           gameFlag = false;
+          ball.dispose();
         }
       }
     }
