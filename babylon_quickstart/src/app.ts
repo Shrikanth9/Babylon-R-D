@@ -101,7 +101,7 @@ async function main(): Promise<void> {
 
       console.log("Direction ", direction);
 
-      if (true || direction.y > 0.5 && SwipeEnd.y > 4.5) {
+      if (direction.y > 0.5 && SwipeEnd.y > 1) {
         
         applyImpulseToBall(ball, calcPower(duration), direction);
 
