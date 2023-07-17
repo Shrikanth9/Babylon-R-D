@@ -84,10 +84,10 @@ async function main(): Promise<void> {
       startTime = Date.now();
     });
 
-    // pointerDragBehavior.onDragObservable.add((event) => {
-    //   if (event.dragPlanePoint.x > -1 && event.dragPlanePoint.x < 1)
-    //     ball.position.x = event.dragPlanePoint.x;
-    // });
+    pointerDragBehavior.onDragObservable.add((event) => {
+      if (event.dragPlanePoint.x > -1 && event.dragPlanePoint.x < 1)
+        ball.position.x = event.dragPlanePoint.x;
+    });
 
     pointerDragBehavior.onDragEndObservable.add((event) => {
       SwipeEnd = event.dragPlanePoint;
@@ -108,7 +108,7 @@ async function main(): Promise<void> {
         ball.removeBehavior(pointerDragBehavior);
         // Camera follow the ball
 
-        camera.targetHost = ball;
+        // camera.targetHost = ball;
         // camera.alpha = Math.PI / 2;
 
         for (var i = 0; i < 3; ++i) {
@@ -120,7 +120,7 @@ async function main(): Promise<void> {
                 ++hitcount;
                 scoreText.text = `HITS : ${hitcount}`
               } 
-              camera.alpha = Math.PI / 2;
+              // camera.alpha = Math.PI / 2;
               
             }
           );
@@ -139,7 +139,7 @@ async function main(): Promise<void> {
 
         ball.physicsImpostor.dispose();
         ball.rotation = Vector3.Zero();
-        ball.position = new Vector3(0, 1, -laneLength * 0.1);
+        ball.position = new Vector3(0, 1, -laneLength * 0.15);
         ball.addBehavior(pointerDragBehavior);
 
         collisionFlag = true;
@@ -153,7 +153,7 @@ async function main(): Promise<void> {
         stump.material = stumpMat;
         rackStumps();
         stump.dispose();
-      }, 3000);
+      }, 2500);
     });
   };
 
@@ -179,7 +179,7 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = 1500 - duration * 1500;
+    var power = 1400 - duration * 1400;
 
     if (power < 0) power = 100;
 
@@ -189,7 +189,7 @@ async function main(): Promise<void> {
   };
 
   ball.position.y = 1;
-  ball.position.z = -laneLength * 0.1;
+  ball.position.z = -laneLength * 0.15;
 
   var stump = makeStump();
   var stumpMat = new StandardMaterial("cylinderMat", scene);
