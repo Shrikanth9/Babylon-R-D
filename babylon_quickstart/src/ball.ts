@@ -1,4 +1,6 @@
-import { MeshBuilder, StandardMaterial, Texture } from "@babylonjs/core";
+import { Texture } from "@babylonjs/core/Materials/Textures/texture";
+import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
+import { StandardMaterial } from "@babylonjs/core/Materials";
 import { scene } from "./scene";
 
 export const makeSphere = (ballSize: number) => {

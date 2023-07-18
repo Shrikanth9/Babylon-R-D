@@ -1,10 +1,11 @@
-import { Color3 } from "@babylonjs/core";
-import { AdvancedDynamicTexture, Button, Image, TextBlock, Control, Rectangle} from "@babylonjs/gui";
-import {Animation} from "@babylonjs/core"
-import { scene } from "./scene";
+import { Rectangle } from "@babylonjs/gui/2D/controls/rectangle";
+import { AdvancedDynamicTexture } from "@babylonjs/gui/2D/advancedDynamicTexture";
+import { Button } from "@babylonjs/gui/2D/controls/button";
+import { Image } from "@babylonjs/gui/2D/controls/image";
+import { TextBlock } from "@babylonjs/gui/2D/controls/textBlock";
+import { Control } from "@babylonjs/gui/2D/controls/control";
 
-
-var advancedTexture : AdvancedDynamicTexture
+var advancedTexture: AdvancedDynamicTexture;
 
 export const makeHomeUI = () => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
@@ -16,16 +17,13 @@ export const makeHomeUI = () => {
   image1.width = "399px";
   image1.height = "150px";
 
-
-  
-
   playBtn.width = "120px";
-  playBtn.height = "120px"
-  playBtn.top = "20%"
-  
+  playBtn.height = "120px";
+  playBtn.top = "20%";
+
   // advancedTexture.addControl(image);
   advancedTexture.addControl(image1);
-  advancedTexture.addControl(playBtn)
+  advancedTexture.addControl(playBtn);
 
   // var button = Button.CreateSimpleButton("btn", "PLAY")
   // button.background = "green";
@@ -34,17 +32,13 @@ export const makeHomeUI = () => {
   // button.height = "40px"
 
   console.log(advancedTexture);
-  
 
   // advancedTexture.addControl(button)
 
   return advancedTexture;
-
-
-}
+};
 
 export const makeGameUI = () => {
-   
   advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
   // var pointer = new Image("helper", "assets/pointer.png");
@@ -56,7 +50,7 @@ export const makeGameUI = () => {
 
   // var animationHideText = new Animation("myAnimation", "alpha", 30, Animation.ANIMATIONTYPE_FLOAT, Animation.ANIMATIONLOOPMODE_CONSTANT);
 
-  // var keys = []; 
+  // var keys = [];
 
   //   keys.push({
   //       frame: 0,
@@ -66,7 +60,7 @@ export const makeGameUI = () => {
   //   keys.push({
   //       frame: 30,
   //       value: 0
-  //   }); 
+  //   });
 
   //   animationHideText.setKeys(keys);
 
@@ -80,34 +74,29 @@ export const makeGameUI = () => {
   scoreText.color = "white";
   scoreText.width = 1;
 
-
-  var timerText = new TextBlock("timerText", "00 : 60")
+  var timerText = new TextBlock("timerText", "00 : 60");
   timerText.color = "white";
   timerText.width = 1;
-  
+
   var rect1 = createRectangle();
-  rect1.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
+  rect1.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
   rect1.addControl(scoreText);
 
   var rect2 = createRectangle();
-  rect2.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_RIGHT
+  rect2.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_RIGHT;
   rect2.addControl(timerText);
 
-
-
-
   return [scoreText, timerText];
-}
+};
 
-
-var createRectangle = function() {
+var createRectangle = function () {
   var rect1 = new Rectangle("score");
   rect1.width = 0.2;
   rect1.height = 0.04;
   rect1.color = "Orange";
   rect1.thickness = 3;
   rect1.background = "green";
-  advancedTexture.addControl(rect1);    
-  rect1.verticalAlignment = Control.VERTICAL_ALIGNMENT_TOP
+  advancedTexture.addControl(rect1);
+  rect1.verticalAlignment = Control.VERTICAL_ALIGNMENT_TOP;
   return rect1;
-}
+};

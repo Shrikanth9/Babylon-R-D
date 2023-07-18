@@ -1,4 +1,6 @@
-import { MeshBuilder, PhysicsImpostor, Vector3 } from "@babylonjs/core";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector";
+import { PhysicsImpostor } from "@babylonjs/core/Physics/v1/physicsImpostor";
+import { MeshBuilder } from "@babylonjs/core";
 import { scene } from "./scene";
 
 export const makeGround = () => {

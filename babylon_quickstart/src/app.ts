@@ -1,13 +1,10 @@
-import {
-  AmmoJSPlugin,
-  Color3,
-  Mesh,
-  PointerDragBehavior,
-  StandardMaterial,
-  Texture,
-  Vector3,
-} from "@babylonjs/core";
-import { Inspector } from "@babylonjs/inspector";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector";
+import { AmmoJSPlugin } from "@babylonjs/core/Physics/v1/Plugins/ammoJSPlugin";
+import { Color3 } from "@babylonjs/core/Maths/math.color";
+import { Mesh } from "@babylonjs/core/Meshes";
+import { PointerDragBehavior } from "@babylonjs/core/Behaviors/Meshes/pointerDragBehavior";
+import { StandardMaterial } from "@babylonjs/core/Materials";
+import { Texture } from "@babylonjs/core/Materials/Textures/texture";
 import Ammo from "ammojs-typed";
 import { scene, engine, applyImpulseToBall, camera } from "./scene";
 import { makeSphere } from "./ball";
@@ -15,8 +12,6 @@ import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
 import "@babylonjs/loaders";
 import { makeGround } from "./ground";
-import { makeBat } from "./bat";
-import { createParticle } from "./particles";
 import { makeGameUI, makeHomeUI } from "./ui";
 import { TextBlock } from "@babylonjs/gui";
 
@@ -133,15 +128,14 @@ async function main(): Promise<void> {
 
       // Reset ball and stumps.
       setTimeout(() => {
+        if (!gameFlag) {
+          ball.dispose();
 
-        if(!gameFlag) {
-            ball.dispose();
+          for (let i = 0; i < stumpArray.length; ++i) {
+            stumpArray[i].dispose();
+          }
 
-            for (let i = 0; i < stumpArray.length; ++i) {
-              stumpArray[i].dispose();
-            }
-            
-            return;
+          return;
         }
 
         camera.restoreState();
@@ -236,15 +230,18 @@ async function main(): Promise<void> {
   // run the main render loop
   engine.runRenderLoop(() => {
     scene.render();
-    
+
     if (gameFlag) {
       timer += engine.getDeltaTime() / 1000;
-      
+
       if (timer >= 1) {
         remainingTime -= 1;
         timer = 0;
 
-        timerText.text = remainingTime > 9 ? `00 : ${remainingTime}` : `00 : 0${remainingTime}`
+        timerText.text =
+          remainingTime > 9
+            ? `00 : ${remainingTime}`
+            : `00 : 0${remainingTime}`;
 
         if (!remainingTime) {
           gameFlag = false;

@@ -1,27 +1,25 @@
-import {
-  AbstractMesh,
-  Mesh,
-  PhysicsImpostor,
-  Scene,
-  SceneLoader,
-  Vector3,
-} from "@babylonjs/core";
+import { Scene } from "@babylonjs/core/scene"
+import { AbstractMesh } from "@babylonjs/core/Meshes";
+import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader";
+import { PhysicsImpostor } from "@babylonjs/core/Physics/v1/physicsImpostor";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector";
+import { Mesh } from "@babylonjs/core/Meshes";
 import { scene } from "./scene";
 
-export const makeBat = async() => {
-  var physicsRoot =  await SceneLoader.ImportMeshAsync("", "assets/", "updated_cricket_bat.glb", scene).then(
-    (batMeshes) => {
-      var physicsRoot = makePhysicsObject(batMeshes.meshes, scene, 0.5);
+export const makeBat = async () => {
+  var physicsRoot = await SceneLoader.ImportMeshAsync(
+    "",
+    "assets/",
+    "updated_cricket_bat.glb",
+    scene
+  ).then((batMeshes) => {
+    var physicsRoot = makePhysicsObject(batMeshes.meshes, scene, 0.5);
 
-      return physicsRoot;
-    }
-  );
+    return physicsRoot;
+  });
 
-  
   return physicsRoot;
 };
-
-
 
 function makePhysicsObject(
   newMeshes: AbstractMesh[],
