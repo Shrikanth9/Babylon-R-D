@@ -63,7 +63,7 @@ export const applyImpulseToBall = (
   direction: Vector3
 ) => {
   const impulseDirection = new Vector3(
-    0.3 * direction.x,
+    0.1 * direction.x,
     direction.y * 0.05,
     2 * direction.z
   );
