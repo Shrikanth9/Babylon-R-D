@@ -89,6 +89,21 @@ export const makeGameUI = () => {
   return [scoreText, timerText];
 };
 
+// export const makePopUp = () => {
+//   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
+//   var PopUp = new Image("popUp", "assets/game_popup.png");
+
+//   var scoreText = new TextBlock("score", "SCORE : 0");
+
+//   var highScoreText = new TextBlock("highscore", "HIGH SCORE : 0");
+
+//   advancedTexture.addControl(PopUp);
+//   advancedTexture.addControl(scoreText);
+//   advancedTexture.addControl(highScoreText);
+
+//   return advancedTexture;
+// };
+
 var createRectangle = function () {
   var rect1 = new Rectangle("score");
   rect1.width = 0.2;

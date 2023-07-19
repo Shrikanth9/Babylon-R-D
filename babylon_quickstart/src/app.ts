@@ -12,8 +12,8 @@ import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
 import "@babylonjs/loaders";
 import { makeGround } from "./ground";
-import { makeGameUI, makeHomeUI } from "./ui";
 import { TextBlock } from "@babylonjs/gui";
+import { makeHomeUI, makeGameUI } from "./ui";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -83,10 +83,17 @@ async function main(): Promise<void> {
       startTime = Date.now();
     });
 
-    pointerDragBehavior.onDragObservable.add((event) => {
-      if (event.dragPlanePoint.x > -1 && event.dragPlanePoint.x < 1)
-        ball.position.x = event.dragPlanePoint.x;
-    });
+    // pointerDragBehavior.onDragObservable.add((event) => {
+    //   if (event.dragPlanePoint.x > -1 && event.dragPlanePoint.x < 1)
+    //     ball.position.x = event.dragPlanePoint.x;
+    // });
+
+    // scene.onPointerUp = function(p, pick) {
+    //   if(pick.hit) {
+    //     ball.position = pick.pickedPoint;
+    //   }
+    // }
+
 
     pointerDragBehavior.onDragEndObservable.add((event) => {
       SwipeEnd = event.dragPlanePoint;
@@ -100,7 +107,7 @@ async function main(): Promise<void> {
 
       console.log("Direction ", direction);
 
-      if (direction.y > 0.5 && SwipeEnd.y > 1) {
+      if (direction.y > 0.5 && SwipeEnd.y > 1, Math.abs(direction.x) < 0.5) {
         applyImpulseToBall(ball, calcPower(duration), direction);
 
         ball.removeBehavior(pointerDragBehavior);
@@ -245,6 +252,7 @@ async function main(): Promise<void> {
 
         if (!remainingTime) {
           gameFlag = false;
+          ui.dispose();
         }
       }
     }
