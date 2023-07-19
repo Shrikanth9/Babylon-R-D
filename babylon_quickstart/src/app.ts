@@ -272,6 +272,9 @@ async function main(): Promise<void> {
           }
 
           ui = makePopUp(hitcount, highHit);
+          ui.getControlByName("restart").onPointerDownObservable.add(() => {
+            window.location.reload();
+         })
         }
       }
     }

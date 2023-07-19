@@ -103,7 +103,7 @@ export const makePopUp = (score: number, high : number) => {
   highScoreText.fontSize = 30;
   highScoreText.paddingTop = 80;
 
-  var restartBtn = Button.CreateImageOnlyButton("play", "assets/restart_btn.png");
+  var restartBtn = Button.CreateImageOnlyButton("restart", "assets/restart_btn.png");
 
   restartBtn.width = "120px";
   restartBtn.height = "120px";
