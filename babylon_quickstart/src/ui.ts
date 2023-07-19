@@ -74,7 +74,7 @@ export const makeGameUI = () => {
   scoreText.color = "white";
   scoreText.width = 1;
 
-  var timerText = new TextBlock("timerText", "00 : 60");
+  var timerText = new TextBlock("timerText", "00 : 20");
   timerText.color = "white";
   timerText.width = 1;
 
