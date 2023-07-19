@@ -107,7 +107,7 @@ async function main(): Promise<void> {
 
       console.log("Direction ", direction);
 
-      if (direction.y > 0.5 && SwipeEnd.y > 1, Math.abs(direction.x) < 0.5) {
+      if (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) {
         applyImpulseToBall(ball, calcPower(duration), direction);
 
         ball.removeBehavior(pointerDragBehavior);
