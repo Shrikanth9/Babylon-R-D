@@ -27,7 +27,7 @@ async function main(): Promise<void> {
   var collisionFlag = true;
 
   var timer = 0;
-  var remainingSecs = 4;
+  var remainingSecs = 20;
 
   var gameFlag = false;
 
