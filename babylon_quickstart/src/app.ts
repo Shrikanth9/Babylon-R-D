@@ -13,7 +13,7 @@ import { makePlatform } from "./platform";
 import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { TextBlock } from "@babylonjs/gui";
-import { makeHomeUI, makeGameUI } from "./ui";
+import { makeHomeUI, makeGameUI, makePopUp } from "./ui";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -26,7 +26,7 @@ async function main(): Promise<void> {
   var collisionFlag = true;
 
   var timer = 0;
-  var remainingTime = 60;
+  var remainingTime = 5;
 
   var gameFlag = false;
 
@@ -253,6 +253,7 @@ async function main(): Promise<void> {
         if (!remainingTime) {
           gameFlag = false;
           ui.dispose();
+          ui = makePopUp();
         }
       }
     }
