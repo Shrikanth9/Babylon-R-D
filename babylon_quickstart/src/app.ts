@@ -252,6 +252,11 @@ async function main(): Promise<void> {
         if (!remainingSecs) {
           gameFlag = false;
           ui.dispose();
+          ball.dispose();
+
+          for (let i = 0; i < stumpArray.length; ++i) {
+            stumpArray[i].dispose();
+          }
           ui = makePopUp(hitcount);
         }
       }
