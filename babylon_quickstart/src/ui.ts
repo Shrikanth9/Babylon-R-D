@@ -89,7 +89,7 @@ export const makeGameUI = () => {
   return [scoreText, timerText];
 };
 
-export const makePopUp = (score : number) => {
+export const makePopUp = (score: number, high : number) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
   var PopUp = new Image("popUp", "assets/game_popup.png");
 
@@ -97,15 +97,15 @@ export const makePopUp = (score : number) => {
   PopUp.width = 0.5;
 
   var scoreText = new TextBlock("score", `SCORE : ${score}`);
-
-
-  scoreText.fontSize = 30
-
-  // var highScoreText = new TextBlock("highscore", "HIGH SCORE : 0");
-  // advancedTexture.addControl(highScoreText);
-
+  scoreText.fontSize = 30;
+  
+  var highScoreText = new TextBlock("highscore", `HIGH SCORE : ${high}`);
+  highScoreText.fontSize = 30;
+  highScoreText.paddingTop = 80;
+  
   advancedTexture.addControl(PopUp);
   advancedTexture.addControl(scoreText);
+  advancedTexture.addControl(highScoreText);
 
   return advancedTexture;
 };

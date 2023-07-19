@@ -23,6 +23,7 @@ async function main(): Promise<void> {
   var scoreText: TextBlock;
   var timerText: TextBlock;
   var hitcount = 0;
+  var highHit = 0;
   var collisionFlag = true;
 
   var timer = 0;
@@ -40,6 +41,13 @@ async function main(): Promise<void> {
   var groundMat = new StandardMaterial("groundMat");
   groundMat.diffuseColor = Color3.Green();
   ground.material = groundMat;
+
+  if(!localStorage.highHit) {
+    localStorage.highHit = highHit;
+  }
+  else {
+    highHit = localStorage.highHit;
+  }
 
   makePlatform(laneLength, ballSize);
   var ui = makeHomeUI();
@@ -257,7 +265,13 @@ async function main(): Promise<void> {
           for (let i = 0; i < stumpArray.length; ++i) {
             stumpArray[i].dispose();
           }
-          ui = makePopUp(hitcount);
+
+          if(hitcount > highHit) {
+             highHit = hitcount;
+             localStorage.highHit = highHit;
+          }
+
+          ui = makePopUp(hitcount, highHit);
         }
       }
     }
