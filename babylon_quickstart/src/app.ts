@@ -26,7 +26,7 @@ async function main(): Promise<void> {
   var collisionFlag = true;
 
   var timer = 0;
-  var remainingTime = 5;
+  var remainingSecs = 60;
 
   var gameFlag = false;
 
@@ -93,7 +93,6 @@ async function main(): Promise<void> {
     //     ball.position = pick.pickedPoint;
     //   }
     // }
-
 
     pointerDragBehavior.onDragEndObservable.add((event) => {
       SwipeEnd = event.dragPlanePoint;
@@ -242,18 +241,18 @@ async function main(): Promise<void> {
       timer += engine.getDeltaTime() / 1000;
 
       if (timer >= 1) {
-        remainingTime -= 1;
+        remainingSecs -= 1;
         timer = 0;
 
         timerText.text =
-          remainingTime > 9
-            ? `00 : ${remainingTime}`
-            : `00 : 0${remainingTime}`;
+          remainingSecs > 9
+            ? `00 : ${remainingSecs}`
+            : `00 : 0${remainingSecs}`;
 
-        if (!remainingTime) {
+        if (!remainingSecs) {
           gameFlag = false;
           ui.dispose();
-          ui = makePopUp();
+          ui = makePopUp(hitcount);
         }
       }
     }
