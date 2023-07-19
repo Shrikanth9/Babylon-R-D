@@ -102,10 +102,17 @@ export const makePopUp = (score: number, high : number) => {
   var highScoreText = new TextBlock("highscore", `HIGH SCORE : ${high}`);
   highScoreText.fontSize = 30;
   highScoreText.paddingTop = 80;
+
+  var restartBtn = Button.CreateImageOnlyButton("play", "assets/restart_btn.png");
+
+  restartBtn.width = "120px";
+  restartBtn.height = "120px";
+  restartBtn.top = "30%";
   
   advancedTexture.addControl(PopUp);
   advancedTexture.addControl(scoreText);
   advancedTexture.addControl(highScoreText);
+  advancedTexture.addControl(restartBtn);
 
   return advancedTexture;
 };
