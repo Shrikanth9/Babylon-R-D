@@ -93,8 +93,7 @@ export const makePopUp = (score: number, high : number) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
   var PopUp = new Image("popUp", "assets/game_popup.png");
 
-  PopUp.height = 0.5;
-  PopUp.width = 0.5;
+  PopUp.autoScale = true;
 
   var scoreText = new TextBlock("score", `SCORE : ${score}`);
   scoreText.fontSize = 30;
@@ -108,6 +107,7 @@ export const makePopUp = (score: number, high : number) => {
   restartBtn.width = "120px";
   restartBtn.height = "120px";
   restartBtn.top = "30%";
+
   
   advancedTexture.addControl(PopUp);
   advancedTexture.addControl(scoreText);

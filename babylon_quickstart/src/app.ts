@@ -5,6 +5,7 @@ import { Mesh } from "@babylonjs/core/Meshes";
 import { PointerDragBehavior } from "@babylonjs/core/Behaviors/Meshes/pointerDragBehavior";
 import { StandardMaterial } from "@babylonjs/core/Materials";
 import { Texture } from "@babylonjs/core/Materials/Textures/texture";
+import { Inspector } from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
 import { scene, engine, applyImpulseToBall, camera } from "./scene";
 import { makeSphere } from "./ball";
@@ -32,7 +33,7 @@ async function main(): Promise<void> {
   var gameFlag = false;
 
   const laneLength = 90;
-  const ballSize = 1;
+  const ballSize = 0.8;
 
   const ground = makeGround();
 
@@ -42,10 +43,9 @@ async function main(): Promise<void> {
   groundMat.diffuseColor = Color3.Green();
   ground.material = groundMat;
 
-  if(!localStorage.highHit) {
+  if (!localStorage.highHit) {
     localStorage.highHit = highHit;
-  }
-  else {
+  } else {
     highHit = localStorage.highHit;
   }
 
@@ -160,7 +160,11 @@ async function main(): Promise<void> {
 
         ball.physicsImpostor.dispose();
         ball.rotation = Vector3.Zero();
-        ball.position = new Vector3(0, 1, -laneLength * 0.15);
+        ball.position = new Vector3(
+          Math.random() * 2 - 1,
+          1,
+          -laneLength * 0.17
+        );
         ball.addBehavior(pointerDragBehavior);
 
         collisionFlag = true;
@@ -200,7 +204,7 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = 1400 - duration * 1400;
+    var power = 1200 - duration * 1200;
 
     if (power < 0) power = 100;
 
@@ -209,8 +213,7 @@ async function main(): Promise<void> {
     return power;
   };
 
-  ball.position.y = 1;
-  ball.position.z = -laneLength * 0.15;
+  ball.position = new Vector3(Math.random() * 2 - 1, 1, -laneLength * 0.17);
 
   var stump = makeStump();
   var stumpMat = new StandardMaterial("cylinderMat", scene);
@@ -266,21 +269,21 @@ async function main(): Promise<void> {
             stumpArray[i].dispose();
           }
 
-          if(hitcount > highHit) {
-             highHit = hitcount;
-             localStorage.highHit = highHit;
+          if (hitcount > highHit) {
+            highHit = hitcount;
+            localStorage.highHit = highHit;
           }
 
           ui = makePopUp(hitcount, highHit);
           ui.getControlByName("restart").onPointerDownObservable.add(() => {
             window.location.reload();
-         })
+          });
         }
       }
     }
   });
 
-  // Inspector.Show(scene, {});
+  Inspector.Show(scene, {});
 }
 
 main();
