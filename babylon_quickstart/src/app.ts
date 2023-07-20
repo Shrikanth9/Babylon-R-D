@@ -1,10 +1,4 @@
-import { Vector3 } from "@babylonjs/core/Maths/math.vector";
-import { AmmoJSPlugin } from "@babylonjs/core/Physics/v1/Plugins/ammoJSPlugin";
-import { Color3 } from "@babylonjs/core/Maths/math.color";
-import { Mesh } from "@babylonjs/core/Meshes";
-import { PointerDragBehavior } from "@babylonjs/core/Behaviors/Meshes/pointerDragBehavior";
-import { StandardMaterial } from "@babylonjs/core/Materials";
-import { Texture } from "@babylonjs/core/Materials/Textures/texture";
+import { Vector3, AmmoJSPlugin, Color3, Mesh, PointerDragBehavior, StandardMaterial, Texture, Sound} from "@babylonjs/core";
 import { Inspector } from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
 import { scene, engine, applyImpulseToBall, camera } from "./scene";
@@ -15,7 +9,6 @@ import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { TextBlock } from "@babylonjs/gui";
 import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
-import { Sound } from "@babylonjs/core";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -27,6 +20,7 @@ async function main(): Promise<void> {
   var hitcount = 0;
   var highHit = 0;
   var collisionFlag = true;
+  var swipeMusic : Sound;
 
   var timer = 0;
   var remainingSecs = 20;
@@ -55,16 +49,12 @@ async function main(): Promise<void> {
   var ui = makeHomeUI();
 
   ui.getControlByName("play").onPointerDownObservable.add(() => {
-    
-  var swipeMusic = new Sound("swipe", "./assets/BackgroundMusic.mp3", scene, () => {
-    swipeMusic.play();
-    swipeMusic.isPlaying = true;
-    console.log("load complete", swipeMusic);
 
-    swipeMusic.play();
-    console.log("load complete", swipeMusic);
+    setTimeout(() => {
+      swipeMusic = new Sound("swipe", "./assets/swipe.mp3", scene); 
+      
+    }, 1000);
 
-  }, {autoplay : true});
     initBallSwipe();
     ui.dispose();
     [scoreText, timerText] = makeGameUI();
@@ -128,6 +118,8 @@ async function main(): Promise<void> {
 
       if (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) {
         applyImpulseToBall(ball, calcPower(duration), direction);
+        swipeMusic.play();
+        
 
         ball.removeBehavior(pointerDragBehavior);
         // Camera follow the ball
