@@ -21,6 +21,7 @@ async function main(): Promise<void> {
   var highHit = 0;
   var collisionFlag = true;
   var swipeMusic : Sound;
+  var hitMusic : Sound;
 
   var timer = 0;
   var remainingSecs = 20;
@@ -52,7 +53,7 @@ async function main(): Promise<void> {
 
     setTimeout(() => {
       swipeMusic = new Sound("swipe", "./assets/swipe.mp3", scene); 
-      
+      hitMusic = new Sound("hit", "./assets/hit.mp3", scene);
     }, 1000);
 
     initBallSwipe();
@@ -120,7 +121,7 @@ async function main(): Promise<void> {
         let power = calcPower(duration)
         applyImpulseToBall(ball, power, direction);
       if(power > 100) {
-       if(swipeMusic.isReady)
+       if(swipeMusic.isReady())
         swipeMusic.play();
       }
         
@@ -135,6 +136,10 @@ async function main(): Promise<void> {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
             () => {
+
+              if(hitMusic.isReady()) {
+                hitMusic.play();
+              }
               if (collisionFlag) {
                 collisionFlag = false;
                 ++hitcount;
