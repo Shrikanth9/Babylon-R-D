@@ -117,8 +117,12 @@ async function main(): Promise<void> {
       console.log("Direction ", direction);
 
       if (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) {
-        applyImpulseToBall(ball, calcPower(duration), direction);
+        let power = calcPower(duration)
+        applyImpulseToBall(ball, power, direction);
+      if(power > 100) {
+       if(swipeMusic.isReady)
         swipeMusic.play();
+      }
         
 
         ball.removeBehavior(pointerDragBehavior);
