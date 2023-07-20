@@ -283,7 +283,7 @@ async function main(): Promise<void> {
     }
   });
 
-  Inspector.Show(scene, {});
+  // Inspector.Show(scene, {});
 }
 
 main();
