@@ -14,7 +14,8 @@ import { makePlatform } from "./platform";
 import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { TextBlock } from "@babylonjs/gui";
-import { makeHomeUI, makeGameUI, makePopUp } from "./ui";
+import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
+import { Sound } from "@babylonjs/core";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -37,6 +38,7 @@ async function main(): Promise<void> {
 
   const ground = makeGround();
 
+
   // var bat = await makeBat();
 
   var groundMat = new StandardMaterial("groundMat");
@@ -53,6 +55,16 @@ async function main(): Promise<void> {
   var ui = makeHomeUI();
 
   ui.getControlByName("play").onPointerDownObservable.add(() => {
+    
+  var swipeMusic = new Sound("swipe", "./assets/BackgroundMusic.mp3", scene, () => {
+    swipeMusic.play();
+    swipeMusic.isPlaying = true;
+    console.log("load complete", swipeMusic);
+
+    swipeMusic.play();
+    console.log("load complete", swipeMusic);
+
+  }, {autoplay : true});
     initBallSwipe();
     ui.dispose();
     [scoreText, timerText] = makeGameUI();
@@ -274,7 +286,7 @@ async function main(): Promise<void> {
             localStorage.highHit = highHit;
           }
 
-          ui = makePopUp(hitcount, highHit);
+          ui = makeGameOverPopUp(hitcount, highHit);
           ui.getControlByName("restart").onPointerDownObservable.add(() => {
             window.location.reload();
           });

@@ -89,7 +89,7 @@ export const makeGameUI = () => {
   return [scoreText, timerText];
 };
 
-export const makePopUp = (score: number, high : number) => {
+export const makeGameOverPopUp = (score: number, high : number) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
   var PopUp = new Image("popUp", "assets/game_popup.png");
 

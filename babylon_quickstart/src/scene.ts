@@ -6,6 +6,7 @@ import { Scene} from "@babylonjs/core/scene";
 import { Engine } from "@babylonjs/core/Engines/engine";
 import { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
 import { HemisphericLight } from "@babylonjs/core/Lights/hemisphericLight";
+import { Sound } from "@babylonjs/core";
 
 function createCamera(canvas: HTMLCanvasElement, scene: Scene) {
   const alpha = -Math.PI / 2;
@@ -47,6 +48,7 @@ function createCanvas() {
 }
 
 function makeScene(): Scene {
+  
   const scene = new Scene(engine);
   // createCamera(canvas, scene);
   createLight(scene);
