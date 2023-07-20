@@ -121,6 +121,7 @@ async function main(): Promise<void> {
         let power = calcPower(duration)
         applyImpulseToBall(ball, power, direction);
       if(power > 100) {
+      if(swipeMusic)
        if(swipeMusic.isReady())
         swipeMusic.play();
       }
@@ -136,7 +137,7 @@ async function main(): Promise<void> {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
             () => {
-
+              if(hitMusic)
               if(hitMusic.isReady()) {
                 hitMusic.play();
               }
@@ -174,7 +175,7 @@ async function main(): Promise<void> {
         ball.physicsImpostor.dispose();
         ball.rotation = Vector3.Zero();
         ball.position = new Vector3(
-          Math.random() * 2 - 1,
+          Math.random() * 1.2 - 0.6,
           1,
           -laneLength * 0.17
         );
