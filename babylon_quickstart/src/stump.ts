@@ -16,12 +16,5 @@ export const makeStump = () => {
   stumpMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);
   stump.material = stumpMat;
 
-  stump.physicsImpostor = new PhysicsImpostor(
-    stump,
-    PhysicsImpostor.CylinderImpostor,
-    { mass: 6, restitution: 0.02, friction: 0.5 },
-    scene
-  );
-
   return stump;
 };

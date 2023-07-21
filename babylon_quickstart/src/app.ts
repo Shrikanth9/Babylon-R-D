@@ -7,6 +7,8 @@ import {
   StandardMaterial,
   Texture,
   Sound,
+  CannonJSPlugin,
+  PhysicsImpostor,
 } from "@babylonjs/core";
 import { Inspector } from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
@@ -18,11 +20,12 @@ import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { TextBlock } from "@babylonjs/gui";
 import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
+import * as cannon from "cannon"
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
   const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
-  scene.enablePhysics(new Vector3(0, -9.81, 0), physics);
+  scene.enablePhysics(new Vector3(0, -9.81, 0), new CannonJSPlugin(true, 10, cannon));
 
   var scoreText: TextBlock;
   var timerText: TextBlock;
@@ -87,6 +90,13 @@ async function main(): Promise<void> {
       stumpClone.position.x = stumpPositions[i].x;
       stumpClone.position.z = stumpPositions[i].z;
       stumpClone.position.y = 0.8;
+
+      stumpClone.physicsImpostor = new PhysicsImpostor(
+        stumpClone,
+        PhysicsImpostor.BoxImpostor,
+        { mass: 20, restitution: 0.02, friction: 0.5 },
+        scene
+      );
 
       stumpArray[i] = stumpClone;
     }
