@@ -1,4 +1,13 @@
-import { Vector3, AmmoJSPlugin, Color3, Mesh, PointerDragBehavior, StandardMaterial, Texture, Sound} from "@babylonjs/core";
+import {
+  Vector3,
+  AmmoJSPlugin,
+  Color3,
+  Mesh,
+  PointerDragBehavior,
+  StandardMaterial,
+  Texture,
+  Sound,
+} from "@babylonjs/core";
 import { Inspector } from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
 import { scene, engine, applyImpulseToBall, camera } from "./scene";
@@ -18,10 +27,9 @@ async function main(): Promise<void> {
   var scoreText: TextBlock;
   var timerText: TextBlock;
   var hitcount = 0;
-  var highHit = 0;
   var collisionFlag = true;
-  var swipeMusic : Sound;
-  var hitMusic : Sound;
+  var swipeMusic: Sound;
+  var hitMusic: Sound;
 
   var timer = 0;
   var remainingSecs = 20;
@@ -31,49 +39,72 @@ async function main(): Promise<void> {
   const laneLength = 90;
   const ballSize = 0.8;
 
-  const ground = makeGround();
+  var highHit = 0;
 
+  // Fetch or add highscore.
+  localStorage.highHit
+    ? (highHit = localStorage.highHit)
+    : (localStorage.highHit = highHit);
 
-  // var bat = await makeBat();
+  // Create a ground.
+  makeGround();
 
-  var groundMat = new StandardMaterial("groundMat");
-  groundMat.diffuseColor = Color3.Green();
-  ground.material = groundMat;
-
-  if (!localStorage.highHit) {
-    localStorage.highHit = highHit;
-  } else {
-    highHit = localStorage.highHit;
-  }
-
+  // Create Pitch
   makePlatform(laneLength, ballSize);
+
+  //Create HomeUI.
   var ui = makeHomeUI();
 
+  // Play button event.
   ui.getControlByName("play").onPointerDownObservable.add(() => {
-
+    // Load sound effects.
     setTimeout(() => {
-      swipeMusic = new Sound("swipe", "./assets/swipe.mp3", scene); 
+      swipeMusic = new Sound("swipe", "./assets/swipe.mp3", scene);
       hitMusic = new Sound("hit", "./assets/hit.mp3", scene);
     }, 1000);
 
-    initBallSwipe();
+    // Create GamePlay UI.
     ui.dispose();
     [scoreText, timerText] = makeGameUI();
-    gameFlag = true;
+
+    // Start the gamePlay.
+    initGame();
   });
 
-  // const _squaredWalls = await SceneLoader.ImportMeshAsync('', '/assets/', "fire-particles", scene);
-
-  // console.log(_squaredWalls);
-
-  var ball = makeSphere(ballSize);
-
-  // // Create and Play the particle effect.
-  // var particle = createParticle();
-  // particle.emitter = ball;
-  // particle.start();
-
+  var ball: Mesh;
+  var stump: Mesh;
   var stumpArray: Mesh[] = [];
+
+  var stumpPositions = [
+    new Vector3(0, 0.5, 35),
+    new Vector3(-0.5, 0.5, 35),
+    new Vector3(0.5, 0.5, 35),
+  ];
+
+  const rackStumps = () => {
+    for (var i = 0; i < 3; i++) {
+      var stumpClone = stump.clone("cylinderClone" + i);
+      stumpClone.position.x = stumpPositions[i].x;
+      stumpClone.position.z = stumpPositions[i].z;
+      stumpClone.position.y = 0.8;
+
+      stumpArray[i] = stumpClone;
+    }
+  };
+
+  const initGame = () => {
+    ball = makeSphere(ballSize);
+    ball.position = new Vector3(Math.random() * 2 - 1, 1, -laneLength * 0.17);
+    initBallSwipe();
+    stump = makeStump();
+    rackStumps();
+    stump.dispose();
+    hitcount = 0;
+    remainingSecs = 20;
+    timerText.text = "00 : 20";
+    scoreText.text = "HITS : 0";
+    gameFlag = true;
+  };
 
   // Ball swiping events.
   const initBallSwipe = (): void => {
@@ -118,14 +149,11 @@ async function main(): Promise<void> {
       console.log("Direction ", direction);
 
       if (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) {
-        let power = calcPower(duration)
+        let power = calcPower(duration);
         applyImpulseToBall(ball, power, direction);
-      if(power > 100) {
-      if(swipeMusic)
-       if(swipeMusic.isReady())
-        swipeMusic.play();
-      }
-        
+        if (power > 100) {
+          if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
+        }
 
         ball.removeBehavior(pointerDragBehavior);
         // Camera follow the ball
@@ -137,10 +165,10 @@ async function main(): Promise<void> {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
             () => {
-              if(hitMusic)
-              if(hitMusic.isReady()) {
-                hitMusic.play();
-              }
+              if (hitMusic)
+                if (hitMusic.isReady()) {
+                  hitMusic.play();
+                }
               if (collisionFlag) {
                 collisionFlag = false;
                 ++hitcount;
@@ -157,12 +185,6 @@ async function main(): Promise<void> {
       // Reset ball and stumps.
       setTimeout(() => {
         if (!gameFlag) {
-          ball.dispose();
-
-          for (let i = 0; i < stumpArray.length; ++i) {
-            stumpArray[i].dispose();
-          }
-
           return;
         }
 
@@ -190,26 +212,6 @@ async function main(): Promise<void> {
     });
   };
 
-  // const initBatEvents = (): void => {
-  //   var pointerDragBehavior = new PointerDragBehavior();
-  //   bat.addBehavior(pointerDragBehavior);
-
-  //   pointerDragBehavior.useObjectOrientationForDragging = false;
-  //   pointerDragBehavior.updateDragPlane = false;
-  //   pointerDragBehavior.moveAttached = false;
-
-  //   pointerDragBehavior.onDragObservable.add((event) => {
-  //     if (event.dragPlanePoint.x > -3 && event.dragPlanePoint.x < 3)
-  //       bat.position.x = event.dragPlanePoint.x;
-  //     if (event.dragPlanePoint.y > 3 && event.dragPlanePoint.y < 6) {
-  //       bat.position.y = event.dragPlanePoint.y;
-  //     }
-  //   });
-  // };
-
-  // initBallSwipe();
-  // initBatEvents();
-
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
     var power = 1200 - duration * 1200;
@@ -220,37 +222,6 @@ async function main(): Promise<void> {
 
     return power;
   };
-
-  ball.position = new Vector3(Math.random() * 2 - 1, 1, -laneLength * 0.17);
-
-  var stump = makeStump();
-  var stumpMat = new StandardMaterial("cylinderMat", scene);
-  stumpMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);
-  stump.material = stumpMat;
-
-  // var pinShape = makePinShape(smoothShape);
-
-  var stumpPositions = [
-    new Vector3(0, 0.5, 35),
-    new Vector3(-0.5, 0.5, 35),
-    new Vector3(0.5, 0.5, 35),
-  ];
-
-  const rackStumps = () => {
-    for (var i = 0; i < 3; i++) {
-      var stumpClone = stump.clone("cylinderClone" + i);
-      stumpClone.position.x = stumpPositions[i].x;
-      stumpClone.position.z = stumpPositions[i].z;
-      stumpClone.position.y = 0.8;
-
-      stumpArray[i] = stumpClone;
-    }
-  };
-
-  // Arrange the stumps.
-  rackStumps();
-
-  stump.dispose();
 
   // run the main render loop
   engine.runRenderLoop(() => {
@@ -285,14 +256,7 @@ async function main(): Promise<void> {
           ui = makeGameOverPopUp(hitcount, highHit);
           ui.getControlByName("restart").onPointerDownObservable.add(() => {
             ui.dispose();
-            ball = makeSphere(ballSize);
-            ball.position = new Vector3(Math.random() * 2 - 1, 1, -laneLength * 0.17);
-            stump = makeStump();
-            rackStumps();
-            stump.dispose();
-            initBallSwipe();
-            remainingSecs = 20;
-            gameFlag = true;
+            initGame();
           });
         }
       }

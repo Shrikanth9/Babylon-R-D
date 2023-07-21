@@ -1,6 +1,6 @@
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { PhysicsImpostor } from "@babylonjs/core/Physics/v1/physicsImpostor";
-import { MeshBuilder } from "@babylonjs/core";
+import { Color3, MeshBuilder, StandardMaterial } from "@babylonjs/core";
 import { scene } from "./scene";
 
 export const makeGround = () => {
@@ -9,11 +9,15 @@ export const makeGround = () => {
     { width: 500, height: 500 },
     scene
   );
-  ground.position.z = 3;
-  ground.position.y = -3;
 
   console.log("This is ground ", ground);
 
+  // Add Material to ground.
+  var groundMat = new StandardMaterial("groundMat");
+  groundMat.diffuseColor = Color3.Green();
+  ground.material = groundMat;
+
+  // Set physics
   ground.physicsImpostor = new PhysicsImpostor(
     ground,
     PhysicsImpostor.PlaneImpostor,
