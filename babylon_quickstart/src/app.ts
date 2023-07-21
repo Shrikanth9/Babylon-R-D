@@ -184,12 +184,6 @@ async function main(): Promise<void> {
         collisionFlag = true;
 
         stump = makeStump();
-        stumpMat = new StandardMaterial("cylinderMat", scene);
-        stumpMat.diffuseTexture = new Texture(
-          "assets/stump_texture.jpg",
-          scene
-        );
-        stump.material = stumpMat;
         rackStumps();
         stump.dispose();
       }, 2500);
@@ -290,7 +284,15 @@ async function main(): Promise<void> {
 
           ui = makeGameOverPopUp(hitcount, highHit);
           ui.getControlByName("restart").onPointerDownObservable.add(() => {
-            window.location.reload();
+            ui.dispose();
+            ball = makeSphere(ballSize);
+            ball.position = new Vector3(Math.random() * 2 - 1, 1, -laneLength * 0.17);
+            stump = makeStump();
+            rackStumps();
+            stump.dispose();
+            initBallSwipe();
+            remainingSecs = 20;
+            gameFlag = true;
           });
         }
       }
