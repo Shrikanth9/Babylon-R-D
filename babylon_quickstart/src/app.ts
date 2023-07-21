@@ -184,7 +184,7 @@ async function main(): Promise<void> {
 
       // Reset ball and stumps.
       setTimeout(() => {
-        if (!gameFlag) {
+        if (!ball.physicsImpostor) {
           return;
         }
 
