@@ -25,7 +25,7 @@ import * as cannon from "cannon"
 async function main(): Promise<void> {
   const ammo = await Ammo();
   const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
-  scene.enablePhysics(new Vector3(0, -9.81, 0), new CannonJSPlugin(true, 10, cannon));
+  scene.enablePhysics(new Vector3(0, -9.81, 0), physics);
 
   var scoreText: TextBlock;
   var timerText: TextBlock;
