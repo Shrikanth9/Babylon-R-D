@@ -1,8 +1,10 @@
-import { Vector3 } from "@babylonjs/core/Maths/math.vector";
-import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
-import { PhysicsImpostor } from "@babylonjs/core/Physics/v1/physicsImpostor";
+import {
+  Vector3,
+  MeshBuilder,
+  StandardMaterial,
+  Texture,
+} from "@babylonjs/core";
 import { scene } from "./scene";
-import { StandardMaterial, Texture } from "@babylonjs/core";
 
 export const makeStump = () => {
   var stump = MeshBuilder.CreateCylinder(

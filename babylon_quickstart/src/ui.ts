@@ -1,9 +1,11 @@
-import { Rectangle } from "@babylonjs/gui/2D/controls/rectangle";
-import { AdvancedDynamicTexture } from "@babylonjs/gui/2D/advancedDynamicTexture";
-import { Button } from "@babylonjs/gui/2D/controls/button";
-import { Image } from "@babylonjs/gui/2D/controls/image";
-import { TextBlock } from "@babylonjs/gui/2D/controls/textBlock";
-import { Control } from "@babylonjs/gui/2D/controls/control";
+import {
+  Rectangle,
+  AdvancedDynamicTexture,
+  Button,
+  Image,
+  TextBlock,
+  Control,
+} from "@babylonjs/gui";
 
 var advancedTexture: AdvancedDynamicTexture;
 
@@ -89,7 +91,7 @@ export const makeGameUI = () => {
   return [scoreText, timerText];
 };
 
-export const makeGameOverPopUp = (score: number, high : number) => {
+export const makeGameOverPopUp = (score: number, high: number) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
   var PopUp = new Image("popUp", "assets/game_popup.png");
 
@@ -97,18 +99,20 @@ export const makeGameOverPopUp = (score: number, high : number) => {
 
   var scoreText = new TextBlock("score", `SCORE : ${score}`);
   scoreText.fontSize = 30;
-  
+
   var highScoreText = new TextBlock("highscore", `HIGH SCORE : ${high}`);
   highScoreText.fontSize = 30;
   highScoreText.paddingTop = 80;
 
-  var restartBtn = Button.CreateImageOnlyButton("restart", "assets/restart_btn.png");
+  var restartBtn = Button.CreateImageOnlyButton(
+    "restart",
+    "assets/restart_btn.png"
+  );
 
   restartBtn.width = "120px";
   restartBtn.height = "120px";
   restartBtn.top = "30%";
 
-  
   advancedTexture.addControl(PopUp);
   advancedTexture.addControl(scoreText);
   advancedTexture.addControl(highScoreText);

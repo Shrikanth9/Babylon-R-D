@@ -1,5 +1,5 @@
-import { Vector3 } from "@babylonjs/core/Maths/math.vector";
-import { PhysicsImpostor } from "@babylonjs/core/Physics/v1/physicsImpostor";
+import { Vector3 } from "@babylonjs/core";
+import { PhysicsImpostor } from "@babylonjs/core";
 import { Color3, MeshBuilder, StandardMaterial } from "@babylonjs/core";
 import { scene } from "./scene";
 

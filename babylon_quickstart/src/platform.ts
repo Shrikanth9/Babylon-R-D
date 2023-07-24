@@ -1,8 +1,11 @@
-import { CSG } from "@babylonjs/core/Meshes/csg";
-import { PhysicsImpostor } from "@babylonjs/core/Physics/v1/physicsImpostor";
-import { StandardMaterial } from "@babylonjs/core/Materials";
-import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
-import { Texture } from "@babylonjs/core/Materials/Textures/texture";
+import {
+  CSG,
+  PhysicsImpostor,
+  StandardMaterial,
+  MeshBuilder,
+  Texture,
+} from "@babylonjs/core";
+
 import { scene } from "./scene";
 
 export function makePlatform(laneLength: number, ballSize: number): void {

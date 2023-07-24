@@ -1,16 +1,11 @@
 import {
   Vector3,
   AmmoJSPlugin,
-  Color3,
   Mesh,
   PointerDragBehavior,
-  StandardMaterial,
-  Texture,
   Sound,
-  CannonJSPlugin,
   PhysicsImpostor,
 } from "@babylonjs/core";
-import { Inspector } from "@babylonjs/inspector";
 import Ammo from "ammojs-typed";
 import { scene, engine, applyImpulseToBall, camera } from "./scene";
 import { makeSphere } from "./ball";
@@ -20,7 +15,6 @@ import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { TextBlock } from "@babylonjs/gui";
 import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
-import * as cannon from "cannon"
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
