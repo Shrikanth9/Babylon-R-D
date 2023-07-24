@@ -87,7 +87,7 @@ async function main(): Promise<void> {
 
       stumpClone.physicsImpostor = new PhysicsImpostor(
         stumpClone,
-        PhysicsImpostor.BoxImpostor,
+        PhysicsImpostor.CylinderImpostor,
         { mass: 20, restitution: 0.02, friction: 0.5 },
         scene
       );
