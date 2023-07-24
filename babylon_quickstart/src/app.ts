@@ -195,7 +195,10 @@ async function main(): Promise<void> {
         for (var i = 0; i < 3; ++i) {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
-            () => {
+            (a, b, c) => {
+
+              b.object.position.x -= 0.1;
+              
               if (collisionFlag) {
                 if (hitMusic)
                 if (hitMusic.isReady()) {
