@@ -15,6 +15,8 @@ import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { TextBlock } from "@babylonjs/gui";
 import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
+import { makeBails } from "./bails";
+// import { Inspector } from "@babylonjs/inspector";
 
 async function main(): Promise<void> {
   const ammo = await Ammo();
@@ -70,7 +72,9 @@ async function main(): Promise<void> {
 
   var ball: Mesh;
   var stump: Mesh;
+  var bail: Mesh;
   var stumpArray: Mesh[] = [];
+  var bailArray: Mesh[] = [];
 
   var stumpPositions = [
     new Vector3(0, 0.5, 35),
@@ -78,21 +82,41 @@ async function main(): Promise<void> {
     new Vector3(0.5, 0.5, 35),
   ];
 
+  var bailsPositions = [new Vector3(0.25, 1.75, 35), new Vector3(-0.25, 1.75, 35)];
+
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
       var stumpClone = stump.clone("cylinderClone" + i);
       stumpClone.position.x = stumpPositions[i].x;
       stumpClone.position.z = stumpPositions[i].z;
-      stumpClone.position.y = 0.8;
+      stumpClone.position.y = 0.2;
 
       stumpClone.physicsImpostor = new PhysicsImpostor(
         stumpClone,
-        PhysicsImpostor.CylinderImpostor,
-        { mass: 20, restitution: 0.02, friction: 0.5 },
+        PhysicsImpostor.BoxImpostor,
+        { mass: 30, restitution: 0.02, friction: 0.5 },
         scene
       );
 
       stumpArray[i] = stumpClone;
+    }
+  };
+
+  const rackBails = () => {
+    for (var i = 0; i < 2; i++) {
+      var bailClone = bail.clone("bailClone" + i);
+      bailClone.position.x = bailsPositions[i].x;
+      bailClone.position.z = bailsPositions[i].z;
+      bailClone.position.y = 1.75;
+
+      bailClone.physicsImpostor = new PhysicsImpostor(
+        bailClone,
+        PhysicsImpostor.BoxImpostor,
+        { mass: 5, restitution: 0.02, friction: 0.5 },
+        scene
+      );
+
+      bailArray[i] = bailClone;
     }
   };
 
@@ -101,8 +125,11 @@ async function main(): Promise<void> {
     ball.position = new Vector3(Math.random() * 2 - 1, 1, -laneLength * 0.17);
     initBallSwipe();
     stump = makeStump();
+    bail = makeBails();
     rackStumps();
+    rackBails();
     stump.dispose();
+    bail.dispose();
     hitcount = 0;
     remainingSecs = 20;
     timerText.text = "00 : 20";
@@ -169,11 +196,11 @@ async function main(): Promise<void> {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
             () => {
-              if (hitMusic)
+              if (collisionFlag) {
+                if (hitMusic)
                 if (hitMusic.isReady()) {
                   hitMusic.play();
                 }
-              if (collisionFlag) {
                 collisionFlag = false;
                 ++hitcount;
                 scoreText.text = `HITS : ${hitcount}`;
@@ -192,10 +219,14 @@ async function main(): Promise<void> {
           return;
         }
 
-        camera.restoreState();
+        // camera.restoreState();
 
         for (let i = 0; i < stumpArray.length; ++i) {
           stumpArray[i].dispose();
+        }
+
+        for (let i = 0; i < bailArray.length; ++i) {
+          bailArray[i].dispose();
         }
 
         ball.physicsImpostor.dispose();
@@ -210,8 +241,11 @@ async function main(): Promise<void> {
         collisionFlag = true;
 
         stump = makeStump();
+        bail = makeBails();
         rackStumps();
+        rackBails();
         stump.dispose();
+        bail.dispose();
       }, 2500);
     });
   };
@@ -250,6 +284,10 @@ async function main(): Promise<void> {
 
           for (let i = 0; i < stumpArray.length; ++i) {
             stumpArray[i].dispose();
+          }
+
+          for (let i = 0; i < bailArray.length; ++i) {
+            bailArray[i].dispose();
           }
 
           if (hitcount > highHit) {
