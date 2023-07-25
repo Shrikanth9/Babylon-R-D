@@ -122,7 +122,7 @@ async function main(): Promise<void> {
 
   const initGame = () => {
     ball = makeSphere(ballSize);
-    ball.position = new Vector3(Math.random() * 2 - 1, 1, -laneLength * 0.17);
+    ball.position = new Vector3(Math.random() * 1.1 - 0.55, 1, -laneLength * 0.17);
     initBallSwipe();
     stump = makeStump();
     bail = makeBails();
@@ -218,7 +218,7 @@ async function main(): Promise<void> {
 
       // Reset ball and stumps.
       setTimeout(() => {
-        if (!ball.physicsImpostor) {
+        if (!remainingSecs || !ball.physicsImpostor) {
           return;
         }
 
@@ -235,7 +235,7 @@ async function main(): Promise<void> {
         ball.physicsImpostor.dispose();
         ball.rotation = Vector3.Zero();
         ball.position = new Vector3(
-          Math.random() * 1.2 - 0.6,
+          Math.random() * 1.1 - 0.55,
           1,
           -laneLength * 0.17
         );
