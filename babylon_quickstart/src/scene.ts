@@ -61,12 +61,13 @@ function makeScene(): Scene {
 export const applyImpulseToBall = (
   sphere: Mesh,
   power: number,
-  direction: Vector3
+  direction: Vector3,
+  angle : Vector3
 ) => {
   const impulseDirection = new Vector3(
-    0.1 * direction.x,
-    direction.y * 0.05,
-    2 * direction.z
+    angle.x * power,
+    angle.y * power,
+    angle.z * power
   );
 
   sphere.physicsImpostor = new PhysicsImpostor(
@@ -76,8 +77,8 @@ export const applyImpulseToBall = (
     scene
   );
 
-  sphere.physicsImpostor.applyImpulse(
-    impulseDirection.scale(power),
+  sphere.physicsImpostor.applyForce(
+    impulseDirection,
     sphere.getAbsolutePosition()
   );
 };

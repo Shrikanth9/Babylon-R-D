@@ -5,9 +5,10 @@ import {
   PointerDragBehavior,
   Sound,
   PhysicsImpostor,
+  Angle,
 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
-import { scene, engine, applyImpulseToBall, camera } from "./scene";
+import { scene, engine, applyImpulseToBall as applyForceToBall, camera } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
@@ -46,11 +47,11 @@ async function main(): Promise<void> {
     : (localStorage.highHit = highHit);
 
   // Create a ground.
-  var ground1 : Mesh = makeGround();
+  var ground1: Mesh = makeGround();
 
   ground1.position = new Vector3(0, -1.5, 3);
 
-  var ground2 : Mesh = makeGround();
+  var ground2: Mesh = makeGround();
 
   ground2.position = new Vector3(0, -1.5, 500);
 
@@ -90,7 +91,10 @@ async function main(): Promise<void> {
     new Vector3(0.5, 0.5, 35),
   ];
 
-  var bailsPositions = [new Vector3(0.25, 1.75, 35), new Vector3(-0.25, 1.75, 35)];
+  var bailsPositions = [
+    new Vector3(0.25, 1.75, 35),
+    new Vector3(-0.25, 1.75, 35),
+  ];
 
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
@@ -130,7 +134,11 @@ async function main(): Promise<void> {
 
   const initGame = () => {
     ball = makeSphere(ballSize);
-    ball.position = new Vector3(Math.random() * 1.1 - 0.55, 1, -laneLength * 0.17);
+    ball.position = new Vector3(
+      Math.random() * 1.1 - 0.55,
+      1,
+      -laneLength * 0.17
+    );
     initBallSwipe();
     stump = makeStump();
     bail = makeBails();
@@ -183,19 +191,31 @@ async function main(): Promise<void> {
       console.log("Swipeend ", SwipeEnd);
       console.log("Duration ", duration);
 
-      var direction = SwipeEnd.subtract(SwipeStart).normalize();
 
+      var direction = SwipeEnd.subtract(SwipeStart).normalize();
+      var distance = Vector3.Distance(SwipeStart, SwipeEnd);
+
+      console.log("Distance ", distance);
+      
       console.log("Direction ", direction);
 
       var pickRes = scene.pick(scene.pointerX, scene.pointerY);
 
-      if(pickRes.hit) {
+      if (
+        // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
+        (distance > 0.5 && duration < 1)
+      ) {
+        let power = calcPower(duration);
+      
+        var angle : Vector3
+
+      if (pickRes.hit) {
+        // angle = new Vector3(pickRes.pic)
+        angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 20);
+        console.log("Angle ", angle);
         
       }
-
-      if (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) {
-        let power = calcPower(duration);
-        applyImpulseToBall(ball, power, direction);
+        applyForceToBall(ball, power, direction, angle);
         if (power > 100) {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
         }
@@ -210,14 +230,13 @@ async function main(): Promise<void> {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
             (a, b, c) => {
-
               b.object.position.x -= 0.1;
-              
+
               if (collisionFlag) {
                 if (hitMusic)
-                if (hitMusic.isReady()) {
-                  hitMusic.play();
-                }
+                  if (hitMusic.isReady()) {
+                    hitMusic.play();
+                  }
                 collisionFlag = false;
                 ++hitcount;
                 scoreText.text = `HITS : ${hitcount}`;
@@ -269,7 +288,7 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = 1500 - duration * 1500;
+    var power = 1300 - duration * 1300;
 
     if (power < 0) power = 100;
 
