@@ -21,7 +21,7 @@ export const makeGround = () => {
   ground.physicsImpostor = new PhysicsImpostor(
     ground,
     PhysicsImpostor.PlaneImpostor,
-    { mass: 0, restitution: 0.02, friction: 0.5 },
+    { mass: 0, restitution: 0.2, friction: 0.5 },
     scene
   );
 

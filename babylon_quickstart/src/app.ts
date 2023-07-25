@@ -249,13 +249,13 @@ async function main(): Promise<void> {
         rackBails();
         stump.dispose();
         bail.dispose();
-      }, 2500);
+      }, 2000);
     });
   };
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = 1200 - duration * 1200;
+    var power = 1500 - duration * 1500;
 
     if (power < 0) power = 100;
 
