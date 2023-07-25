@@ -25,7 +25,5 @@ export const makeGround = () => {
     scene
   );
 
-  ground.position = new Vector3(0, -1.5, 3);
-
   return ground;
 };

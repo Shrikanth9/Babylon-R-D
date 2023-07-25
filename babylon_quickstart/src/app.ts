@@ -46,7 +46,15 @@ async function main(): Promise<void> {
     : (localStorage.highHit = highHit);
 
   // Create a ground.
-  makeGround();
+  var ground1 : Mesh = makeGround();
+
+  ground1.position = new Vector3(0, -1.5, 3);
+
+  var ground2 : Mesh = makeGround();
+
+  ground2.position = new Vector3(0, -1.5, 500);
+
+  ground2.rotationQuaternion.x = -Math.PI / 2;
 
   // Create Pitch
   makePlatform(laneLength, ballSize);
@@ -178,6 +186,12 @@ async function main(): Promise<void> {
       var direction = SwipeEnd.subtract(SwipeStart).normalize();
 
       console.log("Direction ", direction);
+
+      var pickRes = scene.pick(scene.pointerX, scene.pointerY);
+
+      if(pickRes.hit) {
+        
+      }
 
       if (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) {
         let power = calcPower(duration);
