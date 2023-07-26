@@ -147,8 +147,8 @@ async function main(): Promise<void> {
     stump.dispose();
     bail.dispose();
     hitcount = 0;
-    remainingSecs = 20;
-    timerText.text = "00 : 20";
+    remainingSecs = 30;
+    timerText.text = "00 : 30";
     scoreText.text = "HITS : 0";
     gameFlag = true;
   };
@@ -203,7 +203,7 @@ async function main(): Promise<void> {
 
       if (
         // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
-        (distance > 0.5 && duration < 1)
+        (distance > 0.1 && duration < 1)
       ) {
         let power = calcPower(duration);
       
