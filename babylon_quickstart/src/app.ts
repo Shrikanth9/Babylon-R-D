@@ -8,7 +8,12 @@ import {
   Angle,
 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
-import { scene, engine, applyImpulseToBall as applyForceToBall, camera } from "./scene";
+import {
+  scene,
+  engine,
+  applyImpulseToBall as applyForceToBall,
+  camera,
+} from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
@@ -53,9 +58,11 @@ async function main(): Promise<void> {
 
   var ground2: Mesh = makeGround();
 
-  ground2.position = new Vector3(0, -1.5, 500);
+  ground2.position = new Vector3(0, -1.5, 300);
 
   ground2.rotationQuaternion.x = -Math.PI / 2;
+
+  ground2.visibility = 0;
 
   // Create Pitch
   makePlatform(laneLength, ballSize);
@@ -191,30 +198,29 @@ async function main(): Promise<void> {
       console.log("Swipeend ", SwipeEnd);
       console.log("Duration ", duration);
 
-
       var direction = SwipeEnd.subtract(SwipeStart).normalize();
       var distance = Vector3.Distance(SwipeStart, SwipeEnd);
 
       console.log("Distance ", distance);
-      
+
       console.log("Direction ", direction);
 
       var pickRes = scene.pick(scene.pointerX, scene.pointerY);
 
       if (
         // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
-        (distance > 0.1 && duration < 1)
+        distance > 0.1 &&
+        duration < 1
       ) {
         let power = calcPower(duration);
-      
-        var angle : Vector3
 
-      if (pickRes.hit) {
-        // angle = new Vector3(pickRes.pic)
-        angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 20);
-        console.log("Angle ", angle);
-        
-      }
+        var angle: Vector3;
+
+        if (pickRes.hit) {
+          // angle = new Vector3(pickRes.pic)
+          angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 18);
+          console.log("Angle ", angle);
+        }
         applyForceToBall(ball, power, direction, angle);
         if (power > 100) {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
@@ -288,7 +294,7 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = 1300 - duration * 1300;
+    var power = 2000 - duration * 2000;
 
     if (power < 0) power = 100;
 
@@ -333,6 +339,13 @@ async function main(): Promise<void> {
 
           ui = makeGameOverPopUp(hitcount, highHit);
           ui.getControlByName("restart").onPointerDownObservable.add(() => {
+            var id = window.setTimeout(function () {}, 0);
+
+            //clear all timeouts
+            while (id--) {
+              window.clearTimeout(id); // will do nothing if no timeout with id is present
+            }
+
             ui.dispose();
             initGame();
           });
