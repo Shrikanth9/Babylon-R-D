@@ -27,7 +27,7 @@ import { makeBails } from "./bails";
 async function main(): Promise<void> {
   const ammo = await Ammo();
   const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
-  scene.enablePhysics(new Vector3(0, -9.81, 0), physics);
+  scene.enablePhysics(new Vector3(0, -35, 0), physics);
 
   var scoreText: TextBlock;
   var timerText: TextBlock;
@@ -295,7 +295,7 @@ async function main(): Promise<void> {
         rackBails();
         stump.dispose();
         bail.dispose();
-      }, 2000);
+      }, 1000);
     });
   };
 
