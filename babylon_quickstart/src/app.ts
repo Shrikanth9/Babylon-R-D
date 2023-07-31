@@ -113,9 +113,13 @@ async function main(): Promise<void> {
       stumpClone.physicsImpostor = new PhysicsImpostor(
         stumpClone,
         PhysicsImpostor.BoxImpostor,
-        { mass: 30, restitution: 0.02, friction: 0.5 },
+        { mass: 30, restitution: 0.0, friction: 0.5 },
         scene
       );
+
+      // stumpClone.physicsImpostor.soft = true
+
+      // stumpClone.physicsImpostor.positionIterations = 4;
 
       stumpArray[i] = stumpClone;
     }
@@ -134,6 +138,8 @@ async function main(): Promise<void> {
         { mass: 5, restitution: 0.02, friction: 0.5 },
         scene
       );
+
+      // bailClone.physicsImpostor.positionIterations = 4;
 
       bailArray[i] = bailClone;
     }
@@ -236,7 +242,8 @@ async function main(): Promise<void> {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
             (a, b, c) => {
-              b.object.position.x -= 0.1;
+              ball;
+              // b.object.position.x -= 0.1;
 
               if (collisionFlag) {
                 if (hitMusic)
@@ -294,7 +301,7 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = 2000 - duration * 2000;
+    var power = 3000 - duration * 3000;
 
     if (power < 0) power = 100;
 

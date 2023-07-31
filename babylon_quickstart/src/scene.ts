@@ -62,11 +62,11 @@ export const applyImpulseToBall = (
   sphere: Mesh,
   power: number,
   direction: Vector3,
-  angle : Vector3
+  angle: Vector3
 ) => {
   const impulseDirection = new Vector3(
-    angle.x * power,
-    angle.y * power * 0.5,
+    angle.x * power * 2,
+    angle.y * power * 0.38,
     angle.z * power
   );
 
