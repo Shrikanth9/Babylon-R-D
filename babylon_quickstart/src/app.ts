@@ -215,7 +215,7 @@ async function main(): Promise<void> {
 
       if (
         // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
-        distance > 0.1 &&
+        distance > 0.3 &&
         duration < 1
       ) {
         let power = calcPower(duration);
