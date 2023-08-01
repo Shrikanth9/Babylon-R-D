@@ -66,7 +66,7 @@ export const applyImpulseToBall = (
 ) => {
   const impulseDirection = new Vector3(
     angle.x * power * 2,
-    angle.y * power * 0.34,
+    angle.y * power * 0.40,
     angle.z * power
   );
 

@@ -6,6 +6,7 @@ import {
   Sound,
   PhysicsImpostor,
   Angle,
+  OimoJSPlugin,
 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
 import {
@@ -27,7 +28,9 @@ import { makeBails } from "./bails";
 async function main(): Promise<void> {
   const ammo = await Ammo();
   const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
-  scene.enablePhysics(new Vector3(0, -35, 0), physics);
+  scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
+
+
 
   var scoreText: TextBlock;
   var timerText: TextBlock;
@@ -117,6 +120,7 @@ async function main(): Promise<void> {
         scene
       );
 
+
       // stumpClone.physicsImpostor.soft = true
 
       // stumpClone.physicsImpostor.positionIterations = 4;
@@ -135,7 +139,7 @@ async function main(): Promise<void> {
       bailClone.physicsImpostor = new PhysicsImpostor(
         bailClone,
         PhysicsImpostor.BoxImpostor,
-        { mass: 5, restitution: 0.02, friction: 0.5 },
+        { mass: 5, restitution: 0.02, friction: 0.5},
         scene
       );
 
@@ -242,8 +246,8 @@ async function main(): Promise<void> {
           ball.physicsImpostor.registerOnPhysicsCollide(
             [stumpArray[i].physicsImpostor],
             (a, b, c) => {
-              ball;
               // b.object.position.x -= 0.1;
+
 
               if (collisionFlag) {
                 if (hitMusic)
@@ -301,7 +305,7 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = 3000 - duration * 3000;
+    var power = 3500 - duration * 3500;
 
     if (power < 0) power = 100;
 
