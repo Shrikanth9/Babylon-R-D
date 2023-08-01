@@ -39,6 +39,8 @@ async function main(): Promise<void> {
   var swipeMusic: Sound;
   var hitMusic: Sound;
 
+  var renderFlag = false;
+
   var timer = 0;
   var remainingSecs = 20;
 
@@ -149,7 +151,7 @@ async function main(): Promise<void> {
     }
   };
 
-  const initGame = () => {
+  const initGame = async() => {
     ball = makeSphere(ballSize);
     ball.position = new Vector3(
       Math.random() * 1.1 - 0.55,
@@ -167,7 +169,15 @@ async function main(): Promise<void> {
     remainingSecs = 30;
     timerText.text = "00 : 30";
     scoreText.text = "HITS : 0";
-    gameFlag = true;
+    scene.onReadyObservable.addOnce(() => {
+      scene.onAfterRenderObservable.addOnce(() => {
+        gameFlag = true;
+        renderFlag = true;
+
+      })});
+      if(renderFlag) {
+        gameFlag = true;
+      }
   };
 
   // Ball swiping events.
