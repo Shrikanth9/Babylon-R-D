@@ -33,7 +33,7 @@ async function main(): Promise<void> {
 
   const HK = await HavokPhysics();
   const physics : HavokPlugin = new HavokPlugin(true, HK);
-  scene.enablePhysics(new Vector3(0, -9.81, 0), physics)
+  scene.enablePhysics(new Vector3(0, -35, 0), physics)
 
 
 
@@ -260,26 +260,26 @@ async function main(): Promise<void> {
         // camera.targetHost = ball;
         // camera.alpha = Math.PI / 2;
 
-        // for (var i = 0; i < 3; ++i) {
-        //   ball.physicsImpostor.registerOnPhysicsCollide(
-        //     [stumpArray[i].physicsImpostor],
-        //     (a, b, c) => {
-        //       // b.object.position.x -= 0.1;
+        for (var i = 0; i < 3; ++i) {
+          // ball.physicsImpostor.registerOnPhysicsCollide(
+          //   [stumpArray[i].physicsImpostor],
+          //   (a, b, c) => {
+          //     // b.object.position.x -= 0.1;
 
 
-        //       if (collisionFlag) {
-        //         if (hitMusic)
-        //           if (hitMusic.isReady()) {
-        //             hitMusic.play();
-        //           }
-        //         collisionFlag = false;
-        //         ++hitcount;
-        //         scoreText.text = `HITS : ${hitcount}`;
-        //       }
-        //       // camera.alpha = Math.PI / 2;
-        //     }
-        //   );
-        // }
+          //     if (collisionFlag) {
+          //       if (hitMusic)
+          //         if (hitMusic.isReady()) {
+          //           hitMusic.play();
+          //         }
+          //       collisionFlag = false;
+          //       ++hitcount;
+          //       scoreText.text = `HITS : ${hitcount}`;
+          //     }
+          //     // camera.alpha = Math.PI / 2;
+          //   }
+          // );
+        }
       } else {
         return;
       }

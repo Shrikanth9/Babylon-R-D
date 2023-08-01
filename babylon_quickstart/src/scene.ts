@@ -79,7 +79,7 @@ export const applyImpulseToBall = (
   //   scene
   // );
 
-  var sphereAggregate = new PhysicsAggregate(sphere, PhysicsShapeType.SPHERE, {mass: 10, restitution: 0.2}, scene)
+  var sphereAggregate = new PhysicsAggregate(sphere, PhysicsShapeType.SPHERE, {mass: 10, restitution: 0.6}, scene)
 
 
   sphereAggregate.body.applyForce(impulseDirection, sphere.getAbsolutePosition())
