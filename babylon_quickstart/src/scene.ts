@@ -8,6 +8,8 @@ import {
   ArcRotateCamera,
   HemisphericLight,
   Sound,
+  PhysicsAggregate,
+  PhysicsShapeType,
 } from "@babylonjs/core";
 
 function createCamera(canvas: HTMLCanvasElement, scene: Scene) {
@@ -77,10 +79,18 @@ export const applyImpulseToBall = (
   //   scene
   // );
 
+  var sphereAggregate = new PhysicsAggregate(sphere, PhysicsShapeType.SPHERE, {mass: 10, restitution: 0.2}, scene)
+
+
+  sphereAggregate.body.applyForce(impulseDirection, sphere.getAbsolutePosition())
+
+
   // sphere.physicsImpostor.applyForce(
   //   impulseDirection,
   //   sphere.getAbsolutePosition()
   // );
+
+  return sphereAggregate;
 };
 
 export const canvas = createCanvas();

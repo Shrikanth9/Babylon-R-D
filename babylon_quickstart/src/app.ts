@@ -6,7 +6,7 @@ import {
   Sound,
   PhysicsImpostor,
   Angle,
-  OimoJSPlugin, HavokPlugin
+  OimoJSPlugin, HavokPlugin, PhysicsAggregate, PhysicsShapeType
 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
 import {
@@ -118,7 +118,7 @@ async function main(): Promise<void> {
       var stumpClone = stump.clone("cylinderClone" + i);
       stumpClone.position.x = stumpPositions[i].x;
       stumpClone.position.z = stumpPositions[i].z;
-      stumpClone.position.y = 0.2;
+      stumpClone.position.y = 0;
 
       // stumpClone.physicsImpostor = new PhysicsImpostor(
       //   stumpClone,
@@ -126,6 +126,7 @@ async function main(): Promise<void> {
       //   { mass: 30, restitution: 0.0, friction: 0.5 },
       //   scene
       // );
+      new PhysicsAggregate(stumpClone, PhysicsShapeType.BOX, {mass: 100, restitution: 0.0, friction: 0.5}, scene)
 
 
       // stumpClone.physicsImpostor.soft = true
@@ -149,6 +150,8 @@ async function main(): Promise<void> {
       //   { mass: 5, restitution: 0.02, friction: 0.5},
       //   scene
       // );
+
+      new PhysicsAggregate(bailClone, PhysicsShapeType.BOX, {mass: 5, restitution: 0.02, friction: 0.5}, scene)
 
       // bailClone.physicsImpostor.positionIterations = 4;
 
@@ -234,19 +237,19 @@ async function main(): Promise<void> {
 
       if (
         // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
-        distance > 0.5 &&
+        distance > 0.3 &&
         duration < 1
       ) {
         let power = calcPower(duration);
 
         var angle: Vector3;
+        angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 18);
 
         if (pickRes.hit) {
           // angle = new Vector3(pickRes.pic)
-          angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 18);
           console.log("Angle ", angle);
         }
-        applyForceToBall(ball, power, direction, angle);
+        var sphereAggregate = applyForceToBall(ball, power, direction, angle);
         if (power > 100) {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
         }
@@ -283,7 +286,7 @@ async function main(): Promise<void> {
 
       // Reset ball and stumps.
       setTimeout(() => {
-        if (!remainingSecs || !ball.physicsImpostor) {
+        if (!remainingSecs || !sphereAggregate) {
           return;
         }
 
@@ -298,6 +301,7 @@ async function main(): Promise<void> {
         }
 
         // ball.physicsImpostor.dispose();
+        sphereAggregate.dispose();
         ball.rotation = Vector3.Zero();
         ball.position = new Vector3(
           Math.random() * 1.1 - 0.55,
