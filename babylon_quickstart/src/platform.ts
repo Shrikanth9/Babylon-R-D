@@ -52,10 +52,10 @@ export function makePlatform(laneLength: number, ballSize: number): void {
   gutterA.dispose();
   gutterB.dispose();
 
-  laneBase.physicsImpostor = new PhysicsImpostor(
-    laneBase,
-    PhysicsImpostor.PlaneImpostor,
-    { mass: 0, restitution: 0.2, friction: 10 },
-    scene
-  );
+  // laneBase.physicsImpostor = new PhysicsImpostor(
+  //   laneBase,
+  //   PhysicsImpostor.PlaneImpostor,
+  //   { mass: 0, restitution: 0.2, friction: 10 },
+  //   scene
+  // );
 }

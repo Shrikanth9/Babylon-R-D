@@ -70,17 +70,17 @@ export const applyImpulseToBall = (
     angle.z * power
   );
 
-  sphere.physicsImpostor = new PhysicsImpostor(
-    sphere,
-    PhysicsImpostor.SphereImpostor,
-    { mass: 10, restitution: 5 },
-    scene
-  );
+  // sphere.physicsImpostor = new PhysicsImpostor(
+  //   sphere,
+  //   PhysicsImpostor.SphereImpostor,
+  //   { mass: 10, restitution: 5 },
+  //   scene
+  // );
 
-  sphere.physicsImpostor.applyForce(
-    impulseDirection,
-    sphere.getAbsolutePosition()
-  );
+  // sphere.physicsImpostor.applyForce(
+  //   impulseDirection,
+  //   sphere.getAbsolutePosition()
+  // );
 };
 
 export const canvas = createCanvas();

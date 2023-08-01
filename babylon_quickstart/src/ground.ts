@@ -18,12 +18,12 @@ export const makeGround = () => {
   ground.material = groundMat;
 
   // Set physics
-  ground.physicsImpostor = new PhysicsImpostor(
-    ground,
-    PhysicsImpostor.PlaneImpostor,
-    { mass: 0, restitution: 0.2, friction: 0.5 },
-    scene
-  );
+  // ground.physicsImpostor = new PhysicsImpostor(
+  //   ground,
+  //   PhysicsImpostor.PlaneImpostor,
+  //   { mass: 0, restitution: 0.2, friction: 0.5 },
+  //   scene
+  // );
 
   return ground;
 };

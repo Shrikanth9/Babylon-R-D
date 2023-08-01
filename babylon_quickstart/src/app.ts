@@ -6,14 +6,14 @@ import {
   Sound,
   PhysicsImpostor,
   Angle,
-  OimoJSPlugin,
+  OimoJSPlugin, HavokPlugin
 } from "@babylonjs/core";
 import Ammo from "ammojs-typed";
 import {
   scene,
   engine,
   applyImpulseToBall as applyForceToBall,
-  camera,
+  camera
 } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
@@ -23,12 +23,17 @@ import { makeGround } from "./ground";
 import { TextBlock } from "@babylonjs/gui";
 import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
 import { makeBails } from "./bails";
+import HavokPhysics from "@babylonjs/havok"
 // import { Inspector } from "@babylonjs/inspector";
 
 async function main(): Promise<void> {
-  const ammo = await Ammo();
-  const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
-  scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
+  // const ammo = await Ammo();
+  // const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
+  // scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
+
+  const HK = await HavokPhysics();
+  const physics : HavokPlugin = new HavokPlugin(true, HK);
+  scene.enablePhysics(new Vector3(0, -9.81, 0), physics)
 
 
 
@@ -57,17 +62,17 @@ async function main(): Promise<void> {
     : (localStorage.highHit = highHit);
 
   // Create a ground.
-  var ground1: Mesh = makeGround();
+  // var ground1: Mesh = makeGround();
 
-  ground1.position = new Vector3(0, -1.5, 3);
+  // ground1.position = new Vector3(0, -1.5, 3);
 
-  var ground2: Mesh = makeGround();
+  // var ground2: Mesh = makeGround();
 
-  ground2.position = new Vector3(0, -1.5, 300);
+  // ground2.position = new Vector3(0, -1.5, 300);
 
-  ground2.rotationQuaternion.x = -Math.PI / 2;
+  // ground2.rotationQuaternion.x = -Math.PI / 2;
 
-  ground2.visibility = 0;
+  // ground2.visibility = 0;
 
   // Create Pitch
   makePlatform(laneLength, ballSize);
@@ -115,12 +120,12 @@ async function main(): Promise<void> {
       stumpClone.position.z = stumpPositions[i].z;
       stumpClone.position.y = 0.2;
 
-      stumpClone.physicsImpostor = new PhysicsImpostor(
-        stumpClone,
-        PhysicsImpostor.BoxImpostor,
-        { mass: 30, restitution: 0.0, friction: 0.5 },
-        scene
-      );
+      // stumpClone.physicsImpostor = new PhysicsImpostor(
+      //   stumpClone,
+      //   PhysicsImpostor.BoxImpostor,
+      //   { mass: 30, restitution: 0.0, friction: 0.5 },
+      //   scene
+      // );
 
 
       // stumpClone.physicsImpostor.soft = true
@@ -138,12 +143,12 @@ async function main(): Promise<void> {
       bailClone.position.z = bailsPositions[i].z;
       bailClone.position.y = 1.75;
 
-      bailClone.physicsImpostor = new PhysicsImpostor(
-        bailClone,
-        PhysicsImpostor.BoxImpostor,
-        { mass: 5, restitution: 0.02, friction: 0.5},
-        scene
-      );
+      // bailClone.physicsImpostor = new PhysicsImpostor(
+      //   bailClone,
+      //   PhysicsImpostor.BoxImpostor,
+      //   { mass: 5, restitution: 0.02, friction: 0.5},
+      //   scene
+      // );
 
       // bailClone.physicsImpostor.positionIterations = 4;
 
@@ -252,26 +257,26 @@ async function main(): Promise<void> {
         // camera.targetHost = ball;
         // camera.alpha = Math.PI / 2;
 
-        for (var i = 0; i < 3; ++i) {
-          ball.physicsImpostor.registerOnPhysicsCollide(
-            [stumpArray[i].physicsImpostor],
-            (a, b, c) => {
-              // b.object.position.x -= 0.1;
+        // for (var i = 0; i < 3; ++i) {
+        //   ball.physicsImpostor.registerOnPhysicsCollide(
+        //     [stumpArray[i].physicsImpostor],
+        //     (a, b, c) => {
+        //       // b.object.position.x -= 0.1;
 
 
-              if (collisionFlag) {
-                if (hitMusic)
-                  if (hitMusic.isReady()) {
-                    hitMusic.play();
-                  }
-                collisionFlag = false;
-                ++hitcount;
-                scoreText.text = `HITS : ${hitcount}`;
-              }
-              // camera.alpha = Math.PI / 2;
-            }
-          );
-        }
+        //       if (collisionFlag) {
+        //         if (hitMusic)
+        //           if (hitMusic.isReady()) {
+        //             hitMusic.play();
+        //           }
+        //         collisionFlag = false;
+        //         ++hitcount;
+        //         scoreText.text = `HITS : ${hitcount}`;
+        //       }
+        //       // camera.alpha = Math.PI / 2;
+        //     }
+        //   );
+        // }
       } else {
         return;
       }
@@ -292,7 +297,7 @@ async function main(): Promise<void> {
           bailArray[i].dispose();
         }
 
-        ball.physicsImpostor.dispose();
+        // ball.physicsImpostor.dispose();
         ball.rotation = Vector3.Zero();
         ball.position = new Vector3(
           Math.random() * 1.1 - 0.55,
