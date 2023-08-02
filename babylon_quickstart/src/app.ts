@@ -1,14 +1,11 @@
 import {
   Vector3,
-  AmmoJSPlugin,
   Mesh,
   PointerDragBehavior,
   Sound,
-  PhysicsImpostor,
   Angle,
-  OimoJSPlugin, HavokPlugin, PhysicsAggregate, PhysicsShapeType
+  HavokPlugin, PhysicsAggregate, PhysicsShapeType
 } from "@babylonjs/core";
-import Ammo from "ammojs-typed";
 import {
   scene,
   engine,
@@ -62,9 +59,9 @@ async function main(): Promise<void> {
     : (localStorage.highHit = highHit);
 
   // Create a ground.
-  // var ground1: Mesh = makeGround();
+  var ground1: Mesh = makeGround();
 
-  // ground1.position = new Vector3(0, -1.5, 3);
+  ground1.position = new Vector3(0, -1.5, 3);
 
   // var ground2: Mesh = makeGround();
 
@@ -102,6 +99,8 @@ async function main(): Promise<void> {
   var stumpArray: Mesh[] = [];
   var bailArray: Mesh[] = [];
 
+  var stumpAggregate : PhysicsAggregate[] = [];
+
   var stumpPositions = [
     new Vector3(0, 0.5, 35),
     new Vector3(-0.5, 0.5, 35),
@@ -126,7 +125,7 @@ async function main(): Promise<void> {
       //   { mass: 30, restitution: 0.0, friction: 0.5 },
       //   scene
       // );
-      new PhysicsAggregate(stumpClone, PhysicsShapeType.BOX, {mass: 100, restitution: 0.0, friction: 0.5}, scene)
+      stumpAggregate[i] = new PhysicsAggregate(stumpClone, PhysicsShapeType.BOX, {mass: 100, restitution: 0.0, friction: 0.5}, scene)
 
 
       // stumpClone.physicsImpostor.soft = true
@@ -261,25 +260,26 @@ async function main(): Promise<void> {
         // camera.alpha = Math.PI / 2;
 
         for (var i = 0; i < 3; ++i) {
-          // ball.physicsImpostor.registerOnPhysicsCollide(
-          //   [stumpArray[i].physicsImpostor],
-          //   (a, b, c) => {
-          //     // b.object.position.x -= 0.1;
+          
+          sphereAggregate.body.setCollisionCallbackEnabled(true)
+          var stumpobserver = stumpAggregate[i].body.getCollisionObservable();
 
-
-          //     if (collisionFlag) {
-          //       if (hitMusic)
-          //         if (hitMusic.isReady()) {
-          //           hitMusic.play();
-          //         }
-          //       collisionFlag = false;
-          //       ++hitcount;
-          //       scoreText.text = `HITS : ${hitcount}`;
-          //     }
-          //     // camera.alpha = Math.PI / 2;
-          //   }
-          // );
+          stumpobserver.addOnce((collisionEvent) => {
+            console.log(collisionEvent);
+            
+                 if (collisionFlag) {
+                if (hitMusic)
+                  if (hitMusic.isReady()) {
+                    hitMusic.play();
+                  }
+                collisionFlag = false;
+                ++hitcount;
+                scoreText.text = `HITS : ${hitcount}`;
+              }
+              // camera.alpha = Math.PI / 2;
+          })
         }
+        // }
       } else {
         return;
       }

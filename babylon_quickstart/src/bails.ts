@@ -1,4 +1,4 @@
-import { Vector3, PhysicsImpostor, MeshBuilder, StandardMaterial, Texture} from "@babylonjs/core";
+import { Vector3, MeshBuilder, StandardMaterial, Texture} from "@babylonjs/core";
 import {scene} from "./scene"
 
 export const makeBails = () => {

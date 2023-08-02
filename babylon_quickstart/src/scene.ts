@@ -1,13 +1,11 @@
 import {
   Color4,
   Vector3,
-  PhysicsImpostor,
   Mesh,
   Scene,
   Engine,
   ArcRotateCamera,
   HemisphericLight,
-  Sound,
   PhysicsAggregate,
   PhysicsShapeType,
 } from "@babylonjs/core";
@@ -79,7 +77,8 @@ export const applyImpulseToBall = (
   //   scene
   // );
 
-  var sphereAggregate = new PhysicsAggregate(sphere, PhysicsShapeType.SPHERE, {mass: 10, restitution: 0.6}, scene)
+
+  var sphereAggregate = new PhysicsAggregate(sphere, PhysicsShapeType.SPHERE, {mass: 10, restitution: 1}, scene)
 
 
   sphereAggregate.body.applyForce(impulseDirection, sphere.getAbsolutePosition())
