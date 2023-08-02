@@ -89,6 +89,8 @@ async function main(): Promise<void> {
     ui.dispose();
     [scoreText, timerText] = makeGameUI();
 
+  
+
     // Start the gamePlay.
     initGame();
   });
@@ -125,7 +127,7 @@ async function main(): Promise<void> {
       //   { mass: 30, restitution: 0.0, friction: 0.5 },
       //   scene
       // );
-      stumpAggregate[i] = new PhysicsAggregate(stumpClone, PhysicsShapeType.BOX, {mass: 100, restitution: 0.0, friction: 0.5}, scene)
+      stumpAggregate[i] = new PhysicsAggregate(stumpClone, PhysicsShapeType.CYLINDER, {mass: 100, restitution: 0.0, friction: 0.5}, scene)
 
 
       // stumpClone.physicsImpostor.soft = true
@@ -150,7 +152,7 @@ async function main(): Promise<void> {
       //   scene
       // );
 
-      new PhysicsAggregate(bailClone, PhysicsShapeType.BOX, {mass: 5, restitution: 0.02, friction: 0.5}, scene)
+      new PhysicsAggregate(bailClone, PhysicsShapeType.CYLINDER, {mass: 5, restitution: 0.02, friction: 0.5}, scene)
 
       // bailClone.physicsImpostor.positionIterations = 4;
 
@@ -169,8 +171,8 @@ async function main(): Promise<void> {
     stump = makeStump();
     bail = makeBails();
     rackStumps();
-    rackBails();
     stump.dispose();
+    rackBails();
     bail.dispose();
     hitcount = 0;
     remainingSecs = 30;
