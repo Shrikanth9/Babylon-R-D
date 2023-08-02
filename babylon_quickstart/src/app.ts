@@ -63,6 +63,12 @@ async function main(): Promise<void> {
 
   ground1.position = new Vector3(0, -1.5, 3);
 
+  new PhysicsAggregate(ground1, PhysicsShapeType.MESH, {
+    mass: 0,
+    restitution: 0.2,
+    friction: 0.5,
+  });
+
   // var ground2: Mesh = makeGround();
 
   // ground2.position = new Vector3(0, -1.5, 300);
