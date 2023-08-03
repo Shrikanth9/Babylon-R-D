@@ -3,7 +3,6 @@ import {
   Mesh,
   PointerDragBehavior,
   Sound,
-  Angle,
   HavokPlugin,
   PhysicsAggregate,
   PhysicsShapeType,
@@ -11,7 +10,7 @@ import {
 import {
   scene,
   engine,
-  applyImpulseToBall as applyForceToBall,
+  applyForceToBall,
   camera,
 } from "./scene";
 import { makeSphere } from "./ball";
@@ -49,7 +48,7 @@ async function main(): Promise<void> {
   var gameFlag = false;
 
   const laneLength = 90;
-  const ballSize = 0.8;
+  const ballSize = 0.6;
 
   var highHit = 0;
 
@@ -68,14 +67,6 @@ async function main(): Promise<void> {
     restitution: 0.2,
     friction: 0.5,
   });
-
-  // var ground2: Mesh = makeGround();
-
-  // ground2.position = new Vector3(0, -1.5, 300);
-
-  // ground2.rotationQuaternion.x = -Math.PI / 2;
-
-  // ground2.visibility = 0;
 
   // Create Pitch
   makePlatform(laneLength, ballSize);
@@ -176,9 +167,9 @@ async function main(): Promise<void> {
   const initGame = async () => {
     ball = makeSphere(ballSize);
     ball.position = new Vector3(
-      Math.random() * 1.1 - 0.55,
+      Math.random() * 1.2 - 0.6,
       1,
-      -laneLength * 0.17
+      -laneLength * 0.175
     );
     initBallSwipe();
     stump = makeStump();
@@ -247,23 +238,18 @@ async function main(): Promise<void> {
 
       console.log("Direction ", direction);
 
-      var pickRes = scene.pick(scene.pointerX, scene.pointerY);
 
       if (
         // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
         distance > 0.3 &&
-        duration < 1
+        duration < 1 && SwipeEnd.z > SwipeStart.z
       ) {
         let power = calcPower(duration);
 
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 18);
 
-        if (pickRes.hit) {
-          // angle = new Vector3(pickRes.pic)
-          console.log("Angle ", angle);
-        }
-        var sphereAggregate = applyForceToBall(ball, power, direction, angle);
+        var sphereAggregate = applyForceToBall(ball, power, direction, angle, SwipeStart, SwipeEnd);
         if (power > 100) {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
         }
@@ -318,9 +304,9 @@ async function main(): Promise<void> {
         sphereAggregate.dispose();
         ball.rotation = Vector3.Zero();
         ball.position = new Vector3(
-          Math.random() * 1.1 - 0.55,
+          Math.random() * 1.2 - 0.6,
           1,
-          -laneLength * 0.17
+          -laneLength * 0.175
         );
         ball.addBehavior(pointerDragBehavior);
 
