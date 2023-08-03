@@ -66,7 +66,7 @@ export const applyImpulseToBall = (
 ) => {
   const impulseDirection = new Vector3(
     angle.x * power * 2,
-    angle.y * power * 0.40,
+    angle.y * power * 0.4,
     angle.z * power
   );
 
@@ -77,12 +77,17 @@ export const applyImpulseToBall = (
   //   scene
   // );
 
+  var sphereAggregate = new PhysicsAggregate(
+    sphere,
+    PhysicsShapeType.SPHERE,
+    { mass: 10, restitution: 1 },
+    scene
+  );
 
-  var sphereAggregate = new PhysicsAggregate(sphere, PhysicsShapeType.SPHERE, {mass: 10, restitution: 1}, scene)
-
-
-  sphereAggregate.body.applyForce(impulseDirection, sphere.getAbsolutePosition())
-
+  sphereAggregate.body.applyForce(
+    impulseDirection,
+    sphere.getAbsolutePosition()
+  );
 
   // sphere.physicsImpostor.applyForce(
   //   impulseDirection,

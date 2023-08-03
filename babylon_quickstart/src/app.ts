@@ -4,13 +4,15 @@ import {
   PointerDragBehavior,
   Sound,
   Angle,
-  HavokPlugin, PhysicsAggregate, PhysicsShapeType
+  HavokPlugin,
+  PhysicsAggregate,
+  PhysicsShapeType,
 } from "@babylonjs/core";
 import {
   scene,
   engine,
   applyImpulseToBall as applyForceToBall,
-  camera
+  camera,
 } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
@@ -20,7 +22,7 @@ import { makeGround } from "./ground";
 import { TextBlock } from "@babylonjs/gui";
 import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
 import { makeBails } from "./bails";
-import HavokPhysics from "@babylonjs/havok"
+import HavokPhysics from "@babylonjs/havok";
 // import { Inspector } from "@babylonjs/inspector";
 
 async function main(): Promise<void> {
@@ -29,10 +31,8 @@ async function main(): Promise<void> {
   // scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
 
   const HK = await HavokPhysics();
-  const physics : HavokPlugin = new HavokPlugin(true, HK);
-  scene.enablePhysics(new Vector3(0, -35, 0), physics)
-
-
+  const physics: HavokPlugin = new HavokPlugin(true, HK);
+  scene.enablePhysics(new Vector3(0, -35, 0), physics);
 
   var scoreText: TextBlock;
   var timerText: TextBlock;
@@ -95,8 +95,6 @@ async function main(): Promise<void> {
     ui.dispose();
     [scoreText, timerText] = makeGameUI();
 
-  
-
     // Start the gamePlay.
     initGame();
   });
@@ -107,7 +105,7 @@ async function main(): Promise<void> {
   var stumpArray: Mesh[] = [];
   var bailArray: Mesh[] = [];
 
-  var stumpAggregate : PhysicsAggregate[] = [];
+  var stumpAggregate: PhysicsAggregate[] = [];
 
   var stumpPositions = [
     new Vector3(0, 0.5, 35),
@@ -133,8 +131,12 @@ async function main(): Promise<void> {
       //   { mass: 30, restitution: 0.0, friction: 0.5 },
       //   scene
       // );
-      stumpAggregate[i] = new PhysicsAggregate(stumpClone, PhysicsShapeType.CYLINDER, {mass: 100, restitution: 0.0, friction: 0.5}, scene)
-
+      stumpAggregate[i] = new PhysicsAggregate(
+        stumpClone,
+        PhysicsShapeType.CYLINDER,
+        { mass: 100, restitution: 0.0, friction: 0.5 },
+        scene
+      );
 
       // stumpClone.physicsImpostor.soft = true
 
@@ -158,7 +160,12 @@ async function main(): Promise<void> {
       //   scene
       // );
 
-      new PhysicsAggregate(bailClone, PhysicsShapeType.CYLINDER, {mass: 5, restitution: 0.02, friction: 0.5}, scene)
+      new PhysicsAggregate(
+        bailClone,
+        PhysicsShapeType.CYLINDER,
+        { mass: 5, restitution: 0.02, friction: 0.5 },
+        scene
+      );
 
       // bailClone.physicsImpostor.positionIterations = 4;
 
@@ -166,7 +173,7 @@ async function main(): Promise<void> {
     }
   };
 
-  const initGame = async() => {
+  const initGame = async () => {
     ball = makeSphere(ballSize);
     ball.position = new Vector3(
       Math.random() * 1.1 - 0.55,
@@ -188,11 +195,11 @@ async function main(): Promise<void> {
       scene.onAfterRenderObservable.addOnce(() => {
         gameFlag = true;
         renderFlag = true;
-
-      })});
-      if(renderFlag) {
-        gameFlag = true;
-      }
+      });
+    });
+    if (renderFlag) {
+      gameFlag = true;
+    }
   };
 
   // Ball swiping events.
@@ -268,24 +275,23 @@ async function main(): Promise<void> {
         // camera.alpha = Math.PI / 2;
 
         for (var i = 0; i < 3; ++i) {
-          
-          sphereAggregate.body.setCollisionCallbackEnabled(true)
+          sphereAggregate.body.setCollisionCallbackEnabled(true);
           var stumpobserver = stumpAggregate[i].body.getCollisionObservable();
 
           stumpobserver.addOnce((collisionEvent) => {
             console.log(collisionEvent);
-            
-                 if (collisionFlag) {
-                if (hitMusic)
-                  if (hitMusic.isReady()) {
-                    hitMusic.play();
-                  }
-                collisionFlag = false;
-                ++hitcount;
-                scoreText.text = `HITS : ${hitcount}`;
-              }
-              // camera.alpha = Math.PI / 2;
-          })
+
+            if (collisionFlag) {
+              if (hitMusic)
+                if (hitMusic.isReady()) {
+                  hitMusic.play();
+                }
+              collisionFlag = false;
+              ++hitcount;
+              scoreText.text = `HITS : ${hitcount}`;
+            }
+            // camera.alpha = Math.PI / 2;
+          });
         }
         // }
       } else {
@@ -392,6 +398,7 @@ async function main(): Promise<void> {
     }
   });
 
+  // Uncomment this To show the inspector panel
   // Inspector.Show(scene, {});
 }
 

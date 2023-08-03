@@ -1,6 +1,5 @@
 import {
   CSG,
-  PhysicsImpostor,
   StandardMaterial,
   MeshBuilder,
   Texture,
@@ -61,5 +60,10 @@ export function makePlatform(laneLength: number, ballSize: number): void {
   //   scene
   // );
 
-  const laneAggregate = new PhysicsAggregate(laneBase, PhysicsShapeType.BOX, {mass: 0, restitution: 0.2, friction: 10}, scene)
+  const laneAggregate = new PhysicsAggregate(
+    laneBase,
+    PhysicsShapeType.BOX,
+    { mass: 0, restitution: 0.2, friction: 10 },
+    scene
+  );
 }
