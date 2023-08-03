@@ -169,7 +169,7 @@ async function main(): Promise<void> {
     ball.position = new Vector3(
       Math.random() * 1.2 - 0.6,
       1,
-      -laneLength * 0.175
+      -laneLength * 0.17
     );
     initBallSwipe();
     stump = makeStump();
@@ -306,7 +306,7 @@ async function main(): Promise<void> {
         ball.position = new Vector3(
           Math.random() * 1.2 - 0.6,
           1,
-          -laneLength * 0.175
+          -laneLength * 0.17
         );
         ball.addBehavior(pointerDragBehavior);
 
