@@ -68,7 +68,7 @@ export const applyForceToBall = (
 ) => { 
   const forceDir = new Vector3(
     angle.x * power * 3.5,
-    end.y * power,
+    end.y * power * 1.3,
     angle.z * power
   );
 

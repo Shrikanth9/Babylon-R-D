@@ -324,7 +324,7 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number): number => {
-    var power = 3500 - duration * 3500;
+    var power = 4000 - duration * 4000;
 
     if (power < 0) power = 100;
 
