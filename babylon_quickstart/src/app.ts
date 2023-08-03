@@ -29,6 +29,9 @@ async function main(): Promise<void> {
   // const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
   // scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
 
+  const resetTimer = 1000;
+  const distanceThreshold = 0.2
+
   const HK = await HavokPhysics();
   const physics: HavokPlugin = new HavokPlugin(true, HK);
   scene.enablePhysics(new Vector3(0, -35, 0), physics);
@@ -241,10 +244,10 @@ async function main(): Promise<void> {
 
       if (
         // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
-        distance > 0.3 &&
+        distance > distanceThreshold &&
         duration < 1 && SwipeEnd.z > SwipeStart.z
       ) {
-        let power = calcPower(duration);
+        let power = calcPower(duration, distance);
 
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 18);
@@ -318,15 +321,15 @@ async function main(): Promise<void> {
         rackBails();
         stump.dispose();
         bail.dispose();
-      }, 1000);
+      }, resetTimer);
     });
   };
 
   // Calculate power based on swiping duration.
-  const calcPower = (duration: number): number => {
-    var power = 4000 - duration * 4000;
+  const calcPower = (duration: number, distance : number): number => {
+    var power = (distance / duration) * 400;
 
-    if (power < 0) power = 100;
+    if (power < 1) power = 100;
 
     console.log("Power is ", power);
 

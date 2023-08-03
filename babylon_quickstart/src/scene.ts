@@ -86,6 +86,7 @@ export const applyForceToBall = (
     scene
   );
 
+
   sphereAggregate.body.applyForce(
     forceDir,
     start
