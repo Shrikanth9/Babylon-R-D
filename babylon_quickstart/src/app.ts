@@ -30,7 +30,7 @@ async function main(): Promise<void> {
   const assetsManager = new AssetsManager(scene);
 
   const resetTimer = configData.RESET_TIMER_DEFAULT;
-  const distanceThreshold = 0.2;
+  const distanceThreshold = configData.DISTANCE_THRESHOLD;
 
   const HK = await HavokPhysics();
   const physics: HavokPlugin = new HavokPlugin(true, HK);
@@ -118,16 +118,9 @@ async function main(): Promise<void> {
 
   var stumpAggregate: PhysicsAggregate[] = [];
 
-  var stumpPositions = [
-    new Vector3(0, 0.5, 35),
-    new Vector3(-0.5, 0.5, 35),
-    new Vector3(0.5, 0.5, 35),
-  ];
+  var stumpPositions = configData.STUMP_POSITIONS
 
-  var bailsPositions = [
-    new Vector3(0.25, 1.75, 35),
-    new Vector3(-0.25, 1.75, 35),
-  ];
+  var bailsPositions = configData.BAILS_POSITIONS
 
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {

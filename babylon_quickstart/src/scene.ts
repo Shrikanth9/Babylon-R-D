@@ -16,7 +16,6 @@ function createCamera(canvas: HTMLCanvasElement, scene: Scene) {
   const radius = 20;
   const target: Vector3 = new Vector3(0, 2, 0);
 
-
   const camera = new ArcRotateCamera(
     "Camera",
     alpha,
@@ -42,12 +41,16 @@ function setBackground(scene: Scene): void {
 }
 
 function createCanvas() {
+  // const div = document.body.appendChild();
   const canvas = document.createElement("canvas");
-  canvas.style.width = "100vw";
-  canvas.style.height = "100vh";
   canvas.id = "gameCanvas";
+  canvas.style.position = "absolute";
+  canvas.style.left = "50%";
+  canvas.style.top = "50%";
+  canvas.style.transform = "translate(-50%, -50%)";
   document.body.appendChild(canvas);
-  return canvas;
+
+  return resize(canvas);
 }
 
 function makeScene(): Scene {
@@ -59,14 +62,32 @@ function makeScene(): Scene {
   return scene;
 }
 
+function resize(canvas: HTMLCanvasElement) {
+  // var canvas = document.querySelector("canvas");
+  var windowWidth = window.innerWidth;
+  var windowHeight = window.innerHeight;
+  var windowRatio = windowWidth / windowHeight;
+  var gameRatio = 1080 / 1920;
+
+  if (windowRatio < gameRatio) {
+    canvas.style.width = windowWidth + "px";
+    canvas.style.height = windowWidth / gameRatio + "px";
+  } else {
+    canvas.style.width = windowHeight * gameRatio + "px";
+    canvas.style.height = windowHeight + "px";
+  }
+
+  return canvas;
+}
+
 export const applyForceToBall = (
   sphere: Mesh,
   power: number,
   direction: Vector3,
   angle: Vector3,
-  start : Vector3,
-  end : Vector3
-) => { 
+  start: Vector3,
+  end: Vector3
+) => {
   const forceDir = new Vector3(
     angle.x * power * 3.5,
     end.y * power * 2,
@@ -83,15 +104,11 @@ export const applyForceToBall = (
   var sphereAggregate = new PhysicsAggregate(
     sphere,
     PhysicsShapeType.SPHERE,
-    { mass: 13, restitution: 1, },
+    { mass: 13, restitution: 1 },
     scene
   );
 
-
-  sphereAggregate.body.applyForce(
-    forceDir,
-    sphere.getAbsolutePosition()
-  );
+  sphereAggregate.body.applyForce(forceDir, sphere.getAbsolutePosition());
 
   // sphere.physicsImpostor.applyForce(
   //   impulseDirection,
