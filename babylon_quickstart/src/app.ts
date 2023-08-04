@@ -181,7 +181,7 @@ async function main(): Promise<void> {
     ball = makeSphere(ballSize);
     ball.position = new Vector3(
       Math.random() * 1.2 - 0.6,
-      0.05,
+      0.3,
       -laneLength * 0.165
     );
     initBallSwipe();
@@ -331,7 +331,7 @@ async function main(): Promise<void> {
     ball.rotation = Vector3.Zero();
     ball.position = new Vector3(
       Math.random() * 1.2 - 0.6,
-      0.05,
+      0.3,
       -laneLength * 0.165
     );
     ball.addBehavior(pointerDragBehavior);
@@ -348,7 +348,9 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number, distance: number): number => {
-    var power = (distance / duration) * 300;
+    // var power = (distance / duration) * 300;
+
+    var power = 4000 - duration * 4000;
 
     if (power < 1) power = 100;
 
