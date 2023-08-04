@@ -28,7 +28,7 @@ async function main(): Promise<void> {
 
   const assetsManager = new AssetsManager(scene);
 
-  const resetTimer = 1000;
+  const resetTimer = 5000;
   const distanceThreshold = 0.2;
 
   const HK = await HavokPhysics();
@@ -64,12 +64,26 @@ async function main(): Promise<void> {
 
   ground1.position = new Vector3(0, -1.5, 3);
 
+  var ground2 : Mesh = makeGround();
+
+  ground2.position = new Vector3(0, -1.5, 60);
+
+  ground2.rotation.x = -90;
+
+  ground2.visibility = 0;
 
   new PhysicsAggregate(ground1, PhysicsShapeType.MESH, {
     mass: 0,
     restitution: 0.2,
     friction: 0.5,
   });
+
+  var groundAggregate = new PhysicsAggregate(ground2, PhysicsShapeType.MESH, {
+    mass: 0,
+    restitution: 0.2,
+    friction: 0.5,
+  });
+
 
   // Create Pitch
   makePlatform(laneLength, ballSize);
@@ -78,7 +92,7 @@ async function main(): Promise<void> {
   var playBtn = Button.CreateImageOnlyButton("play", "assets/play.png");
 
   //Create HomeUI.
-  var ui  = makeHomeUI(image1, playBtn);
+  var ui = makeHomeUI(image1, playBtn);
 
   //Preloading restart btn and popUp
   var restartBtn = Button.CreateImageOnlyButton(
@@ -279,6 +293,7 @@ async function main(): Promise<void> {
 
         // camera.targetHost = ball;
         // camera.alpha = Math.PI / 2;
+        var groundObserver = groundAggregate.body.getCollisionObservable();
 
         for (var i = 0; i < 3; ++i) {
           sphereAggregate.body.setCollisionCallbackEnabled(true);
@@ -286,6 +301,17 @@ async function main(): Promise<void> {
 
           stumpobserver.addOnce((collisionEvent) => {
             console.log(collisionEvent);
+
+             //clear all timeouts
+             var id = window.setTimeout(function () {}, 0);
+             while (id--) {
+               window.clearTimeout(id); // will do nothing if no timeout with id is present
+             }
+
+            // Reset ball and stumps.
+            setTimeout(() => {
+              resetBallStumps(sphereAggregate, pointerDragBehavior);
+            }, 300);
 
             if (collisionFlag) {
               if (hitMusic)
@@ -299,19 +325,35 @@ async function main(): Promise<void> {
             // camera.alpha = Math.PI / 2;
           });
         }
+
+        groundObserver.addOnce((collisionEvent) => {
+          //clear all timeouts
+          var id = window.setTimeout(function () {}, 0);
+          while (id--) {
+            window.clearTimeout(id); // will do nothing if no timeout with id is present
+          }
+
+              // Reset ball and stumps.
+              setTimeout(() => {
+                resetBallStumps(sphereAggregate, pointerDragBehavior);
+              }, 10);
+     })
         // }
       } else {
         return;
       }
 
-      // Reset ball and stumps.
-      setTimeout(() => {
-        resetBallStumps(sphereAggregate, pointerDragBehavior);
-      }, resetTimer);
+      // // Reset ball and stumps.
+      // setTimeout(() => {
+      //   resetBallStumps(sphereAggregate, pointerDragBehavior);
+      // }, resetTimer);
     });
   };
 
-  const resetBallStumps = (sphereAggregate : PhysicsAggregate, pointerDragBehavior : PointerDragBehavior) => {
+  const resetBallStumps = (
+    sphereAggregate: PhysicsAggregate,
+    pointerDragBehavior: PointerDragBehavior
+  ) => {
     if (!remainingSecs || !sphereAggregate) {
       return;
     }
@@ -344,7 +386,7 @@ async function main(): Promise<void> {
     rackBails();
     stump.dispose();
     bail.dispose();
-  }
+  };
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number, distance: number): number => {
