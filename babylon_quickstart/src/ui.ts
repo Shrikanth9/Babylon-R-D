@@ -9,12 +9,10 @@ import {
 
 var advancedTexture: AdvancedDynamicTexture;
 
-export const makeHomeUI = () => {
+export const makeHomeUI = (image1 : Image, playBtn : Button) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
   // var image = new Image("home_logo", "assets/home_logo.png")
-  var image1 = new Image("logo", "assets/logo.png");
-  var playBtn = Button.CreateImageOnlyButton("play", "assets/play.png");
 
   image1.width = "399px";
   image1.height = "150px";

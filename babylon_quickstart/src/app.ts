@@ -78,8 +78,11 @@ async function main(): Promise<void> {
   // Create Pitch
   makePlatform(laneLength, ballSize);
 
+  var image1 = new Image("logo", "assets/logo.png");
+  var playBtn = Button.CreateImageOnlyButton("play", "assets/play.png");
+
   //Create HomeUI.
-  var ui = makeHomeUI();
+  var ui = makeHomeUI(image1, playBtn);
 
   //Preloading restart btn and popUp
   var restartBtn = Button.CreateImageOnlyButton(
