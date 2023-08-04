@@ -91,9 +91,8 @@ export const makeGameUI = () => {
   return [scoreText, timerText];
 };
 
-export const makeGameOverPopUp = (score: number, high: number) => {
+export const makeGameOverPopUp = (score: number, high: number, restartBtn : Button, PopUp : Image) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
-  var PopUp = new Image("popUp", "assets/game_popup.png");
 
   PopUp.autoScale = true;
 
@@ -103,11 +102,6 @@ export const makeGameOverPopUp = (score: number, high: number) => {
   var highScoreText = new TextBlock("highscore", `HIGH SCORE : ${high}`);
   highScoreText.fontSize = 30;
   highScoreText.paddingTop = 80;
-
-  var restartBtn = Button.CreateImageOnlyButton(
-    "restart",
-    "assets/restart_btn.png"
-  );
 
   restartBtn.width = "120px";
   restartBtn.height = "120px";

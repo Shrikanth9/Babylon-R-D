@@ -6,6 +6,7 @@ import {
   HavokPlugin,
   PhysicsAggregate,
   PhysicsShapeType,
+  AssetsManager,
 } from "@babylonjs/core";
 import {
   scene,
@@ -22,12 +23,15 @@ import { TextBlock } from "@babylonjs/gui";
 import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
 import { makeBails } from "./bails";
 import HavokPhysics from "@babylonjs/havok";
+import {Button, Image} from "@babylonjs/gui"
 // import { Inspector } from "@babylonjs/inspector";
 
 async function main(): Promise<void> {
   // const ammo = await Ammo();
   // const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
   // scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
+
+  const assetsManager = new AssetsManager(scene);
 
   const resetTimer = 1000;
   const distanceThreshold = 0.2
@@ -76,6 +80,13 @@ async function main(): Promise<void> {
 
   //Create HomeUI.
   var ui = makeHomeUI();
+
+  //Preloading restart btn and popUp
+  var restartBtn = Button.CreateImageOnlyButton(
+    "restart",
+    "assets/restart_btn.png"
+  );
+  var PopUp = new Image("popUp", "assets/game_popup.png");
 
   // Play button event.
   ui.getControlByName("play").onPointerDownObservable.add(() => {
@@ -370,7 +381,7 @@ async function main(): Promise<void> {
             localStorage.highHit = highHit;
           }
 
-          ui = makeGameOverPopUp(hitcount, highHit);
+          ui = makeGameOverPopUp(hitcount, highHit, restartBtn, PopUp);
           ui.getControlByName("restart").onPointerDownObservable.add(() => {
             var id = window.setTimeout(function () {}, 0);
 
