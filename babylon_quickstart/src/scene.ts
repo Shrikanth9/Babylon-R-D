@@ -12,7 +12,7 @@ import {
 
 function createCamera(canvas: HTMLCanvasElement, scene: Scene) {
   const alpha = -Math.PI / 2;
-  const beta = Math.PI / 2;
+  const beta = Math.PI * 0.515;
   const radius = 20;
   const target: Vector3 = new Vector3(0, 2, 0);
 
@@ -68,7 +68,7 @@ export const applyForceToBall = (
 ) => { 
   const forceDir = new Vector3(
     angle.x * power * 3.5,
-    end.y * power * 1.3,
+    end.y * power * 2,
     angle.z * power
   );
 
@@ -89,7 +89,7 @@ export const applyForceToBall = (
 
   sphereAggregate.body.applyForce(
     forceDir,
-    start
+    sphere.getAbsolutePosition()
   );
 
   // sphere.physicsImpostor.applyForce(

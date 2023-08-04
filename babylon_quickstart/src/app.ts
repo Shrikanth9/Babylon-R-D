@@ -19,7 +19,7 @@ import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
 import { makeBails } from "./bails";
 import HavokPhysics from "@babylonjs/havok";
 import { Button, Image } from "@babylonjs/gui";
-// import { Inspector } from "@babylonjs/inspector";
+import { Inspector } from "@babylonjs/inspector";
 
 async function main(): Promise<void> {
   // const ammo = await Ammo();
@@ -63,6 +63,7 @@ async function main(): Promise<void> {
   var ground1: Mesh = makeGround();
 
   ground1.position = new Vector3(0, -1.5, 3);
+
 
   new PhysicsAggregate(ground1, PhysicsShapeType.MESH, {
     mass: 0,
@@ -180,7 +181,7 @@ async function main(): Promise<void> {
     ball = makeSphere(ballSize);
     ball.position = new Vector3(
       Math.random() * 1.2 - 0.6,
-      1,
+      0.05,
       -laneLength * 0.17
     );
     initBallSwipe();
@@ -259,7 +260,7 @@ async function main(): Promise<void> {
         let power = calcPower(duration, distance);
 
         var angle: Vector3;
-        angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 18);
+        angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
 
         var sphereAggregate = applyForceToBall(
           ball,
@@ -305,45 +306,49 @@ async function main(): Promise<void> {
 
       // Reset ball and stumps.
       setTimeout(() => {
-        if (!remainingSecs || !sphereAggregate) {
-          return;
-        }
-
-        // camera.restoreState();
-
-        for (let i = 0; i < stumpArray.length; ++i) {
-          stumpArray[i].dispose();
-        }
-
-        for (let i = 0; i < bailArray.length; ++i) {
-          bailArray[i].dispose();
-        }
-
-        // ball.physicsImpostor.dispose();
-        sphereAggregate.dispose();
-        ball.rotation = Vector3.Zero();
-        ball.position = new Vector3(
-          Math.random() * 1.2 - 0.6,
-          1,
-          -laneLength * 0.17
-        );
-        ball.addBehavior(pointerDragBehavior);
-
-        collisionFlag = true;
-
-        stump = makeStump();
-        bail = makeBails();
-        rackStumps();
-        rackBails();
-        stump.dispose();
-        bail.dispose();
+        resetBallStumps(sphereAggregate, pointerDragBehavior);
       }, resetTimer);
     });
   };
 
+  const resetBallStumps = (sphereAggregate : PhysicsAggregate, pointerDragBehavior : PointerDragBehavior) => {
+    if (!remainingSecs || !sphereAggregate) {
+      return;
+    }
+
+    // camera.restoreState();
+
+    for (let i = 0; i < stumpArray.length; ++i) {
+      stumpArray[i].dispose();
+    }
+
+    for (let i = 0; i < bailArray.length; ++i) {
+      bailArray[i].dispose();
+    }
+
+    // ball.physicsImpostor.dispose();
+    sphereAggregate.dispose();
+    ball.rotation = Vector3.Zero();
+    ball.position = new Vector3(
+      Math.random() * 1.2 - 0.6,
+      0.05,
+      -laneLength * 0.17
+    );
+    ball.addBehavior(pointerDragBehavior);
+
+    collisionFlag = true;
+
+    stump = makeStump();
+    bail = makeBails();
+    rackStumps();
+    rackBails();
+    stump.dispose();
+    bail.dispose();
+  }
+
   // Calculate power based on swiping duration.
   const calcPower = (duration: number, distance: number): number => {
-    var power = (distance / duration) * 400;
+    var power = (distance / duration) * 300;
 
     if (power < 1) power = 100;
 
