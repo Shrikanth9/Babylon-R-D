@@ -63,7 +63,7 @@ export function makePlatform(laneLength: number, ballSize: number): void {
   const laneAggregate = new PhysicsAggregate(
     laneBase,
     PhysicsShapeType.BOX,
-    { mass: 0, restitution: 0.0, friction: 30 },
+    { mass: 0, restitution: 0.2, friction: 30 },
     scene
   );
 }

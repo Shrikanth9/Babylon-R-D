@@ -16,6 +16,7 @@ function createCamera(canvas: HTMLCanvasElement, scene: Scene) {
   const radius = 20;
   const target: Vector3 = new Vector3(0, 2, 0);
 
+
   const camera = new ArcRotateCamera(
     "Camera",
     alpha,
