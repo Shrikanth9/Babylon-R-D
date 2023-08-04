@@ -180,7 +180,7 @@ async function main(): Promise<void> {
   const initGame = async () => {
     ball = makeSphere(ballSize);
     ball.position = new Vector3(
-      Math.random() * 1 - 0.5,
+      Math.random() * 0.9 - 0.45,
       0.3,
       -configData.LANE_LENGTH * 0.165
     );
@@ -358,7 +358,7 @@ async function main(): Promise<void> {
     sphereAggregate.dispose();
     ball.rotation = Vector3.Zero();
     ball.position = new Vector3(
-      Math.random() * 1 - 0.5,
+      Math.random() * 0.9 - 0.45,
       0.3,
       -configData.LANE_LENGTH * 0.165
     );
