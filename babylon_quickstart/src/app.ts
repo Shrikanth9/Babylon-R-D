@@ -8,12 +8,7 @@ import {
   PhysicsShapeType,
   AssetsManager,
 } from "@babylonjs/core";
-import {
-  scene,
-  engine,
-  applyForceToBall,
-  camera,
-} from "./scene";
+import { scene, engine, applyForceToBall, camera } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
@@ -23,7 +18,7 @@ import { TextBlock } from "@babylonjs/gui";
 import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
 import { makeBails } from "./bails";
 import HavokPhysics from "@babylonjs/havok";
-import {Button, Image} from "@babylonjs/gui"
+import { Button, Image } from "@babylonjs/gui";
 // import { Inspector } from "@babylonjs/inspector";
 
 async function main(): Promise<void> {
@@ -34,7 +29,7 @@ async function main(): Promise<void> {
   const assetsManager = new AssetsManager(scene);
 
   const resetTimer = 1000;
-  const distanceThreshold = 0.2
+  const distanceThreshold = 0.2;
 
   const HK = await HavokPhysics();
   const physics: HavokPlugin = new HavokPlugin(true, HK);
@@ -255,18 +250,25 @@ async function main(): Promise<void> {
 
       console.log("Direction ", direction);
 
-
       if (
         // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
         distance > distanceThreshold &&
-        duration < 1 && SwipeEnd.z > SwipeStart.z
+        duration < 1 &&
+        SwipeEnd.z > SwipeStart.z
       ) {
         let power = calcPower(duration, distance);
 
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 18);
 
-        var sphereAggregate = applyForceToBall(ball, power, direction, angle, SwipeStart, SwipeEnd);
+        var sphereAggregate = applyForceToBall(
+          ball,
+          power,
+          direction,
+          angle,
+          SwipeStart,
+          SwipeEnd
+        );
         if (power > 100) {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
         }
@@ -340,7 +342,7 @@ async function main(): Promise<void> {
   };
 
   // Calculate power based on swiping duration.
-  const calcPower = (duration: number, distance : number): number => {
+  const calcPower = (duration: number, distance: number): number => {
     var power = (distance / duration) * 400;
 
     if (power < 1) power = 100;
@@ -387,6 +389,13 @@ async function main(): Promise<void> {
           ui = makeGameOverPopUp(hitcount, highHit, restartBtn, PopUp);
           ui.getControlByName("restart").onPointerDownObservable.add(() => {
             var id = window.setTimeout(function () {}, 0);
+
+            //Preloading restart btn and popUp
+            restartBtn = Button.CreateImageOnlyButton(
+              "restart",
+              "assets/restart_btn.png"
+            );
+            PopUp = new Image("popUp", "assets/game_popup.png");
 
             //clear all timeouts
             while (id--) {
