@@ -78,7 +78,7 @@ async function main(): Promise<void> {
   var playBtn = Button.CreateImageOnlyButton("play", "assets/play.png");
 
   //Create HomeUI.
-  var ui = makeHomeUI(image1, playBtn);
+  var ui  = makeHomeUI(image1, playBtn);
 
   //Preloading restart btn and popUp
   var restartBtn = Button.CreateImageOnlyButton(
