@@ -31,10 +31,11 @@ async function main(): Promise<void> {
 
   const resetTimer = configData.RESET_TIMER_DEFAULT;
   const distanceThreshold = configData.DISTANCE_THRESHOLD;
+  const durationThreshold = configData.DURATION_THRESHOLD;
 
   const HK = await HavokPhysics();
   const physics: HavokPlugin = new HavokPlugin(true, HK);
-  scene.enablePhysics(new Vector3(0, -40, 0), physics);
+  scene.enablePhysics(configData.GRAVITY, physics);
 
   var scoreText: TextBlock;
   var timerText: TextBlock;
@@ -83,6 +84,8 @@ async function main(): Promise<void> {
 
   var image1 = new Image("logo", "assets/logo.png");
   var playBtn = Button.CreateImageOnlyButton("play", "assets/play.png");
+
+  playBtn.color = "transparent";
 
   //Create HomeUI.
   var ui = makeHomeUI(image1, playBtn);
@@ -253,8 +256,8 @@ async function main(): Promise<void> {
 
       if (
         // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
-        distance > configData.DISTANCE_THRESHOLD &&
-        duration < configData.DURATION_THRESHOLD &&
+        distance > distanceThreshold &&
+        duration < durationThreshold &&
         SwipeEnd.z > SwipeStart.z
       ) {
         let power = calcPower(duration, distance);
@@ -434,6 +437,8 @@ async function main(): Promise<void> {
               "assets/restart_btn.png"
             );
             PopUp = new Image("popUp", "assets/game_popup.png");
+
+            restartBtn.color = "transparent"
 
             //clear all timeouts
             while (id--) {
