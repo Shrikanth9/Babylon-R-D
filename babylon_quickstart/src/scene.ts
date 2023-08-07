@@ -9,6 +9,7 @@ import {
   PhysicsAggregate,
   PhysicsShapeType,
 } from "@babylonjs/core";
+import { configData } from "./config";
 
 function createCamera(canvas: HTMLCanvasElement, scene: Scene) {
   const alpha = -Math.PI / 2;
@@ -104,9 +105,12 @@ export const applyForceToBall = (
   var sphereAggregate = new PhysicsAggregate(
     sphere,
     PhysicsShapeType.SPHERE,
-    { mass: 13, restitution: 1.4 },
+    configData.BALL_PHYSICS,
     scene
   );
+
+  // sphereAggregate.body.setLinearDamping(0.5);
+  // sphereAggregate.body.setGravityFactor(4);
   sphereAggregate.body.applyForce(forceDir, end.subtract(start));
 
   // sphere.physicsImpostor.applyForce(

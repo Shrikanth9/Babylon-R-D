@@ -5,11 +5,12 @@ import {
   Texture,
 } from "@babylonjs/core";
 import { scene } from "./scene";
+import { configData } from "./config";
 
 export const makeStump = () => {
   var stump = MeshBuilder.CreateCylinder(
     "cylinder",
-    { diameter: 0.32, height: 3 },
+    configData.STUMP_SIZE,
     scene
   );
   stump.position = new Vector3(0, 0.8, 20);

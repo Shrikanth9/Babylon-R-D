@@ -92,6 +92,8 @@ export const makeGameUI = () => {
 export const makeGameOverPopUp = (score: number, high: number, restartBtn : Button, PopUp : Image) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
+  restartBtn.color = "transparent";
+
   PopUp.autoScale = true;
 
   var scoreText = new TextBlock("score", `SCORE : ${score}`);

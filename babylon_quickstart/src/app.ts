@@ -47,7 +47,7 @@ async function main(): Promise<void> {
   var renderFlag = false;
 
   var timer = 0;
-  var remainingSecs = 20;
+  var remainingSecs = configData.REMAINING_SECS;
 
   var gameFlag = false;
 
@@ -143,7 +143,7 @@ async function main(): Promise<void> {
       stumpAggregate[i] = new PhysicsAggregate(
         stumpClone,
         PhysicsShapeType.CYLINDER,
-        { mass: 30, restitution: 0.0, friction: 0.5 },
+        configData.STUMP_PHYSICS,
         scene
       );
 
@@ -172,7 +172,7 @@ async function main(): Promise<void> {
       new PhysicsAggregate(
         bailClone,
         PhysicsShapeType.CYLINDER,
-        { mass: 5 , restitution: 0.02, friction: 0.5 },
+        configData.BAILS_PHYSICS,
         scene
       );
 
@@ -197,8 +197,7 @@ async function main(): Promise<void> {
     rackBails();
     bail.dispose();
     hitcount = 0;
-    remainingSecs = configData.REMAINING_SECS;
-    timerText.text = `00 : ${configData.REMAINING_SECS}`;
+    timerText.text = `00 : ${remainingSecs}`;
     scoreText.text = "HITS : 0";
     scene.onReadyObservable.addOnce(() => {
       scene.onAfterRenderObservable.addOnce(() => {
