@@ -90,7 +90,7 @@ export const applyForceToBall = (
 ) => {
   const forceDir = new Vector3(
     angle.x * power * 3.5,
-    end.y * power * 2,
+    end.y * power * 1.5,
     angle.z * power
   );
 
@@ -104,11 +104,10 @@ export const applyForceToBall = (
   var sphereAggregate = new PhysicsAggregate(
     sphere,
     PhysicsShapeType.SPHERE,
-    { mass: 13, restitution: 1 },
+    { mass: 13, restitution: 1.4 },
     scene
   );
-
-  sphereAggregate.body.applyForce(forceDir, sphere.getAbsolutePosition());
+  sphereAggregate.body.applyForce(forceDir, end.subtract(start));
 
   // sphere.physicsImpostor.applyForce(
   //   impulseDirection,

@@ -34,7 +34,7 @@ async function main(): Promise<void> {
 
   const HK = await HavokPhysics();
   const physics: HavokPlugin = new HavokPlugin(true, HK);
-  scene.enablePhysics(new Vector3(0, -35, 0), physics);
+  scene.enablePhysics(new Vector3(0, -40, 0), physics);
 
   var scoreText: TextBlock;
   var timerText: TextBlock;
@@ -180,9 +180,9 @@ async function main(): Promise<void> {
   const initGame = async () => {
     ball = makeSphere(ballSize);
     ball.position = new Vector3(
-      Math.random() * 0.9 - 0.45,
+      Math.random() * 0.6 - 0.3,
       0.3,
-      -configData.LANE_LENGTH * 0.165
+      -configData.LANE_LENGTH * 0.17
     );
     initBallSwipe();
     stump = makeStump();
@@ -261,6 +261,7 @@ async function main(): Promise<void> {
 
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
+        
 
         var sphereAggregate = applyForceToBall(
           ball,
@@ -358,9 +359,9 @@ async function main(): Promise<void> {
     sphereAggregate.dispose();
     ball.rotation = Vector3.Zero();
     ball.position = new Vector3(
-      Math.random() * 0.9 - 0.45,
+      Math.random() * 0.6 - 0.3,
       0.3,
-      -configData.LANE_LENGTH * 0.165
+      -configData.LANE_LENGTH * 0.17
     );
     ball.addBehavior(pointerDragBehavior);
 
@@ -381,6 +382,8 @@ async function main(): Promise<void> {
     var power = configData.MAX_POWER - duration * configData.MAX_POWER;
 
     if (power < 1) power = configData.MIN_POWER;
+
+    power = 3000 + (distance / duration) * 100;
 
     console.log("Power is ", power);
 
