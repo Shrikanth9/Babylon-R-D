@@ -95,6 +95,8 @@ async function main(): Promise<void> {
     "restart",
     "assets/restart_btn.png"
   );
+
+  restartBtn.color = "transparent"
   var PopUp = new Image("popUp", "assets/game_popup.png");
 
   // Play button event.
@@ -438,7 +440,6 @@ async function main(): Promise<void> {
             );
             PopUp = new Image("popUp", "assets/game_popup.png");
 
-            restartBtn.color = "transparent"
 
             //clear all timeouts
             while (id--) {
