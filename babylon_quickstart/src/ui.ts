@@ -9,7 +9,7 @@ import {
 
 var advancedTexture: AdvancedDynamicTexture;
 
-export const makeHomeUI = (image1 : Image, playBtn : Button) => {
+export const makeHomeUI = (image1: Image, playBtn: Button) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
   // var image = new Image("home_logo", "assets/home_logo.png")
@@ -89,7 +89,12 @@ export const makeGameUI = () => {
   return [scoreText, timerText];
 };
 
-export const makeGameOverPopUp = (score: number, high: number, restartBtn : Button, PopUp : Image) => {
+export const makeGameOverPopUp = (
+  score: number,
+  high: number,
+  restartBtn: Button,
+  PopUp: Image
+) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
   restartBtn.color = "transparent";
@@ -111,6 +116,32 @@ export const makeGameOverPopUp = (score: number, high: number, restartBtn : Butt
   advancedTexture.addControl(scoreText);
   advancedTexture.addControl(highScoreText);
   advancedTexture.addControl(restartBtn);
+
+  return advancedTexture;
+};
+
+export const levelScreen = () => {
+  var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
+
+  var BG = new Image("bg", "assets/black_screen.png");
+  BG.alpha = 0.5;
+  advancedTexture.addControl(BG);
+
+  var selectLevels = new Image("selectLevels", "assets/level_select_label.png");
+
+  for(let i=1; i<=4; ++i) {
+
+    
+    var level = Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`)
+    
+    level.height = "100px";
+    level.width = "100px";
+    level.color = "transparent";
+    level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
+    level.left = `${5 + ((i-1) * 25)}%`;
+    
+    advancedTexture.addControl(level);
+  }
 
   return advancedTexture;
 };

@@ -15,12 +15,12 @@ import { makePlatform } from "./platform";
 import "@babylonjs/loaders";
 import { makeGround } from "./ground";
 import { TextBlock } from "@babylonjs/gui";
-import { makeHomeUI, makeGameUI, makeGameOverPopUp } from "./ui";
+import { makeHomeUI, makeGameUI, makeGameOverPopUp, levelScreen } from "./ui";
 import { makeBails } from "./bails";
 import HavokPhysics from "@babylonjs/havok";
 import { Button, Image } from "@babylonjs/gui";
 import { Inspector } from "@babylonjs/inspector";
-import { configData} from "./config";
+import { configData } from "./config";
 
 async function main(): Promise<void> {
   // const ammo = await Ammo();
@@ -66,9 +66,9 @@ async function main(): Promise<void> {
   // Create a ground.
   var ground1: Mesh = makeGround();
 
-  ground1.position = configData.Levels[0].GROUND_1_POSITION
+  ground1.position = configData.Levels[0].GROUND_1_POSITION;
 
-  var ground2 : Mesh = makeGround();
+  var ground2: Mesh = makeGround();
 
   ground2.position = configData.Levels[0].GROUND_2_POSITION;
 
@@ -76,10 +76,17 @@ async function main(): Promise<void> {
 
   ground2.visibility = 0;
 
-  new PhysicsAggregate(ground1, PhysicsShapeType.MESH, configData.Levels[0].GROUND_PHYSICS);
+  new PhysicsAggregate(
+    ground1,
+    PhysicsShapeType.MESH,
+    configData.Levels[0].GROUND_PHYSICS
+  );
 
-  var groundAggregate = new PhysicsAggregate(ground2, PhysicsShapeType.MESH, configData.Levels[0].GROUND_PHYSICS);
-
+  var groundAggregate = new PhysicsAggregate(
+    ground2,
+    PhysicsShapeType.MESH,
+    configData.Levels[0].GROUND_PHYSICS
+  );
 
   // Create Pitch
   makePlatform(laneLength, ballSize);
@@ -98,7 +105,7 @@ async function main(): Promise<void> {
     "assets/restart_btn.png"
   );
 
-  restartBtn.color = "transparent"
+  restartBtn.color = "transparent";
   var PopUp = new Image("popUp", "assets/game_popup.png");
 
   // Play button event.
@@ -111,10 +118,23 @@ async function main(): Promise<void> {
 
     // Create GamePlay UI.
     ui.dispose();
-    [scoreText, timerText] = makeGameUI();
 
-    // Start the gamePlay.
-    initGame();
+    ui = levelScreen();
+    for (let i = 1; i <= 4; ++i) {
+      ui.getControlByName(`level ${i}`).onPointerDownObservable.add(
+        () => {
+          ui.dispose();
+          [scoreText, timerText] = makeGameUI();
+          curLevel = i - 1;
+          // Start the gamePlay.
+          initGame();
+        }
+      );
+    }
+    
+    
+    
+
   });
 
   var ball: Mesh;
@@ -125,9 +145,9 @@ async function main(): Promise<void> {
 
   var stumpAggregate: PhysicsAggregate[] = [];
 
-  var stumpPositions = configData.Levels[0].STUMP_POSITIONS
+  var stumpPositions = configData.Levels[0].STUMP_POSITIONS;
 
-  var bailsPositions = configData.Levels[0].BAILS_POSITIONS
+  var bailsPositions = configData.Levels[0].BAILS_POSITIONS;
 
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
@@ -200,7 +220,8 @@ async function main(): Promise<void> {
     rackBails();
     bail.dispose();
     hitcount = 0;
-    timerText.text = `00 : ${remainingSecs}`;
+    timerText.text =
+      remainingSecs > 9 ? `00 : ${remainingSecs}` : `00 : 0${remainingSecs}`;
     scoreText.text = "HITS : 0";
     scene.onReadyObservable.addOnce(() => {
       scene.onAfterRenderObservable.addOnce(() => {
@@ -268,7 +289,6 @@ async function main(): Promise<void> {
 
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
-        
 
         var sphereAggregate = applyForceToBall(
           ball,
@@ -296,11 +316,11 @@ async function main(): Promise<void> {
           stumpobserver.addOnce((collisionEvent) => {
             console.log(collisionEvent);
 
-             //clear all timeouts
-             var id = window.setTimeout(function () {}, 0);
-             while (id--) {
-               window.clearTimeout(id); // will do nothing if no timeout with id is present
-             }
+            //clear all timeouts
+            var id = window.setTimeout(function () {}, 0);
+            while (id--) {
+              window.clearTimeout(id); // will do nothing if no timeout with id is present
+            }
 
             // Reset ball and stumps.
             setTimeout(() => {
@@ -327,11 +347,11 @@ async function main(): Promise<void> {
             window.clearTimeout(id); // will do nothing if no timeout with id is present
           }
 
-              // Reset ball and stumps.
-              setTimeout(() => {
-                resetBallStumps(sphereAggregate, pointerDragBehavior);
-              }, configData.Levels[0].RESET_TIMER_ON_GROUND_COLLISION);
-     })
+          // Reset ball and stumps.
+          setTimeout(() => {
+            resetBallStumps(sphereAggregate, pointerDragBehavior);
+          }, configData.Levels[0].RESET_TIMER_ON_GROUND_COLLISION);
+        });
         // }
       } else {
         return;
@@ -386,7 +406,9 @@ async function main(): Promise<void> {
   const calcPower = (duration: number, distance: number): number => {
     // var power = (distance / duration) * 500;
 
-    var power = configData.Levels[curLevel].MAX_POWER - duration * configData.Levels[curLevel].MAX_POWER;
+    var power =
+      configData.Levels[curLevel].MAX_POWER -
+      duration * configData.Levels[curLevel].MAX_POWER;
 
     if (power < 1) power = configData.Levels[curLevel].MIN_POWER;
 
@@ -431,26 +453,46 @@ async function main(): Promise<void> {
             localStorage.highHit = highHit;
           }
 
-          ui = makeGameOverPopUp(hitcount, highHit, restartBtn, PopUp);
-          ui.getControlByName("restart").onPointerDownObservable.add(() => {
-            var id = window.setTimeout(function () {}, 0);
+          ui = levelScreen();
 
-            //Preloading restart btn and popUp
-            restartBtn = Button.CreateImageOnlyButton(
-              "restart",
-              "assets/restart_btn.png"
+           //Create HomeUI.
+            // var ui = makeHomeUI(image1, playBtn);
+
+          // ui = makeGameOverPopUp(hitcount, highHit, restartBtn, PopUp);
+          // ui = levelScreen();
+          for (let i = 1; i <= 4; ++i) {
+            ui.getControlByName(`level ${i}`).onPointerDownObservable.add(
+              () => {
+                //clear all timeouts
+                var id = window.setTimeout(function () {}, 0);
+                while (id--) {
+                  window.clearTimeout(id); // will do nothing if no timeout with id is present
+                }
+
+                ui.dispose();
+                curLevel = i - 1;
+                initGame();
+              }
             );
-            PopUp = new Image("popUp", "assets/game_popup.png");
+          }
+          // ui.getControlByName("restart").onPointerDownObservable.add(() => {
+          //   var id = window.setTimeout(function () {}, 0);
 
+          //   //Preloading restart btn and popUp
+          //   restartBtn = Button.CreateImageOnlyButton(
+          //     "restart",
+          //     "assets/restart_btn.png"
+          //   );
+          //   PopUp = new Image("popUp", "assets/game_popup.png");
 
-            //clear all timeouts
-            while (id--) {
-              window.clearTimeout(id); // will do nothing if no timeout with id is present
-            }
+          //   //clear all timeouts
+          //   while (id--) {
+          //     window.clearTimeout(id); // will do nothing if no timeout with id is present
+          //   }
 
-            ui.dispose();
-            initGame();
-          });
+          //   ui.dispose();
+          //   initGame();
+          // });
         }
       }
     }
