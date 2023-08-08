@@ -6,7 +6,7 @@ import {
   TextBlock,
   Control,
 } from "@babylonjs/gui";
-
+import {canvas} from "./scene"
 var advancedTexture: AdvancedDynamicTexture;
 
 export const makeHomeUI = (image1: Image, playBtn: Button) => {
@@ -14,11 +14,12 @@ export const makeHomeUI = (image1: Image, playBtn: Button) => {
 
   // var image = new Image("home_logo", "assets/home_logo.png")
 
-  image1.width = "399px";
-  image1.height = "150px";
+  image1.height = `${canvas.width / 3}px`;
+  image1.width = `${canvas.width / 3 + 250}px`;
+  image1.top = "2%"
 
-  playBtn.width = "120px";
-  playBtn.height = "120px";
+  playBtn.width = `${canvas.width / 3.5}px`;
+  playBtn.height = `${canvas.width / 3.5}px`;
   playBtn.top = "20%";
 
   // advancedTexture.addControl(image);
@@ -99,7 +100,13 @@ export const makeGameOverPopUp = (
 
   restartBtn.color = "transparent";
 
-  PopUp.autoScale = true;
+  PopUp.height = `${canvas.width / 0.9}px`;
+  PopUp.width = `${canvas.width / 0.9}px`
+
+  // PopUp.autoScale = true;
+
+  console.log(PopUp.scaleX, PopUp.scaleY, "popup scale");
+  
 
   var scoreText = new TextBlock("score", `SCORE : ${score}`);
   scoreText.fontSize = 30;
@@ -108,8 +115,8 @@ export const makeGameOverPopUp = (
   highScoreText.fontSize = 30;
   highScoreText.paddingTop = 80;
 
-  restartBtn.width = "120px";
-  restartBtn.height = "120px";
+  restartBtn.width = `${canvas.width / 4}px`;
+  restartBtn.height = `${canvas.width / 4}px`;
   restartBtn.top = "30%";
 
   advancedTexture.addControl(PopUp);

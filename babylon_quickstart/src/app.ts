@@ -8,7 +8,7 @@ import {
   PhysicsShapeType,
   AssetsManager,
 } from "@babylonjs/core";
-import { scene, engine, applyForceToBall, camera } from "./scene";
+import { scene, engine, applyForceToBall, camera, canvas } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
@@ -19,7 +19,6 @@ import { makeHomeUI, makeGameUI, makeGameOverPopUp, levelScreen } from "./ui";
 import { makeBails } from "./bails";
 import HavokPhysics from "@babylonjs/havok";
 import { Button, Image, Control } from "@babylonjs/gui";
-import { Inspector } from "@babylonjs/inspector";
 import { configData } from "./config";
 
 async function main(): Promise<void> {
@@ -112,11 +111,11 @@ async function main(): Promise<void> {
     
     var level = Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`)
     
-    level.height = "100px";
-    level.width = "100px";
+    level.height = `${canvas.width / 5}px`;
+    level.width = `${canvas.width / 5}px`;
     level.color = "transparent";
     level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
-    level.left = `${5 + ((i-1) * 25)}%`;
+    level.left = `${3 + ((i-1) * 25)}%`;
 
     levelBtnArr[i-1] = level; 
     
@@ -489,11 +488,12 @@ async function main(): Promise<void> {
               
               var level = Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`)
               
-              level.height = "100px";
-              level.width = "100px";
+              level.height = `${canvas.width / 5}px`;
+              level.width = `${canvas.width / 5}px`;
               level.color = "transparent";
               level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
-              level.left = `${5 + ((i-1) * 25)}%`;
+              level.left = `${3 + ((i-1) * 25)}%`;
+          
               
               levelBtnArr[i - 1] = level;
               
