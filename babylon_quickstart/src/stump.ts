@@ -10,7 +10,7 @@ import { configData } from "./config";
 export const makeStump = () => {
   var stump = MeshBuilder.CreateCylinder(
     "cylinder",
-    configData.STUMP_SIZE,
+    configData.Levels[0].STUMP_SIZE,
     scene
   );
   stump.position = new Vector3(0, 0.8, 20);

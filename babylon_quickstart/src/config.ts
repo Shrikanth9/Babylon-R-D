@@ -1,6 +1,8 @@
 import { Vector3 } from "@babylonjs/core";
 
 export const configData = {
+  "Levels" : [{
+
   GRAVITY: new Vector3(0, -40, 0),
   MUSIC_LOAD_DELAY: 1000,
   
@@ -42,4 +44,5 @@ export const configData = {
   RESET_TIMER_DEFAULT: 5000,
   RESET_TIMER_ON_STUMP_COLLISION: 300,
   RESET_TIMER_ON_GROUND_COLLISION: 10,
+}]
 };

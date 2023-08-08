@@ -20,22 +20,24 @@ import { makeBails } from "./bails";
 import HavokPhysics from "@babylonjs/havok";
 import { Button, Image } from "@babylonjs/gui";
 import { Inspector } from "@babylonjs/inspector";
-import { configData } from "./config";
+import { configData} from "./config";
 
 async function main(): Promise<void> {
   // const ammo = await Ammo();
   // const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
   // scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
 
+  var curLevel = 0;
+
   const assetsManager = new AssetsManager(scene);
 
-  const resetTimer = configData.RESET_TIMER_DEFAULT;
-  const distanceThreshold = configData.DISTANCE_THRESHOLD;
-  const durationThreshold = configData.DURATION_THRESHOLD;
+  const resetTimer = configData.Levels[0].RESET_TIMER_DEFAULT;
+  const distanceThreshold = configData.Levels[0].DISTANCE_THRESHOLD;
+  const durationThreshold = configData.Levels[0].DURATION_THRESHOLD;
 
   const HK = await HavokPhysics();
   const physics: HavokPlugin = new HavokPlugin(true, HK);
-  scene.enablePhysics(configData.GRAVITY, physics);
+  scene.enablePhysics(configData.Levels[0].GRAVITY, physics);
 
   var scoreText: TextBlock;
   var timerText: TextBlock;
@@ -47,12 +49,12 @@ async function main(): Promise<void> {
   var renderFlag = false;
 
   var timer = 0;
-  var remainingSecs = configData.REMAINING_SECS;
+  var remainingSecs = configData.Levels[0].REMAINING_SECS;
 
   var gameFlag = false;
 
-  const laneLength = configData.LANE_LENGTH;
-  const ballSize = configData.BALL_SIZE;
+  const laneLength = configData.Levels[0].LANE_LENGTH;
+  const ballSize = configData.Levels[0].BALL_SIZE;
 
   var highHit = 0;
 
@@ -64,19 +66,19 @@ async function main(): Promise<void> {
   // Create a ground.
   var ground1: Mesh = makeGround();
 
-  ground1.position = configData.GROUND_1_POSITION
+  ground1.position = configData.Levels[0].GROUND_1_POSITION
 
   var ground2 : Mesh = makeGround();
 
-  ground2.position = configData.GROUND_2_POSITION;
+  ground2.position = configData.Levels[0].GROUND_2_POSITION;
 
-  ground2.rotation.x = configData.GROUND_X_ROTATE;
+  ground2.rotation.x = configData.Levels[0].GROUND_X_ROTATE;
 
   ground2.visibility = 0;
 
-  new PhysicsAggregate(ground1, PhysicsShapeType.MESH, configData.GROUND_PHYSICS);
+  new PhysicsAggregate(ground1, PhysicsShapeType.MESH, configData.Levels[0].GROUND_PHYSICS);
 
-  var groundAggregate = new PhysicsAggregate(ground2, PhysicsShapeType.MESH, configData.GROUND_PHYSICS);
+  var groundAggregate = new PhysicsAggregate(ground2, PhysicsShapeType.MESH, configData.Levels[0].GROUND_PHYSICS);
 
 
   // Create Pitch
@@ -105,7 +107,7 @@ async function main(): Promise<void> {
     setTimeout(() => {
       swipeMusic = new Sound("swipe", "./assets/swipe.mp3", scene);
       hitMusic = new Sound("hit", "./assets/hit.mp3", scene);
-    }, configData.MUSIC_LOAD_DELAY);
+    }, configData.Levels[0].MUSIC_LOAD_DELAY);
 
     // Create GamePlay UI.
     ui.dispose();
@@ -123,9 +125,9 @@ async function main(): Promise<void> {
 
   var stumpAggregate: PhysicsAggregate[] = [];
 
-  var stumpPositions = configData.STUMP_POSITIONS
+  var stumpPositions = configData.Levels[0].STUMP_POSITIONS
 
-  var bailsPositions = configData.BAILS_POSITIONS
+  var bailsPositions = configData.Levels[0].BAILS_POSITIONS
 
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
@@ -143,7 +145,7 @@ async function main(): Promise<void> {
       stumpAggregate[i] = new PhysicsAggregate(
         stumpClone,
         PhysicsShapeType.CYLINDER,
-        configData.STUMP_PHYSICS,
+        configData.Levels[curLevel].STUMP_PHYSICS,
         scene
       );
 
@@ -172,7 +174,7 @@ async function main(): Promise<void> {
       new PhysicsAggregate(
         bailClone,
         PhysicsShapeType.CYLINDER,
-        configData.BAILS_PHYSICS,
+        configData.Levels[curLevel].BAILS_PHYSICS,
         scene
       );
 
@@ -187,9 +189,10 @@ async function main(): Promise<void> {
     ball.position = new Vector3(
       Math.random() * 0.6 - 0.3,
       0.3,
-      -configData.LANE_LENGTH * 0.17
+      -configData.Levels[0].LANE_LENGTH * 0.17
     );
     initBallSwipe();
+    remainingSecs = configData.Levels[curLevel].REMAINING_SECS;
     stump = makeStump();
     bail = makeBails();
     rackStumps();
@@ -275,7 +278,7 @@ async function main(): Promise<void> {
           SwipeStart,
           SwipeEnd
         );
-        if (power > configData.MIN_POWER) {
+        if (power > configData.Levels[curLevel].MIN_POWER) {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
         }
 
@@ -302,7 +305,7 @@ async function main(): Promise<void> {
             // Reset ball and stumps.
             setTimeout(() => {
               resetBallStumps(sphereAggregate, pointerDragBehavior);
-            }, configData.RESET_TIMER_ON_STUMP_COLLISION);
+            }, configData.Levels[0].RESET_TIMER_ON_STUMP_COLLISION);
 
             if (collisionFlag) {
               if (hitMusic)
@@ -327,7 +330,7 @@ async function main(): Promise<void> {
               // Reset ball and stumps.
               setTimeout(() => {
                 resetBallStumps(sphereAggregate, pointerDragBehavior);
-              }, configData.RESET_TIMER_ON_GROUND_COLLISION);
+              }, configData.Levels[0].RESET_TIMER_ON_GROUND_COLLISION);
      })
         // }
       } else {
@@ -365,7 +368,7 @@ async function main(): Promise<void> {
     ball.position = new Vector3(
       Math.random() * 0.6 - 0.3,
       0.3,
-      -configData.LANE_LENGTH * 0.17
+      -configData.Levels[0].LANE_LENGTH * 0.17
     );
     ball.addBehavior(pointerDragBehavior);
 
@@ -383,9 +386,9 @@ async function main(): Promise<void> {
   const calcPower = (duration: number, distance: number): number => {
     // var power = (distance / duration) * 500;
 
-    var power = configData.MAX_POWER - duration * configData.MAX_POWER;
+    var power = configData.Levels[curLevel].MAX_POWER - duration * configData.Levels[curLevel].MAX_POWER;
 
-    if (power < 1) power = configData.MIN_POWER;
+    if (power < 1) power = configData.Levels[curLevel].MIN_POWER;
 
     power = 3000 + (distance / duration) * 100;
 

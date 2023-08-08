@@ -105,7 +105,7 @@ export const applyForceToBall = (
   var sphereAggregate = new PhysicsAggregate(
     sphere,
     PhysicsShapeType.SPHERE,
-    configData.BALL_PHYSICS,
+    configData.Levels[0].BALL_PHYSICS,
     scene
   );
 
