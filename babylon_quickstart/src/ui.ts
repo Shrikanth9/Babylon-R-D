@@ -120,28 +120,18 @@ export const makeGameOverPopUp = (
   return advancedTexture;
 };
 
-export const levelScreen = () => {
+export const levelScreen = (levelsArray : Button[]) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
   var BG = new Image("bg", "assets/black_screen.png");
   BG.alpha = 0.5;
   advancedTexture.addControl(BG);
 
-  var selectLevels = new Image("selectLevels", "assets/level_select_label.png");
-
-  for(let i=1; i<=4; ++i) {
-
-    
-    var level = Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`)
-    
-    level.height = "100px";
-    level.width = "100px";
-    level.color = "transparent";
-    level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
-    level.left = `${5 + ((i-1) * 25)}%`;
-    
-    advancedTexture.addControl(level);
+  for(let i=0; i<4; ++i) {
+    advancedTexture.addControl(levelsArray[i]);
   }
+
+  
 
   return advancedTexture;
 };
