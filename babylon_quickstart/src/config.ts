@@ -30,7 +30,7 @@ export const configData = {
   BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
   BALL_PHYSICS: { mass: 11, restitution: 1.4 },
 
-  REMAINING_SECS: 5,
+  REMAINING_SECS: 30,
 
   // Thresholds
   DISTANCE_THRESHOLD: 0.2,

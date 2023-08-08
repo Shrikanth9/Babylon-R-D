@@ -39,7 +39,7 @@ export const makeHomeUI = (image1: Image, playBtn: Button) => {
   return advancedTexture;
 };
 
-export const makeGameUI = () => {
+export const makeGameUI = (backBtn : Button) => {
   advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
   // var pointer = new Image("helper", "assets/pointer.png");
@@ -70,6 +70,9 @@ export const makeGameUI = () => {
   // advancedTexture.addControl(pointer);
 
   // scene.beginAnimation(pointer, 0, 400, true)
+
+
+  advancedTexture.addControl(backBtn);
 
   var scoreText = new TextBlock("scoreText", "HITS : 0");
   scoreText.color = "white";
@@ -122,7 +125,7 @@ export const makeGameOverPopUp = (
   advancedTexture.addControl(PopUp);
   advancedTexture.addControl(scoreText);
   advancedTexture.addControl(highScoreText);
-  advancedTexture.addControl(restartBtn);
+  // advancedTexture.addControl(restartBtn);
 
   return advancedTexture;
 };
