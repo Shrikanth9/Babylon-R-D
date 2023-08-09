@@ -93,7 +93,7 @@ async function main(): Promise<void> {
   var image1 = new Image("logo", "assets/logo.png");
   var playBtn = Button.CreateImageOnlyButton("play", "assets/play.png");
 
-  var levelBtnArr : Button[] = [];
+  var levelBtnArr: Button[] = [];
 
   playBtn.color = "transparent";
 
@@ -101,18 +101,17 @@ async function main(): Promise<void> {
   var ui = makeHomeUI(image1, playBtn);
 
   //Preloading restart btn and popUp
-  var restartBtn = Button.CreateImageOnlyButton(
-    "restart",
-    "assets/next.png"
-  );
+  var restartBtn = Button.CreateImageOnlyButton("restart", "assets/next.png");
 
-  var backBtn = Button.CreateImageOnlyButton("back_btnn", "assets/back_btn.png");
+  var backBtn = Button.CreateImageOnlyButton(
+    "back_btnn",
+    "assets/back_btn.png"
+  );
   backBtn.color = "transparent";
   backBtn.verticalAlignment = Control.VERTICAL_ALIGNMENT_TOP;
   backBtn.width = `${canvas.width / 8}px`;
-  backBtn.height = `${canvas.width / 8}px`
-  backBtn.top = "1%"
-
+  backBtn.height = `${canvas.width / 8}px`;
+  backBtn.top = "1%";
 
   backBtn.onPointerDownObservable.add(() => {
     gameFlag = false;
@@ -127,57 +126,53 @@ async function main(): Promise<void> {
       bailArray[i].dispose();
     }
 
-    
-    for(let i=1; i<=4; ++i) {
+    for (let i = 1; i <= 4; ++i) {
+      var level = Button.CreateImageOnlyButton(
+        `level ${i}`,
+        `assets/level_${i}.png`
+      );
 
-              
-      var level = Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`)
-      
       level.height = `${canvas.width / 5}px`;
       level.width = `${canvas.width / 5}px`;
       level.color = "transparent";
-      level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
-      level.left = `${3 + ((i-1) * 25)}%`;
-  
-      
+      level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
+      level.left = `${3 + (i - 1) * 25}%`;
+
       levelBtnArr[i - 1] = level;
-      
     }
 
-        //clear all timeouts
-        var id = window.setTimeout(function () {}, 0);
-        while (id--) {
-          window.clearTimeout(id); // will do nothing if no timeout with id is present
-        }
+    //clear all timeouts
+    var id = window.setTimeout(function () {}, 0);
+    while (id--) {
+      window.clearTimeout(id); // will do nothing if no timeout with id is present
+    }
 
-    ui = levelScreen(levelBtnArr)
+    ui = levelScreen(levelBtnArr);
 
     for (let i = 1; i <= 4; ++i) {
-      levelBtnArr[i-1].onPointerDownObservable.add(
-        () => {
-          ui.dispose();
-          [scoreText, timerText] = makeGameUI(backBtn);
-          curLevel = i - 1;
-          // Start the gamePlay.
-          initGame();
-        }
-      );
+      levelBtnArr[i - 1].onPointerDownObservable.add(() => {
+        ui.dispose();
+        [scoreText, timerText] = makeGameUI(backBtn);
+        curLevel = i - 1;
+        // Start the gamePlay.
+        initGame();
+      });
     }
-  })
+  });
 
-  for(let i=1; i<=4; ++i) {
+  for (let i = 1; i <= 4; ++i) {
+    var level = Button.CreateImageOnlyButton(
+      `level ${i}`,
+      `assets/level_${i}.png`
+    );
 
-    
-    var level = Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`)
-    
     level.height = `${canvas.width / 5}px`;
     level.width = `${canvas.width / 5}px`;
     level.color = "transparent";
-    level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
-    level.left = `${3 + ((i-1) * 25)}%`;
+    level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
+    level.left = `${3 + (i - 1) * 25}%`;
 
-    levelBtnArr[i-1] = level; 
-    
+    levelBtnArr[i - 1] = level;
   }
 
   restartBtn.color = "transparent";
@@ -196,20 +191,14 @@ async function main(): Promise<void> {
 
     ui = levelScreen(levelBtnArr);
     for (let i = 1; i <= 4; ++i) {
-      ui.getControlByName(`level ${i}`).onPointerDownObservable.add(
-        () => {
-          ui.dispose();
-          [scoreText, timerText] = makeGameUI(backBtn);
-          curLevel = i - 1;
-          // Start the gamePlay.
-          initGame();
-        }
-      );
+      ui.getControlByName(`level ${i}`).onPointerDownObservable.add(() => {
+        ui.dispose();
+        [scoreText, timerText] = makeGameUI(backBtn);
+        curLevel = i - 1;
+        // Start the gamePlay.
+        initGame();
+      });
     }
-    
-    
-    
-
   });
 
   var ball: Mesh;
@@ -368,10 +357,10 @@ async function main(): Promise<void> {
         var sphereAggregate = applyForceToBall(
           ball,
           power,
-          direction,
           angle,
           SwipeStart,
-          SwipeEnd
+          SwipeEnd,
+          curLevel
         );
         if (power > configData.Levels[curLevel].MIN_POWER) {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
@@ -463,7 +452,7 @@ async function main(): Promise<void> {
     ball.position = new Vector3(
       Math.random() * 0.6 - 0.3,
       0.3,
-      -configData.Levels[0].LANE_LENGTH * 0.17
+      -configData.Levels[0].LANE_LENGTH *configData.Levels[0].LANE_LENGTH_MULTIPLE
     );
     ball.addBehavior(pointerDragBehavior);
 
@@ -487,7 +476,9 @@ async function main(): Promise<void> {
 
     if (power < 1) power = configData.Levels[curLevel].MIN_POWER;
 
-    power = 3000 + (distance / duration) * 100;
+    power =
+      configData.Levels[curLevel].POWER_ADDITIVE +
+      (distance / duration) * configData.Levels[curLevel].POWER_MULTIPLE;
 
     console.log("Power is ", power);
 
@@ -534,7 +525,7 @@ async function main(): Promise<void> {
           ui = makeGameOverPopUp(hitcount, highHit, restartBtn, PopUp);
           // ui = levelScreen();
           // ui.getControlByName("restart").onPointerDownObservable.add(() => {
-            
+
           //   //Preloading restart btn and popUp
           //   restartBtn = Button.CreateImageOnlyButton(
           //     "restart",
@@ -544,20 +535,18 @@ async function main(): Promise<void> {
 
           //   for(let i=1; i<=4; ++i) {
 
-              
           //     var level = Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`)
-              
+
           //     level.height = `${canvas.width / 5}px`;
           //     level.width = `${canvas.width / 5}px`;
           //     level.color = "transparent";
           //     level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
           //     level.left = `${3 + ((i-1) * 25)}%`;
-          
-              
+
           //     levelBtnArr[i - 1] = level;
-              
+
           //   }
-            
+
           //   //clear all timeouts
           //   var id = window.setTimeout(function () {}, 0);
           //   while (id--) {

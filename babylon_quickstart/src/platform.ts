@@ -8,6 +8,7 @@ import {
 } from "@babylonjs/core";
 
 import { scene } from "./scene";
+import { configData } from "./config";
 
 export function makePlatform(laneLength: number, ballSize: number): void {
   const gutterSize = ballSize * 0.5;
@@ -63,7 +64,7 @@ export function makePlatform(laneLength: number, ballSize: number): void {
   const laneAggregate = new PhysicsAggregate(
     laneBase,
     PhysicsShapeType.BOX,
-    { mass: 0, restitution: 0.2, friction: 30 },
+    configData.Levels[0].PLATFORM_PHYSICS,
     scene
   );
 }

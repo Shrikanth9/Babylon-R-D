@@ -84,15 +84,15 @@ function resize(canvas: HTMLCanvasElement) {
 export const applyForceToBall = (
   sphere: Mesh,
   power: number,
-  direction: Vector3,
   angle: Vector3,
   start: Vector3,
-  end: Vector3
+  end: Vector3,
+  curLevel : number
 ) => {
   const forceDir = new Vector3(
-    angle.x * power * 3.5,
-    end.y * power * 1.5,
-    angle.z * power
+    angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x,
+    end.y * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y,
+    angle.z * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z
   );
 
   // sphere.physicsImpostor = new PhysicsImpostor(
@@ -109,9 +109,14 @@ export const applyForceToBall = (
     scene
   );
 
+
   // sphereAggregate.body.setLinearDamping(0.5);
   // sphereAggregate.body.setGravityFactor(4);
+
   sphereAggregate.body.applyForce(forceDir, end.subtract(start));
+  // sphereAggregate.body.setAngularDamping(15000);
+  // sphereAggregate.body.setAngularVelocity(new Vector3(5000000, 0, 500000))
+
 
   // sphere.physicsImpostor.applyForce(
   //   impulseDirection,
