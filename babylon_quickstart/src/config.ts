@@ -45,9 +45,9 @@ export const configData = {
       // Power
       MIN_POWER: 500,
       MAX_POWER: 4700,
-      POWER_ADDITIVE: 3000,
-      POWER_MULTIPLE: 100,
-      FORCE_DIRECTION_MULTIPLES : new Vector3(3.5, 1.5, 1),
+      POWER_ADDITIVE: 1500,
+      POWER_MULTIPLE: 30,
+      FORCE_DIRECTION_MULTIPLES : new Vector3(3.5, 3, 2),
 
       // Reset timer
       RESET_TIMER_DEFAULT: 5000,
