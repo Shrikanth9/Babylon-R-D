@@ -154,6 +154,8 @@ async function main(): Promise<void> {
         ui.dispose();
         [scoreText, timerText] = makeGameUI(backBtn);
         curLevel = i - 1;
+        console.log("Config Data ", configData.Levels[curLevel]);
+        
         // Start the gamePlay.
         initGame();
       });
@@ -195,6 +197,9 @@ async function main(): Promise<void> {
         ui.dispose();
         [scoreText, timerText] = makeGameUI(backBtn);
         curLevel = i - 1;
+
+        console.log("ConfigData ", configData.Levels[curLevel]);
+        
         // Start the gamePlay.
         initGame();
       });
