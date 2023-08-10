@@ -101,7 +101,7 @@ async function main(): Promise<void> {
   var ui = makeHomeUI(image1, playBtn);
 
   //Preloading restart btn and popUp
-  var restartBtn = Button.CreateImageOnlyButton("restart", "assets/next.png");
+  var restartBtn = Button.CreateImageOnlyButton("restart", "assets/restart_btn.png");
 
   var backBtn = Button.CreateImageOnlyButton(
     "back_btnn",
@@ -529,49 +529,26 @@ async function main(): Promise<void> {
           // Create game over Popup.
           ui = makeGameOverPopUp(hitcount, highHit, restartBtn, PopUp);
           // ui = levelScreen();
-          // ui.getControlByName("restart").onPointerDownObservable.add(() => {
+          ui.getControlByName("restart").onPointerDownObservable.add(() => {
 
-          //   //Preloading restart btn and popUp
-          //   restartBtn = Button.CreateImageOnlyButton(
-          //     "restart",
-          //     "assets/next.png"
-          //   );
-          //   PopUp = new Image("popUp", "assets/game_popup.png");
+              //Preloading restart btn and popUp
+              restartBtn = Button.CreateImageOnlyButton(
+                "restart",
+                "assets/restart_btn.png"
+              );
+              PopUp = new Image("popUp", "assets/game_popup.png");
 
-          //   for(let i=1; i<=4; ++i) {
+            //clear all timeouts
+            var id = window.setTimeout(function () {}, 0);
+            while (id--) {
+              window.clearTimeout(id); // will do nothing if no timeout with id is present
+            }
 
-          //     var level = Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`)
-
-          //     level.height = `${canvas.width / 5}px`;
-          //     level.width = `${canvas.width / 5}px`;
-          //     level.color = "transparent";
-          //     level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT
-          //     level.left = `${3 + ((i-1) * 25)}%`;
-
-          //     levelBtnArr[i - 1] = level;
-
-          //   }
-
-          //   //clear all timeouts
-          //   var id = window.setTimeout(function () {}, 0);
-          //   while (id--) {
-          //     window.clearTimeout(id); // will do nothing if no timeout with id is present
-          //   }
-
-          //   ui.dispose();
-          //   ui = levelScreen(levelBtnArr);
-          //   for (let i = 1; i <= 4; ++i) {
-          //     levelBtnArr[i-1].onPointerDownObservable.add(
-          //       () => {
-          //         ui.dispose();
-          //         [scoreText, timerText] = makeGameUI(backBtn);
-          //         curLevel = i - 1;
-          //         // Start the gamePlay.
-          //         initGame();
-          //       }
-          //     );
-          //   }
-          // });
+            ui.dispose();
+            [scoreText, timerText] = makeGameUI(backBtn);
+            // Start the gamePlay.
+            initGame();
+          });
         }
       }
     }

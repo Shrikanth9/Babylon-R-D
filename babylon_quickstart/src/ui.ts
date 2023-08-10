@@ -125,7 +125,7 @@ export const makeGameOverPopUp = (
   advancedTexture.addControl(PopUp);
   advancedTexture.addControl(scoreText);
   advancedTexture.addControl(highScoreText);
-  // advancedTexture.addControl(restartBtn);
+  advancedTexture.addControl(restartBtn);
 
   return advancedTexture;
 };
