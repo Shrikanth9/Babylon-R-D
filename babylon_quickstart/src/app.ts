@@ -475,15 +475,15 @@ async function main(): Promise<void> {
   const calcPower = (duration: number, distance: number): number => {
     // var power = (distance / duration) * 500;
 
+    // var power =
+    //   configData.Levels[curLevel].MAX_POWER -
+    //   duration * configData.Levels[curLevel].MAX_POWER;
     var power =
-      configData.Levels[curLevel].MAX_POWER -
-      duration * configData.Levels[curLevel].MAX_POWER;
+      configData.Levels[curLevel].POWER_ADDITIVE +
+      (distance / duration) * configData.Levels[curLevel].POWER_MULTIPLE;
 
     if (power < 1) power = configData.Levels[curLevel].MIN_POWER;
 
-    power =
-      configData.Levels[curLevel].POWER_ADDITIVE +
-      (distance / duration) * configData.Levels[curLevel].POWER_MULTIPLE;
 
     console.log("Power is ", power);
 

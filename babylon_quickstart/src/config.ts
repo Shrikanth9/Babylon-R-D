@@ -4,7 +4,7 @@ export const configData = {
   Levels: [
      // First level.
      {
-      GRAVITY: new Vector3(0, -40, 0),
+      GRAVITY: new Vector3(0, -20, 0),
       MUSIC_LOAD_DELAY: 1000,
 
       //Size
@@ -33,7 +33,7 @@ export const configData = {
       GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
       STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
       BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
-      BALL_PHYSICS: { mass: 11, restitution: 1.4 },
+      BALL_PHYSICS: { mass: 11, restitution: 1.2 },
       PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
 
       REMAINING_SECS: 30,
@@ -45,8 +45,8 @@ export const configData = {
       // Power
       MIN_POWER: 500,
       MAX_POWER: 4700,
-      POWER_ADDITIVE: 2000,
-      POWER_MULTIPLE: 80,
+      POWER_ADDITIVE: 1000,
+      POWER_MULTIPLE: 50,
       FORCE_DIRECTION_MULTIPLES : new Vector3(3.5, 1.5, 1),
 
       // Reset timer
@@ -139,7 +139,7 @@ export const configData = {
       GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
       STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
       BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
-      BALL_PHYSICS: { mass: 11, restitution: 1.4 },
+      BALL_PHYSICS: { mass: 11, restitution: 1.2 },
       PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
 
       REMAINING_SECS: 30,
@@ -152,7 +152,7 @@ export const configData = {
       MIN_POWER: 500,
       MAX_POWER: 4700,
       POWER_ADDITIVE: 2500,
-      POWER_MULTIPLE: 70,
+      POWER_MULTIPLE: 100,
       FORCE_DIRECTION_MULTIPLES : new Vector3(3.5, 1.5, 1),
 
       // Reset timer

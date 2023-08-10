@@ -10,7 +10,7 @@ export const makeSphere = (ballSize: number) => {
 
   // Adding ball texture.
   var ballMat = new StandardMaterial("ballTexture", scene);
-  ballMat.diffuseTexture = new Texture("assets/ball_texture.jpg");
+  ballMat.diffuseTexture = new Texture("assets/stump_texture.jpg");
   ball.material = ballMat;
 
   // sphere.physicsImpostor = new PhysicsImpostor(sphere, PhysicsImpostor.SphereImpostor, {mass : 10, restitution : 0.5}, scene);
