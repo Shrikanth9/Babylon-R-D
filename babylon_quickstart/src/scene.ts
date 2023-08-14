@@ -82,6 +82,7 @@ function resize(canvas: HTMLCanvasElement) {
 }
 
 export const applyForceToBall = (
+  sphereAggregate : PhysicsAggregate,
   sphere: Mesh,
   power: number,
   angle: Vector3,
@@ -102,13 +103,6 @@ export const applyForceToBall = (
   //   scene
   // );
 
-  var sphereAggregate = new PhysicsAggregate(
-    sphere,
-    PhysicsShapeType.SPHERE,
-    configData.Levels[0].BALL_PHYSICS,
-    scene
-  );
-
 
   // sphereAggregate.body.setLinearDamping(0.5);
   // sphereAggregate.body.setGravityFactor(4)
@@ -116,9 +110,9 @@ export const applyForceToBall = (
   var spin = end.x > start.x ? -3000 : 3000
   
   sphereAggregate.body.setAngularVelocity(new Vector3(1000, 1000, spin))
-  sphereAggregate.body.applyForce(new Vector3(angle.x * power, angle.y * power * 3.5, -end.z * power * 5), sphere.getAbsolutePosition())
-  // sphereAggregate.body.applyForce(forceDir, end.subtract(start))
+  sphereAggregate.body.applyForce(new Vector3(angle.x * power, angle.y * power * 3.5, angle.z * power * 2), sphere.getAbsolutePosition())
   sphereAggregate.body.setGravityFactor(5);
+  // sphereAggregate.body.applyForce(forceDir, end.subtract(start))
   // sphereAggregate.body.applyForce(forceDir, end.subtract(start));
   // sphereAggregate.body.setLinearVelocity(new Vector3(angle.x * 50, end.y * 50, 150))
   // sphereAggregate.body.setAngularDamping(15000);

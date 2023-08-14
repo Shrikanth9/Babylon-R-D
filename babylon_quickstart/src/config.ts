@@ -33,7 +33,7 @@ export const configData = {
       GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
       STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
       BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
-      BALL_PHYSICS: { mass: 11, restitution: 1.2 },
+      BALL_PHYSICS: { mass: 11, restitution: 1 },
       PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
 
       REMAINING_SECS: 30,
@@ -85,7 +85,7 @@ export const configData = {
       GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
       STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
       BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
-      BALL_PHYSICS: { mass: 11, restitution: 1.4 },
+      BALL_PHYSICS: { mass: 11, restitution: 1.2 },
       PLATFORM_PHYSICS : { mass: 0, restitution: 1, friction: 30 },
 
       REMAINING_SECS: 30,

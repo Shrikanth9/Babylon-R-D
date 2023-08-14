@@ -28,6 +28,8 @@ async function main(): Promise<void> {
 
   var curLevel = 0;
 
+  var sphereAgg : PhysicsAggregate
+
   const assetsManager = new AssetsManager(scene);
 
   const resetTimer = configData.Levels[0].RESET_TIMER_DEFAULT;
@@ -88,7 +90,7 @@ async function main(): Promise<void> {
   );
 
   // Create Pitch
-  makePlatform(laneLength, ballSize);
+  var laneAggregate = makePlatform(laneLength, ballSize);
 
   var image1 = new Image("logo", "assets/logo.png");
   var playBtn = Button.CreateImageOnlyButton("play", "assets/play.png");
@@ -213,6 +215,7 @@ async function main(): Promise<void> {
   var bailArray: Mesh[] = [];
 
   var stumpAggregate: PhysicsAggregate[] = [];
+  var bailAggregate : PhysicsAggregate[] = [];
 
   var stumpPositions = configData.Levels[0].STUMP_POSITIONS;
 
@@ -260,7 +263,7 @@ async function main(): Promise<void> {
       //   scene
       // );
 
-      new PhysicsAggregate(
+      bailAggregate[i] = new PhysicsAggregate(
         bailClone,
         PhysicsShapeType.CYLINDER,
         configData.Levels[curLevel].BAILS_PHYSICS,
@@ -275,11 +278,22 @@ async function main(): Promise<void> {
 
   const initGame = async () => {
     ball = makeSphere(ballSize);
+
+  
     ball.position = new Vector3(
       Math.random() * 0.6 - 0.3,
       0.3,
       -configData.Levels[0].LANE_LENGTH * 0.17
     );
+
+    sphereAgg = new PhysicsAggregate(
+      ball,
+      PhysicsShapeType.SPHERE,
+      configData.Levels[0].BALL_PHYSICS,
+      scene
+    );
+
+    sphereAgg.body.setGravityFactor(0);
     initBallSwipe();
     remainingSecs = configData.Levels[curLevel].REMAINING_SECS;
     stump = makeStump();
@@ -360,6 +374,7 @@ async function main(): Promise<void> {
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
 
         var sphereAggregate = applyForceToBall(
+          sphereAgg,
           ball,
           power,
           angle,
@@ -376,11 +391,46 @@ async function main(): Promise<void> {
 
         // camera.targetHost = ball;
         // camera.alpha = Math.PI / 2;
+        sphereAggregate.body.setCollisionCallbackEnabled(true);
+        var laneObserver = laneAggregate.body.getCollisionObservable();
         var groundObserver = groundAggregate.body.getCollisionObservable();
 
+        laneObserver.addOnce(() => {
+          console.log("Collided with pitch");
+
+        })
+
         for (var i = 0; i < 3; ++i) {
-          sphereAggregate.body.setCollisionCallbackEnabled(true);
           var stumpobserver = stumpAggregate[i].body.getCollisionObservable();
+
+          if(i < 2) {
+            var bailObserver = bailAggregate[i].body.getCollisionObservable();
+
+            bailObserver.addOnce((collisionEvent) => {
+              console.log(collisionEvent);
+
+              //clear all timeouts
+              var id = window.setTimeout(function () {}, 0);
+              while (id--) {
+                window.clearTimeout(id); // will do nothing if no timeout with id is present
+              }
+  
+              // Reset ball and stumps.
+              setTimeout(() => {
+                resetBallStumps(sphereAggregate, pointerDragBehavior);
+              }, configData.Levels[0].RESET_TIMER_ON_STUMP_COLLISION);
+  
+              if (collisionFlag) {
+                if (hitMusic)
+                  if (hitMusic.isReady()) {
+                    hitMusic.play();
+                  }
+                collisionFlag = false;
+                ++hitcount;
+                scoreText.text = `HITS : ${hitcount}`;
+              }
+            })
+          } 
 
           stumpobserver.addOnce((collisionEvent) => {
             console.log(collisionEvent);
@@ -408,6 +458,7 @@ async function main(): Promise<void> {
             // camera.alpha = Math.PI / 2;
           });
         }
+
 
         groundObserver.addOnce((collisionEvent) => {
           //clear all timeouts
@@ -459,7 +510,18 @@ async function main(): Promise<void> {
       0.3,
       -configData.Levels[0].LANE_LENGTH *configData.Levels[0].LANE_LENGTH_MULTIPLE
     );
+
+    sphereAgg = new PhysicsAggregate(
+      ball,
+      PhysicsShapeType.SPHERE,
+      configData.Levels[0].BALL_PHYSICS,
+      scene
+    );
+
+    sphereAgg.body.setGravityFactor(0);
+
     ball.addBehavior(pointerDragBehavior);
+
 
     collisionFlag = true;
 
