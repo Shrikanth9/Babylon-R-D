@@ -88,7 +88,8 @@ export const applyForceToBall = (
   angle: Vector3,
   start: Vector3,
   end: Vector3,
-  curLevel : number
+  curLevel : number,
+  ballGravity : number
 ) => {
   const forceDir = new Vector3(
     angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x,
@@ -110,8 +111,11 @@ export const applyForceToBall = (
   var spin = end.x > start.x ? -3000 : 3000
   
   sphereAggregate.body.setAngularVelocity(new Vector3(1000, 1000, spin))
-  sphereAggregate.body.applyForce(new Vector3(angle.x * power, angle.y * power * 3.5, angle.z * power * 2), sphere.getAbsolutePosition())
-  sphereAggregate.body.setGravityFactor(5);
+  sphereAggregate.body.applyForce(new Vector3(angle.x * power * 3.5, angle.y * power * 3.5, angle.z * power * 2), sphere.getAbsolutePosition())
+  sphereAggregate.body.setGravityFactor(power / 400);
+
+  console.log("Gravity ", power / 400);
+  
   // sphereAggregate.body.applyForce(forceDir, end.subtract(start))
   // sphereAggregate.body.applyForce(forceDir, end.subtract(start));
   // sphereAggregate.body.setLinearVelocity(new Vector3(angle.x * 50, end.y * 50, 150))

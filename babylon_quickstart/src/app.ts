@@ -7,7 +7,7 @@ import {
   PhysicsAggregate,
   PhysicsShapeType,
   AssetsManager,
-} from "@babylonjs/core";
+  } from "@babylonjs/core";
 import { scene, engine, applyForceToBall, camera, canvas } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
@@ -279,7 +279,7 @@ async function main(): Promise<void> {
   const initGame = async () => {
     ball = makeSphere(ballSize);
 
-  
+      
     ball.position = new Vector3(
       Math.random() * 0.6 - 0.3,
       0.3,
@@ -319,6 +319,9 @@ async function main(): Promise<void> {
 
   // Ball swiping events.
   const initBallSwipe = (): void => {
+    console.clear();
+    console.log("Ball init activated  ");
+    
     var pointerDragBehavior = new PointerDragBehavior();
     ball.addBehavior(pointerDragBehavior);
 
@@ -332,6 +335,11 @@ async function main(): Promise<void> {
     var startTime: number;
 
     pointerDragBehavior.onDragStartObservable.add((event) => {
+
+
+
+      console.log("Swipestart event triggered");
+      
       SwipeStart = event.dragPlanePoint;
       startTime = Date.now();
     });
@@ -373,6 +381,8 @@ async function main(): Promise<void> {
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
 
+        var ballGravity = 5
+
         var sphereAggregate = applyForceToBall(
           sphereAgg,
           ball,
@@ -380,7 +390,8 @@ async function main(): Promise<void> {
           angle,
           SwipeStart,
           SwipeEnd,
-          curLevel
+          curLevel,
+          ballGravity
         );
         if (power > configData.Levels[curLevel].MIN_POWER) {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
@@ -537,14 +548,57 @@ async function main(): Promise<void> {
   const calcPower = (duration: number, distance: number): number => {
     // var power = (distance / duration) * 500;
 
+    var swipeSpeed = (distance / duration);
+
+    swipeSpeed = Math.floor(swipeSpeed / 5) * 5;
+
     // var power =
     //   configData.Levels[curLevel].MAX_POWER -
     //   duration * configData.Levels[curLevel].MAX_POWER;
     var power =
       configData.Levels[curLevel].POWER_ADDITIVE +
-      (distance / duration) * configData.Levels[curLevel].POWER_MULTIPLE;
+      swipeSpeed * configData.Levels[curLevel].POWER_MULTIPLE;
+
+    // if(distance < 1) {
+    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 5
+    // }
+
+    // if(distance < 2) {
+    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 15
+    // }
+
+    // if(distance < 3) {
+    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
+    // }
+
+
+      swipeSpeed * configData.Levels[curLevel].POWER_MULTIPLE * 1.1;
+
+      // if(power > 5000) 
+      //   power = 5000;
+
+      console.log("%c SwipeSpeed : ", "color : red;", swipeSpeed);
+      
+
+    // if(distance < 1) {
+    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 5
+    // }
+
+    // if(distance < 2) {
+    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 15
+    // }
+
+    // if(distance < 3) {
+    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
+    // }
+
+
 
     if (power < 1) power = configData.Levels[curLevel].MIN_POWER;
+
+    // power = 500;
+
+    // power = 500;
 
 
     console.log("Power is ", power);

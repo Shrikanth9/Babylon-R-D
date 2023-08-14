@@ -15,7 +15,7 @@ export const configData = {
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
-      GROUND_2_POSITION: new Vector3(0, -1.5, 75),
+      GROUND_2_POSITION: new Vector3(0, -3, 75),
       STUMP_POSITIONS: [
         new Vector3(0, 0.5, 35),
         new Vector3(-0.5, 0.5, 35),
@@ -45,7 +45,8 @@ export const configData = {
       // Power
       MIN_POWER: 500,
       MAX_POWER: 4700,
-      POWER_ADDITIVE: 1000,
+      POWER_ADDITIVE: 1000
+      ,
       POWER_MULTIPLE: 50,
       FORCE_DIRECTION_MULTIPLES : new Vector3(3.5, 1.5, 1),
 
@@ -67,7 +68,7 @@ export const configData = {
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
-      GROUND_2_POSITION: new Vector3(0, -1.5, 75),
+      GROUND_2_POSITION: new Vector3(0, -2, 75),
       STUMP_POSITIONS: [
         new Vector3(0, 0.5, 35),
         new Vector3(-0.5, 0.5, 35),
@@ -91,14 +92,14 @@ export const configData = {
       REMAINING_SECS: 30,
 
       // Thresholds
-      DISTANCE_THRESHOLD: 0.2,
-      DURATION_THRESHOLD: 0.6,
+      DISTANCE_THRESHOLD: 0,
+      DURATION_THRESHOLD: 2,
 
       // Power
       MIN_POWER: 500,
       MAX_POWER: 4700,
       POWER_ADDITIVE: 1500,
-      POWER_MULTIPLE: 30,
+      POWER_MULTIPLE: 60,
       FORCE_DIRECTION_MULTIPLES : new Vector3(3.5, 3, 2),
 
       // Reset timer
@@ -139,7 +140,7 @@ export const configData = {
       GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
       STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
       BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
-      BALL_PHYSICS: { mass: 11, restitution: 1.2 },
+      BALL_PHYSICS: { mass: 11, restitution: 1.1 },
       PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
 
       REMAINING_SECS: 30,
