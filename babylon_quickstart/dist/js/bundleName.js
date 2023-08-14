@@ -478,11 +478,11 @@ const applyForceToBall = (sphereAggregate, sphere, power, angle, start, end, cur
     // );
     // sphereAggregate.body.setLinearDamping(0.5);
     // sphereAggregate.body.setGravityFactor(4)
+    sphereAggregate.body.setGravityFactor(power / 400);
     var spin = end.x > start.x ? -3000 : 3000;
     sphereAggregate.body.setAngularVelocity(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(1000, 1000, spin));
     sphereAggregate.body.applyForce(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * 3.5, angle.y * power * 3.5, angle.z * power * 2), sphere.getAbsolutePosition());
-    sphereAggregate.body.setGravityFactor(power / 400);
-    console.log("Gravity ", power / 400);
+    console.log("Gravity ", power / 900);
     // sphereAggregate.body.applyForce(forceDir, end.subtract(start))
     // sphereAggregate.body.applyForce(forceDir, end.subtract(start));
     // sphereAggregate.body.setLinearVelocity(new Vector3(angle.x * 50, end.y * 50, 150))
