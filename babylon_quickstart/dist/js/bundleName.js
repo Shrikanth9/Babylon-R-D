@@ -308626,7 +308626,7 @@ function main() {
         const calcPower = (duration, distance) => {
             // var power = (distance / duration) * 500;
             var swipeSpeed = (distance / (duration + 0.0001));
-            swipeSpeed = Math.floor(swipeSpeed / 5) * 5;
+            swipeSpeed = Math.ceil(swipeSpeed / 5) * 5;
             // var power =
             //   configData.Levels[curLevel].MAX_POWER -
             //   duration * configData.Levels[curLevel].MAX_POWER;
@@ -308641,7 +308641,6 @@ function main() {
             // if(distance < 3) {
             //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
             // }
-            swipeSpeed * _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].POWER_MULTIPLE * 1.1;
             // if(power > 5000) 
             //   power = 5000;
             console.log("%c SwipeSpeed : ", "color : red;", swipeSpeed);

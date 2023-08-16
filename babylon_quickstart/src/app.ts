@@ -534,7 +534,7 @@ async function main(): Promise<void> {
 
     var swipeSpeed = (distance / (duration + 0.0001));
 
-    swipeSpeed = Math.floor(swipeSpeed / 5) * 5;
+    swipeSpeed = Math.ceil(swipeSpeed / 5) * 5;
 
     // var power =
     //   configData.Levels[curLevel].MAX_POWER -
@@ -555,8 +555,6 @@ async function main(): Promise<void> {
     //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
     // }
 
-
-      swipeSpeed * configData.Levels[curLevel].POWER_MULTIPLE * 1.1;
 
       // if(power > 5000) 
       //   power = 5000;
