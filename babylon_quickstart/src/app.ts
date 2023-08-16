@@ -284,16 +284,8 @@ async function main(): Promise<void> {
       Math.random() * 0.6 - 0.3,
       0.3,
       -configData.Levels[0].LANE_LENGTH * 0.17
-    );
+    )
 
-    sphereAgg = new PhysicsAggregate(
-      ball,
-      PhysicsShapeType.SPHERE,
-      configData.Levels[0].BALL_PHYSICS,
-      scene
-    );
-
-    sphereAgg.body.setGravityFactor(0);
     initBallSwipe();
     remainingSecs = configData.Levels[curLevel].REMAINING_SECS;
     stump = makeStump();
@@ -521,15 +513,6 @@ async function main(): Promise<void> {
       0.3,
       -configData.Levels[0].LANE_LENGTH *configData.Levels[0].LANE_LENGTH_MULTIPLE
     );
-
-    sphereAgg = new PhysicsAggregate(
-      ball,
-      PhysicsShapeType.SPHERE,
-      configData.Levels[0].BALL_PHYSICS,
-      scene
-    );
-
-    sphereAgg.body.setGravityFactor(0);
 
     ball.addBehavior(pointerDragBehavior);
 
