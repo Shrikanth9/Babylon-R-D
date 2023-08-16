@@ -43,7 +43,7 @@ export const configData = {
       DURATION_THRESHOLD: 0.6,
 
       // Power
-      MIN_POWER: 500,
+      MIN_POWER: 1000,
       MAX_POWER: 4700,
       POWER_ADDITIVE: 1000
       ,
@@ -150,7 +150,7 @@ export const configData = {
       DURATION_THRESHOLD: 0.6,
 
       // Power
-      MIN_POWER: 500,
+      MIN_POWER: 1000,
       MAX_POWER: 4700,
       POWER_ADDITIVE: 2500,
       POWER_MULTIPLE: 100,
@@ -252,7 +252,7 @@ export const configData = {
       REMAINING_SECS: 30,
 
       // Thresholds
-      DISTANCE_THRESHOLD: 0.2,
+      DISTANCE_THRESHOLD: 0.3,
       DURATION_THRESHOLD: 0.6,
 
       // Power

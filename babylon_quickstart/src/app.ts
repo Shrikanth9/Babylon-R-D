@@ -373,17 +373,18 @@ async function main(): Promise<void> {
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
 
-        var ballGravity = 5
+        var ballGravity = Math.ceil(power / 500)
 
         var sphereAggregate = applyForceToBall(
-          sphereAgg,
           ball,
           power,
           angle,
           SwipeStart,
           SwipeEnd,
           curLevel,
-          ballGravity
+          ballGravity,
+          distance,
+          duration
         );
         if (power > configData.Levels[curLevel].MIN_POWER) {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
@@ -531,7 +532,7 @@ async function main(): Promise<void> {
   const calcPower = (duration: number, distance: number): number => {
     // var power = (distance / duration) * 500;
 
-    var swipeSpeed = (distance / duration);
+    var swipeSpeed = (distance / (duration + 0.0001));
 
     swipeSpeed = Math.floor(swipeSpeed / 5) * 5;
 
@@ -577,7 +578,7 @@ async function main(): Promise<void> {
 
 
 
-    if (power < 1) power = configData.Levels[curLevel].MIN_POWER;
+    if (power < configData.Levels[curLevel].MIN_POWER) power = configData.Levels[curLevel].MIN_POWER;
 
     // power = 500;
 
