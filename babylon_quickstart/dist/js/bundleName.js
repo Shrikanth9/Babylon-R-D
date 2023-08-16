@@ -111,7 +111,7 @@ const configData = {
             DISTANCE_THRESHOLD: 0.2,
             DURATION_THRESHOLD: 0.6,
             // Power
-            MIN_POWER: 500,
+            MIN_POWER: 1000,
             MAX_POWER: 4700,
             POWER_ADDITIVE: 1000,
             POWER_MULTIPLE: 50,
@@ -199,7 +199,7 @@ const configData = {
             DISTANCE_THRESHOLD: 0.2,
             DURATION_THRESHOLD: 0.6,
             // Power
-            MIN_POWER: 500,
+            MIN_POWER: 1000,
             MAX_POWER: 4700,
             POWER_ADDITIVE: 2500,
             POWER_MULTIPLE: 100,
@@ -284,7 +284,7 @@ const configData = {
             PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
             REMAINING_SECS: 30,
             // Thresholds
-            DISTANCE_THRESHOLD: 0.2,
+            DISTANCE_THRESHOLD: 0.3,
             DURATION_THRESHOLD: 0.6,
             // Power
             MIN_POWER: 500,
@@ -468,7 +468,7 @@ function resize(canvas) {
     }
     return canvas;
 }
-const applyForceToBall = (sphereAggregate, sphere, power, angle, start, end, curLevel, ballGravity) => {
+const applyForceToBall = (sphere, power, angle, start, end, curLevel, ballGravity, distance, duration) => {
     const forceDir = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x, end.y * power * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y, angle.z * power * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z);
     // sphere.physicsImpostor = new PhysicsImpostor(
     //   sphere,
@@ -476,13 +476,14 @@ const applyForceToBall = (sphereAggregate, sphere, power, angle, start, end, cur
     //   { mass: 10, restitution: 5 },
     //   scene
     // );
+    var sphereAggregate = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(sphere, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.SPHERE, _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[0].BALL_PHYSICS, scene);
     // sphereAggregate.body.setLinearDamping(0.5);
     // sphereAggregate.body.setGravityFactor(4)
-    sphereAggregate.body.setGravityFactor(power / 400);
-    var spin = end.x > start.x ? -3000 : 3000;
+    var spin = end.x > start.x ? -power : power;
     sphereAggregate.body.setAngularVelocity(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(1000, 1000, spin));
-    sphereAggregate.body.applyForce(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * 3.5, angle.y * power * 3.5, angle.z * power * 2), sphere.getAbsolutePosition());
-    console.log("Gravity ", power / 900);
+    sphereAggregate.body.applyForce(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * 3.5, distance * 7000, angle.z * power * 2), sphere.getAbsolutePosition());
+    sphereAggregate.body.setGravityFactor(ballGravity);
+    console.log(ballGravity);
     // sphereAggregate.body.applyForce(forceDir, end.subtract(start))
     // sphereAggregate.body.applyForce(forceDir, end.subtract(start));
     // sphereAggregate.body.setLinearVelocity(new Vector3(angle.x * 50, end.y * 50, 150))
@@ -308443,8 +308444,6 @@ function main() {
         const initGame = () => __awaiter(this, void 0, void 0, function* () {
             ball = (0,_ball__WEBPACK_IMPORTED_MODULE_2__.makeSphere)(ballSize);
             ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.6 - 0.3, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH * 0.17);
-            sphereAgg = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(ball, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.SPHERE, _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].BALL_PHYSICS, _scene__WEBPACK_IMPORTED_MODULE_1__.scene);
-            sphereAgg.body.setGravityFactor(0);
             initBallSwipe();
             remainingSecs = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].REMAINING_SECS;
             stump = (0,_stump__WEBPACK_IMPORTED_MODULE_3__.makeStump)();
@@ -308511,8 +308510,8 @@ function main() {
                     let power = calcPower(duration, distance);
                     var angle;
                     angle = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(direction.x, direction.y * 2, _scene__WEBPACK_IMPORTED_MODULE_1__.camera.minZ * 14);
-                    var ballGravity = 5;
-                    var sphereAggregate = (0,_scene__WEBPACK_IMPORTED_MODULE_1__.applyForceToBall)(sphereAgg, ball, power, angle, SwipeStart, SwipeEnd, curLevel, ballGravity);
+                    var ballGravity = Math.ceil(power / 500);
+                    var sphereAggregate = (0,_scene__WEBPACK_IMPORTED_MODULE_1__.applyForceToBall)(ball, power, angle, SwipeStart, SwipeEnd, curLevel, ballGravity, distance, duration);
                     if (power > _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MIN_POWER) {
                         if (swipeMusic)
                             if (swipeMusic.isReady())
@@ -308614,8 +308613,6 @@ function main() {
             sphereAggregate.dispose();
             ball.rotation = _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3.Zero();
             ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.6 - 0.3, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH * _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH_MULTIPLE);
-            sphereAgg = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(ball, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.SPHERE, _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].BALL_PHYSICS, _scene__WEBPACK_IMPORTED_MODULE_1__.scene);
-            sphereAgg.body.setGravityFactor(0);
             ball.addBehavior(pointerDragBehavior);
             collisionFlag = true;
             stump = (0,_stump__WEBPACK_IMPORTED_MODULE_3__.makeStump)();
@@ -308628,7 +308625,7 @@ function main() {
         // Calculate power based on swiping duration.
         const calcPower = (duration, distance) => {
             // var power = (distance / duration) * 500;
-            var swipeSpeed = (distance / duration);
+            var swipeSpeed = (distance / (duration + 0.0001));
             swipeSpeed = Math.floor(swipeSpeed / 5) * 5;
             // var power =
             //   configData.Levels[curLevel].MAX_POWER -
@@ -308657,7 +308654,7 @@ function main() {
             // if(distance < 3) {
             //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
             // }
-            if (power < 1)
+            if (power < _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MIN_POWER)
                 power = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MIN_POWER;
             // power = 500;
             // power = 500;

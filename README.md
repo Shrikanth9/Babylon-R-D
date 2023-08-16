@@ -1,7 +1,7 @@
 ### Babylon Quickstart
 
 This project is designed to get you up and running quickly with a solid starting setup in babylon JS.
-This setup includes TypeScript, AmmoJS Physics Engine, Webpack, and of course Babylon.
+This setup includes TypeScript, Havok Physics Engine, Webpack, and of course Babylon.
 
 How to Use this Repo:
 
