@@ -92,11 +92,18 @@ export const applyForceToBall = (
   distance : number,
   duration : number
 ) => {
+  // const forceDir = new Vector3(
+  //   angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x,
+  //   end.y * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y,
+  //   angle.z * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z
+  // );
+
+
   const forceDir = new Vector3(
     angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x,
-    end.y * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y,
+    distance * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y,
     angle.z * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z
-  );
+  )
 
   // sphere.physicsImpostor = new PhysicsImpostor(
   //   sphere,
@@ -105,7 +112,7 @@ export const applyForceToBall = (
   //   scene
   // );
 
-  var bounciness : number = 1 + power * 0.3 / 2500 
+  var bounciness : number = 1 + power * configData.Levels[curLevel].BOUNCINESS_MULTIPLE
 
   console.log("Bouncines ", bounciness);
   
@@ -124,7 +131,7 @@ export const applyForceToBall = (
   var spin = end.x > start.x ? -power * 2 :  power * 2;
   
   sphereAggregate.body.setAngularVelocity(new Vector3(1000, 1000, spin))
-  sphereAggregate.body.applyForce(new Vector3(angle.x * power * 8, distance * 7000, angle.z * power * 2 * 1.25), sphere.getAbsolutePosition())
+  sphereAggregate.body.applyForce(forceDir, sphere.getAbsolutePosition())
   sphereAggregate.body.setGravityFactor(ballGravity);
 
   console.log(ballGravity);

@@ -149,8 +149,11 @@ async function main(): Promise<void> {
       window.clearTimeout(id); // will do nothing if no timeout with id is present
     }
 
+    backBtn.isVisible = false;
+  
     ui = levelScreen(levelBtnArr);
-
+  
+    
     for (let i = 1; i <= 4; ++i) {
       levelBtnArr[i - 1].onPointerDownObservable.add(() => {
         ui.dispose();
@@ -192,7 +195,7 @@ async function main(): Promise<void> {
 
     // Create GamePlay UI.
     ui.dispose();
-
+    backBtn.isVisible = false;
     ui = levelScreen(levelBtnArr);
     for (let i = 1; i <= 4; ++i) {
       ui.getControlByName(`level ${i}`).onPointerDownObservable.add(() => {
@@ -374,7 +377,7 @@ async function main(): Promise<void> {
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
 
-        var ballGravity = Math.ceil(power / 400)
+        var ballGravity = Math.ceil(power / configData.Levels[curLevel].BALL_GRAVITY_REDUCER)
 
 
         console.log("%c BallGravity : ", "color : green;",ballGravity);
