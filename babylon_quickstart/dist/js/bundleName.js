@@ -112,7 +112,7 @@ const configData = {
             DURATION_THRESHOLD: 0.6,
             // Power
             MIN_POWER: 1000,
-            MAX_POWER: 4700,
+            MAX_POWER: 2500,
             POWER_ADDITIVE: 1000,
             POWER_MULTIPLE: 50,
             FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 1.5, 1),
@@ -476,12 +476,14 @@ const applyForceToBall = (sphere, power, angle, start, end, curLevel, ballGravit
     //   { mass: 10, restitution: 5 },
     //   scene
     // );
-    var sphereAggregate = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(sphere, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.SPHERE, _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[0].BALL_PHYSICS, scene);
+    var bounciness = 1 + power * 0.3 / 2500;
+    console.log("Bouncines ", bounciness);
+    var sphereAggregate = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(sphere, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.SPHERE, { mass: 11, restitution: bounciness }, scene);
     // sphereAggregate.body.setLinearDamping(0.5);
     // sphereAggregate.body.setGravityFactor(4)
-    var spin = end.x > start.x ? -power : power;
+    var spin = end.x > start.x ? -angle.x * power * 2 : angle.x * power * 2;
     sphereAggregate.body.setAngularVelocity(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(1000, 1000, spin));
-    sphereAggregate.body.applyForce(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * 3.5, distance * 7000, angle.z * power * 2 * 1.25), sphere.getAbsolutePosition());
+    sphereAggregate.body.applyForce(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * 8, distance * 7000, angle.z * power * 2 * 1.25), sphere.getAbsolutePosition());
     sphereAggregate.body.setGravityFactor(ballGravity);
     console.log(ballGravity);
     // sphereAggregate.body.applyForce(forceDir, end.subtract(start))
@@ -636,7 +638,7 @@ const levelScreen = (levelsArray) => {
 };
 var createRectangle = function () {
     var rect1 = new _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.Rectangle("score");
-    rect1.width = 0.2;
+    rect1.width = 0.3;
     rect1.height = 0.04;
     rect1.color = "Orange";
     rect1.thickness = 3;
@@ -308468,7 +308470,7 @@ function main() {
         });
         // Ball swiping events.
         const initBallSwipe = () => {
-            console.clear();
+            console.group("Ball swipe");
             console.log("Ball init activated  ");
             var pointerDragBehavior = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PointerDragBehavior();
             ball.addBehavior(pointerDragBehavior);
@@ -308511,6 +308513,7 @@ function main() {
                     var angle;
                     angle = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(direction.x, direction.y * 2, _scene__WEBPACK_IMPORTED_MODULE_1__.camera.minZ * 14);
                     var ballGravity = Math.ceil(power / 400);
+                    console.log("%c BallGravity : ", "color : green;", ballGravity);
                     var sphereAggregate = (0,_scene__WEBPACK_IMPORTED_MODULE_1__.applyForceToBall)(ball, power, angle, SwipeStart, SwipeEnd, curLevel, ballGravity, distance, duration);
                     if (power > _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MIN_POWER) {
                         if (swipeMusic)
@@ -308524,6 +308527,8 @@ function main() {
                     sphereAggregate.body.setCollisionCallbackEnabled(true);
                     var laneObserver = laneAggregate.body.getCollisionObservable();
                     var groundObserver = groundAggregate.body.getCollisionObservable();
+                    console.groupEnd();
+                    console.group("Collisions");
                     laneObserver.addOnce(() => {
                         console.log("Collided with pitch");
                     });
@@ -308592,6 +308597,7 @@ function main() {
                 else {
                     return;
                 }
+                console.groupEnd();
                 // // Reset ball and stumps.
                 // setTimeout(() => {
                 //   resetBallStumps(sphereAggregate, pointerDragBehavior);
@@ -308655,6 +308661,8 @@ function main() {
             // }
             if (power < _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MIN_POWER)
                 power = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MIN_POWER;
+            if (power > _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MAX_POWER)
+                power = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MAX_POWER;
             // power = 500;
             // power = 500;
             console.log("Power is ", power);
