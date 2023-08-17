@@ -591,6 +591,8 @@ async function main(): Promise<void> {
 
     if (power < configData.Levels[curLevel].MIN_POWER) power = configData.Levels[curLevel].MIN_POWER;
 
+    if(power > configData.Levels[curLevel].MAX_POWER) power = configData.Levels[curLevel].MAX_POWER
+
     // power = 500;
 
     // power = 500;

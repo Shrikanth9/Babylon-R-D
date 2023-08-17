@@ -44,7 +44,7 @@ export const configData = {
 
       // Power
       MIN_POWER: 1000,
-      MAX_POWER: 4700,
+      MAX_POWER: 2500,
       POWER_ADDITIVE: 1000
       ,
       POWER_MULTIPLE: 50,
