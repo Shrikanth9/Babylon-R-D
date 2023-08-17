@@ -373,7 +373,7 @@ async function main(): Promise<void> {
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
 
-        var ballGravity = Math.ceil(power / 500)
+        var ballGravity = Math.ceil(power / 400)
 
         var sphereAggregate = applyForceToBall(
           ball,

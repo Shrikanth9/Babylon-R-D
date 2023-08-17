@@ -481,7 +481,7 @@ const applyForceToBall = (sphere, power, angle, start, end, curLevel, ballGravit
     // sphereAggregate.body.setGravityFactor(4)
     var spin = end.x > start.x ? -power : power;
     sphereAggregate.body.setAngularVelocity(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(1000, 1000, spin));
-    sphereAggregate.body.applyForce(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * 3.5, distance * 7000, angle.z * power * 2), sphere.getAbsolutePosition());
+    sphereAggregate.body.applyForce(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * 3.5, distance * 7000, angle.z * power * 2 * 1.25), sphere.getAbsolutePosition());
     sphereAggregate.body.setGravityFactor(ballGravity);
     console.log(ballGravity);
     // sphereAggregate.body.applyForce(forceDir, end.subtract(start))
@@ -308510,7 +308510,7 @@ function main() {
                     let power = calcPower(duration, distance);
                     var angle;
                     angle = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(direction.x, direction.y * 2, _scene__WEBPACK_IMPORTED_MODULE_1__.camera.minZ * 14);
-                    var ballGravity = Math.ceil(power / 500);
+                    var ballGravity = Math.ceil(power / 400);
                     var sphereAggregate = (0,_scene__WEBPACK_IMPORTED_MODULE_1__.applyForceToBall)(ball, power, angle, SwipeStart, SwipeEnd, curLevel, ballGravity, distance, duration);
                     if (power > _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MIN_POWER) {
                         if (swipeMusic)

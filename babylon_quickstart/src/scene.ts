@@ -108,7 +108,7 @@ export const applyForceToBall = (
   var sphereAggregate = new PhysicsAggregate(
     sphere,
     PhysicsShapeType.SPHERE,
-    configData.Levels[0].BALL_PHYSICS,
+    {mass : 11, restitution : 1 + power * 0.3 / 2500},
     scene
   );
 
@@ -119,7 +119,7 @@ export const applyForceToBall = (
   var spin = end.x > start.x ? -power :  power
   
   sphereAggregate.body.setAngularVelocity(new Vector3(1000, 1000, spin))
-  sphereAggregate.body.applyForce(new Vector3(angle.x * power * 3.5, distance * 7000, angle.z * power * 2), sphere.getAbsolutePosition())
+  sphereAggregate.body.applyForce(new Vector3(angle.x * power * 6, distance * 7000, angle.z * power * 2 * 1.25), sphere.getAbsolutePosition())
   sphereAggregate.body.setGravityFactor(ballGravity);
 
   console.log(ballGravity);
