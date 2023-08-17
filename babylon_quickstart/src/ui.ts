@@ -72,7 +72,6 @@ export const makeGameUI = (backBtn : Button) => {
   // scene.beginAnimation(pointer, 0, 400, true)
 
   advancedTexture.addControl(backBtn);
-  backBtn.isVisible = true;
 
   var scoreText = new TextBlock("scoreText", "HITS : 0");
   scoreText.color = "white";

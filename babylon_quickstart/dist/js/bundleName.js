@@ -115,7 +115,9 @@ const configData = {
             MAX_POWER: 2500,
             POWER_ADDITIVE: 1000,
             POWER_MULTIPLE: 50,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 1.5, 1),
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(8, 7000, 2.5),
+            BOUNCINESS_MULTIPLE: 0.3,
+            BALL_GRAVITY_REDUCER: 400,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
             RESET_TIMER_ON_STUMP_COLLISION: 300,
@@ -123,7 +125,7 @@ const configData = {
         },
         // Second level
         {
-            GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -40, 0),
+            GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -25, 0),
             MUSIC_LOAD_DELAY: 1000,
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
@@ -155,11 +157,13 @@ const configData = {
             DISTANCE_THRESHOLD: 0,
             DURATION_THRESHOLD: 2,
             // Power
-            MIN_POWER: 500,
-            MAX_POWER: 4700,
+            MIN_POWER: 1000,
+            MAX_POWER: 3000,
             POWER_ADDITIVE: 1500,
             POWER_MULTIPLE: 60,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 3, 2),
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 2),
+            BOUNCINESS_MULTIPLE: 0.3,
+            BALL_GRAVITY_REDUCER: 400,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
             RESET_TIMER_ON_STUMP_COLLISION: 300,
@@ -167,7 +171,7 @@ const configData = {
         },
         // Third level
         {
-            GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -40, 0),
+            GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -15, 0),
             MUSIC_LOAD_DELAY: 1000,
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
@@ -200,10 +204,12 @@ const configData = {
             DURATION_THRESHOLD: 0.6,
             // Power
             MIN_POWER: 1000,
-            MAX_POWER: 4700,
+            MAX_POWER: 3500,
             POWER_ADDITIVE: 2500,
             POWER_MULTIPLE: 100,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 1.5, 1),
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1),
+            BOUNCINESS_MULTIPLE: 0.03,
+            BALL_GRAVITY_REDUCER: 600,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
             RESET_TIMER_ON_STUMP_COLLISION: 300,
@@ -211,7 +217,7 @@ const configData = {
         },
         // Fourth level
         {
-            GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -40, 0),
+            GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -25, 0),
             MUSIC_LOAD_DELAY: 1000,
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
@@ -244,54 +250,12 @@ const configData = {
             DURATION_THRESHOLD: 0.6,
             // Power
             MIN_POWER: 500,
-            MAX_POWER: 4700,
+            MAX_POWER: 4000,
             POWER_ADDITIVE: 3000,
             POWER_MULTIPLE: 100,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 1.5, 1),
-            // Reset timer
-            RESET_TIMER_DEFAULT: 5000,
-            RESET_TIMER_ON_STUMP_COLLISION: 300,
-            RESET_TIMER_ON_GROUND_COLLISION: 10,
-        },
-        // fifth level.
-        {
-            GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -40, 0),
-            MUSIC_LOAD_DELAY: 1000,
-            //Size
-            STUMP_SIZE: { diameter: 0.32, height: 3 },
-            BALL_SIZE: 0.6,
-            LANE_LENGTH: 90,
-            LANE_LENGTH_MULTIPLE: 0.17,
-            //Positions
-            GROUND_1_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 3),
-            GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 75),
-            STUMP_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.5, 0.5, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.5, 0.5, 35),
-            ],
-            BAILS_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.25, 1.75, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.25, 1.75, 35),
-            ],
-            //Rotations
-            GROUND_X_ROTATE: -90,
-            //Physics
-            GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
-            STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
-            BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
-            BALL_PHYSICS: { mass: 11, restitution: 1.4 },
-            PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
-            REMAINING_SECS: 30,
-            // Thresholds
-            DISTANCE_THRESHOLD: 0.3,
-            DURATION_THRESHOLD: 0.6,
-            // Power
-            MIN_POWER: 500,
-            MAX_POWER: 4700,
-            POWER_ADDITIVE: 3000,
-            POWER_MULTIPLE: 100,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 1.5, 1),
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1),
+            BOUNCINESS_MULTIPLE: 0.03,
+            BALL_GRAVITY_REDUCER: 700,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
             RESET_TIMER_ON_STUMP_COLLISION: 300,
@@ -469,21 +433,26 @@ function resize(canvas) {
     return canvas;
 }
 const applyForceToBall = (sphere, power, angle, start, end, curLevel, ballGravity, distance, duration) => {
-    const forceDir = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x, end.y * power * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y, angle.z * power * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z);
+    // const forceDir = new Vector3(
+    //   angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x,
+    //   end.y * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y,
+    //   angle.z * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z
+    // );
+    const forceDir = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x, distance * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y, angle.z * power * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z);
     // sphere.physicsImpostor = new PhysicsImpostor(
     //   sphere,
     //   PhysicsImpostor.SphereImpostor,
     //   { mass: 10, restitution: 5 },
     //   scene
     // );
-    var bounciness = 1 + power * 0.3 / 2500;
+    var bounciness = 1 + power * _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].BOUNCINESS_MULTIPLE / _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].MAX_POWER;
     console.log("Bouncines ", bounciness);
     var sphereAggregate = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(sphere, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.SPHERE, { mass: 11, restitution: bounciness }, scene);
     // sphereAggregate.body.setLinearDamping(0.5);
     // sphereAggregate.body.setGravityFactor(4)
-    var spin = end.x > start.x ? -angle.x * power * 2 : angle.x * power * 2;
+    var spin = end.x > start.x ? -power * 2 : power * 2;
     sphereAggregate.body.setAngularVelocity(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(1000, 1000, spin));
-    sphereAggregate.body.applyForce(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(angle.x * power * 8, distance * 7000, angle.z * power * 2 * 1.25), sphere.getAbsolutePosition());
+    sphereAggregate.body.applyForce(forceDir, sphere.getAbsolutePosition());
     sphereAggregate.body.setGravityFactor(ballGravity);
     console.log(ballGravity);
     // sphereAggregate.body.applyForce(forceDir, end.subtract(start))
@@ -308512,7 +308481,7 @@ function main() {
                     let power = calcPower(duration, distance);
                     var angle;
                     angle = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(direction.x, direction.y * 2, _scene__WEBPACK_IMPORTED_MODULE_1__.camera.minZ * 14);
-                    var ballGravity = Math.ceil(power / 400);
+                    var ballGravity = Math.ceil(power / _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].BALL_GRAVITY_REDUCER);
                     console.log("%c BallGravity : ", "color : green;", ballGravity);
                     var sphereAggregate = (0,_scene__WEBPACK_IMPORTED_MODULE_1__.applyForceToBall)(ball, power, angle, SwipeStart, SwipeEnd, curLevel, ballGravity, distance, duration);
                     if (power > _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MIN_POWER) {

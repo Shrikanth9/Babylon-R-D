@@ -112,7 +112,7 @@ export const applyForceToBall = (
   //   scene
   // );
 
-  var bounciness : number = 1 + power * configData.Levels[curLevel].BOUNCINESS_MULTIPLE
+  var bounciness : number = 1 + power * configData.Levels[curLevel].BOUNCINESS_MULTIPLE / configData.Levels[curLevel].MAX_POWER
 
   console.log("Bouncines ", bounciness);
   

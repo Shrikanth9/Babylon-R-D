@@ -148,8 +148,6 @@ async function main(): Promise<void> {
     while (id--) {
       window.clearTimeout(id); // will do nothing if no timeout with id is present
     }
-
-    backBtn.isVisible = false;
   
     ui = levelScreen(levelBtnArr);
   
@@ -195,7 +193,6 @@ async function main(): Promise<void> {
 
     // Create GamePlay UI.
     ui.dispose();
-    backBtn.isVisible = false;
     ui = levelScreen(levelBtnArr);
     for (let i = 1; i <= 4; ++i) {
       ui.getControlByName(`level ${i}`).onPointerDownObservable.add(() => {
