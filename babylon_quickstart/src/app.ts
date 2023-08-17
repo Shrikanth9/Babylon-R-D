@@ -311,7 +311,8 @@ async function main(): Promise<void> {
 
   // Ball swiping events.
   const initBallSwipe = (): void => {
-    console.clear();
+
+    console.group("Ball swipe")
     console.log("Ball init activated  ");
     
     var pointerDragBehavior = new PointerDragBehavior();
@@ -375,6 +376,10 @@ async function main(): Promise<void> {
 
         var ballGravity = Math.ceil(power / 400)
 
+
+        console.log("%c BallGravity : ", "color : green;",ballGravity);
+        
+
         var sphereAggregate = applyForceToBall(
           ball,
           power,
@@ -390,6 +395,7 @@ async function main(): Promise<void> {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
         }
 
+
         ball.removeBehavior(pointerDragBehavior);
         // Camera follow the ball
 
@@ -398,6 +404,10 @@ async function main(): Promise<void> {
         sphereAggregate.body.setCollisionCallbackEnabled(true);
         var laneObserver = laneAggregate.body.getCollisionObservable();
         var groundObserver = groundAggregate.body.getCollisionObservable();
+
+        console.groupEnd();
+
+        console.group("Collisions")
 
         laneObserver.addOnce(() => {
           console.log("Collided with pitch");
@@ -480,6 +490,9 @@ async function main(): Promise<void> {
       } else {
         return;
       }
+
+      console.groupEnd();
+      
 
       // // Reset ball and stumps.
       // setTimeout(() => {

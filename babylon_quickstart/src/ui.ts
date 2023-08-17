@@ -148,7 +148,7 @@ export const levelScreen = (levelsArray : Button[]) => {
 
 var createRectangle = function () {
   var rect1 = new Rectangle("score");
-  rect1.width = 0.2;
+  rect1.width = 0.3;
   rect1.height = 0.04;
   rect1.color = "Orange";
   rect1.thickness = 3;
