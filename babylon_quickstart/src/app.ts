@@ -116,6 +116,16 @@ async function main(): Promise<void> {
   backBtn.top = "1%";
 
   backBtn.onPointerDownObservable.add(() => {
+
+    if(ui.name === "GameOver") {
+          //Preloading restart btn and popUp
+          restartBtn = Button.CreateImageOnlyButton(
+            "restart",
+            "assets/restart_btn.png"
+          );
+          PopUp = new Image("popUp", "assets/game_popup.png");
+    }
+  
     gameFlag = false;
     ui.dispose();
     ball.dispose();
@@ -374,7 +384,7 @@ async function main(): Promise<void> {
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
 
-        var ballGravity = Math.ceil(power / configData.Levels[curLevel].BALL_GRAVITY_REDUCER)
+        var ballGravity = Math.ceil(power / configData.Levels[curLevel].BALL_GRAVITY_DIVIDER)
 
 
         console.log("%c BallGravity : ", "color : green;",ballGravity);

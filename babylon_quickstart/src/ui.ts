@@ -40,7 +40,7 @@ export const makeHomeUI = (image1: Image, playBtn: Button) => {
 };
 
 export const makeGameUI = (backBtn : Button) => {
-  advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
+  advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("Game");
 
   // var pointer = new Image("helper", "assets/pointer.png");
 
@@ -98,7 +98,7 @@ export const makeGameOverPopUp = (
   restartBtn: Button,
   PopUp: Image
 ) => {
-  var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
+  var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("GameOver");
 
   restartBtn.color = "transparent";
 
@@ -130,7 +130,7 @@ export const makeGameOverPopUp = (
 };
 
 export const levelScreen = (levelsArray : Button[]) => {
-  var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
+  var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("LevelScreen");
 
   var BG = new Image("bg", "assets/black_screen.png");
   BG.alpha = 0.5;

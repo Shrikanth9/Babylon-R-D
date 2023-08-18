@@ -51,7 +51,7 @@ export const configData = {
 
       BOUNCINESS_MULTIPLE: 0.3,
 
-      BALL_GRAVITY_REDUCER: 400,
+      BALL_GRAVITY_DIVIDER: 400,
 
       // Reset timer
       RESET_TIMER_DEFAULT: 5000,
@@ -107,7 +107,7 @@ export const configData = {
 
       BOUNCINESS_MULTIPLE: 0.3,
 
-      BALL_GRAVITY_REDUCER: 400,
+      BALL_GRAVITY_DIVIDER: 400,
 
       // Reset timer
       RESET_TIMER_DEFAULT: 5000,
@@ -164,7 +164,7 @@ export const configData = {
 
       BOUNCINESS_MULTIPLE: 0.03,
 
-      BALL_GRAVITY_REDUCER: 600,
+      BALL_GRAVITY_DIVIDER: 600,
 
       // Reset timer
       RESET_TIMER_DEFAULT: 5000,
@@ -221,7 +221,7 @@ export const configData = {
 
       BOUNCINESS_MULTIPLE: 0.03,
 
-      BALL_GRAVITY_REDUCER: 700,
+      BALL_GRAVITY_DIVIDER: 700,
 
       // Reset timer
       RESET_TIMER_DEFAULT: 5000,
