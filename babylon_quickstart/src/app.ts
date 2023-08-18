@@ -227,9 +227,9 @@ async function main(): Promise<void> {
   var stumpAggregate: PhysicsAggregate[] = [];
   var bailAggregate : PhysicsAggregate[] = [];
 
-  var stumpPositions = configData.Levels[0].STUMP_POSITIONS;
+  var stumpPositions : Vector3[] = []
 
-  var bailsPositions = configData.Levels[0].BAILS_POSITIONS;
+  var bailsPositions : Vector3[] = [];
 
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
@@ -288,6 +288,9 @@ async function main(): Promise<void> {
 
   const initGame = async () => {
     ball = makeSphere(ballSize);
+
+    stumpPositions = configData.Levels[curLevel].STUMP_POSITIONS;
+    bailsPositions = configData.Levels[curLevel].BAILS_POSITIONS;
 
       
     ball.position = new Vector3(

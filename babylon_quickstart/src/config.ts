@@ -15,6 +15,7 @@ export const configData = {
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
+      PITCH_POSITION : new Vector3(0, -1.5, 0),
       GROUND_2_POSITION: new Vector3(0, -3, 75),
       STUMP_POSITIONS: [
         new Vector3(0, 0.5, 35),
@@ -66,20 +67,21 @@ export const configData = {
       //Size
       STUMP_SIZE: { diameter: 0.32, height: 3 },
       BALL_SIZE: 0.6,
-      LANE_LENGTH: 90,
+      LANE_LENGTH: 95,
       LANE_LENGTH_MULTIPLE: 0.17,
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
-      GROUND_2_POSITION: new Vector3(0, -2, 75),
+      PITCH_POSITION : new Vector3(0, -1.5, 2.5),
+      GROUND_2_POSITION: new Vector3(0, -2, 80),
       STUMP_POSITIONS: [
-        new Vector3(0, 0.5, 35),
-        new Vector3(-0.5, 0.5, 35),
-        new Vector3(0.5, 0.5, 35),
+        new Vector3(0, 0.5, 40),
+        new Vector3(-0.5, 0.5, 40),
+        new Vector3(0.5, 0.5, 40),
       ],
       BAILS_POSITIONS: [
-        new Vector3(0.25, 1.75, 35),
-        new Vector3(-0.25, 1.75, 35),
+        new Vector3(0.25, 1.75, 40),
+        new Vector3(-0.25, 1.75, 40),
       ],
 
       //Rotations
@@ -128,15 +130,16 @@ export const configData = {
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
-      GROUND_2_POSITION: new Vector3(0, -1.5, 75),
+      PITCH_POSITION : new Vector3(0, -1.5, 2.5),
+      GROUND_2_POSITION: new Vector3(0, -1.5, 85),
       STUMP_POSITIONS: [
-        new Vector3(0, 0.5, 35),
-        new Vector3(-0.5, 0.5, 35),
-        new Vector3(0.5, 0.5, 35),
+        new Vector3(0, 0.5, 45),
+        new Vector3(-0.5, 0.5, 45),
+        new Vector3(0.5, 0.5, 45),
       ],
       BAILS_POSITIONS: [
-        new Vector3(0.25, 1.75, 35),
-        new Vector3(-0.25, 1.75, 35),
+        new Vector3(0.25, 1.75, 45),
+        new Vector3(-0.25, 1.75, 45),
       ],
 
       //Rotations
@@ -185,15 +188,16 @@ export const configData = {
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
-      GROUND_2_POSITION: new Vector3(0, -1.5, 75),
+      PITCH_POSITION : new Vector3(0, -1.5, 2.5),
+      GROUND_2_POSITION: new Vector3(0, -1.5, 90),
       STUMP_POSITIONS: [
-        new Vector3(0, 0.5, 35),
-        new Vector3(-0.5, 0.5, 35),
-        new Vector3(0.5, 0.5, 35),
+        new Vector3(0, 0.5, 50),
+        new Vector3(-0.5, 0.5, 50),
+        new Vector3(0.5, 0.5, 50),
       ],
       BAILS_POSITIONS: [
-        new Vector3(0.25, 1.75, 35),
-        new Vector3(-0.25, 1.75, 35),
+        new Vector3(0.25, 1.75, 50),
+        new Vector3(-0.25, 1.75, 50),
       ],
 
       //Rotations
