@@ -7,7 +7,7 @@ import {
   PhysicsAggregate,
   PhysicsShapeType,
   AssetsManager,
-  } from "@babylonjs/core";
+} from "@babylonjs/core";
 import { scene, engine, applyForceToBall, camera, canvas } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
@@ -28,7 +28,8 @@ async function main(): Promise<void> {
 
   var curLevel = 0;
 
-  var sphereAgg : PhysicsAggregate
+  var sphereAgg: PhysicsAggregate;
+  var laneAggregate : PhysicsAggregate
 
   const assetsManager = new AssetsManager(scene);
 
@@ -89,9 +90,6 @@ async function main(): Promise<void> {
     configData.Levels[0].GROUND_PHYSICS
   );
 
-  // Create Pitch
-  var laneAggregate = makePlatform(laneLength, ballSize);
-
   var image1 = new Image("logo", "assets/logo.png");
   var playBtn = Button.CreateImageOnlyButton("play", "assets/play.png");
 
@@ -103,7 +101,10 @@ async function main(): Promise<void> {
   var ui = makeHomeUI(image1, playBtn);
 
   //Preloading restart btn and popUp
-  var restartBtn = Button.CreateImageOnlyButton("restart", "assets/restart_btn.png");
+  var restartBtn = Button.CreateImageOnlyButton(
+    "restart",
+    "assets/restart_btn.png"
+  );
 
   var backBtn = Button.CreateImageOnlyButton(
     "back_btnn",
@@ -116,16 +117,15 @@ async function main(): Promise<void> {
   backBtn.top = "1%";
 
   backBtn.onPointerDownObservable.add(() => {
-
-    if(ui.name === "GameOver") {
-          //Preloading restart btn and popUp
-          restartBtn = Button.CreateImageOnlyButton(
-            "restart",
-            "assets/restart_btn.png"
-          );
-          PopUp = new Image("popUp", "assets/game_popup.png");
+    if (ui.name === "GameOver") {
+      //Preloading restart btn and popUp
+      restartBtn = Button.CreateImageOnlyButton(
+        "restart",
+        "assets/restart_btn.png"
+      );
+      PopUp = new Image("popUp", "assets/game_popup.png");
     }
-  
+
     gameFlag = false;
     ui.dispose();
     ball.dispose();
@@ -158,17 +158,16 @@ async function main(): Promise<void> {
     while (id--) {
       window.clearTimeout(id); // will do nothing if no timeout with id is present
     }
-  
+
     ui = levelScreen(levelBtnArr);
-  
-    
+
     for (let i = 1; i <= 4; ++i) {
       levelBtnArr[i - 1].onPointerDownObservable.add(() => {
         ui.dispose();
         [scoreText, timerText] = makeGameUI(backBtn);
         curLevel = i - 1;
         console.log("Config Data ", configData.Levels[curLevel]);
-        
+
         // Start the gamePlay.
         initGame();
       });
@@ -211,7 +210,7 @@ async function main(): Promise<void> {
         curLevel = i - 1;
 
         console.log("ConfigData ", configData.Levels[curLevel]);
-        
+
         // Start the gamePlay.
         initGame();
       });
@@ -225,11 +224,11 @@ async function main(): Promise<void> {
   var bailArray: Mesh[] = [];
 
   var stumpAggregate: PhysicsAggregate[] = [];
-  var bailAggregate : PhysicsAggregate[] = [];
+  var bailAggregate: PhysicsAggregate[] = [];
 
-  var stumpPositions : Vector3[] = []
+  var stumpPositions: Vector3[] = [];
 
-  var bailsPositions : Vector3[] = [];
+  var bailsPositions: Vector3[] = [];
 
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
@@ -289,15 +288,17 @@ async function main(): Promise<void> {
   const initGame = async () => {
     ball = makeSphere(ballSize);
 
+    // Create Pitch
+    laneAggregate = makePlatform(laneLength, ballSize, curLevel);
+
     stumpPositions = configData.Levels[curLevel].STUMP_POSITIONS;
     bailsPositions = configData.Levels[curLevel].BAILS_POSITIONS;
 
-      
     ball.position = new Vector3(
       Math.random() * 0.6 - 0.3,
       0.3,
       -configData.Levels[0].LANE_LENGTH * 0.17
-    )
+    );
 
     initBallSwipe();
     remainingSecs = configData.Levels[curLevel].REMAINING_SECS;
@@ -324,10 +325,9 @@ async function main(): Promise<void> {
 
   // Ball swiping events.
   const initBallSwipe = (): void => {
-
-    console.group("Ball swipe")
+    console.group("Ball swipe");
     console.log("Ball init activated  ");
-    
+
     var pointerDragBehavior = new PointerDragBehavior();
     ball.addBehavior(pointerDragBehavior);
 
@@ -341,11 +341,8 @@ async function main(): Promise<void> {
     var startTime: number;
 
     pointerDragBehavior.onDragStartObservable.add((event) => {
-
-
-
       console.log("Swipestart event triggered");
-      
+
       SwipeStart = event.dragPlanePoint;
       startTime = Date.now();
     });
@@ -387,11 +384,11 @@ async function main(): Promise<void> {
         var angle: Vector3;
         angle = new Vector3(direction.x, direction.y * 2, camera.minZ * 14);
 
-        var ballGravity = Math.ceil(power / configData.Levels[curLevel].BALL_GRAVITY_DIVIDER)
+        var ballGravity = Math.ceil(
+          power / configData.Levels[curLevel].BALL_GRAVITY_DIVIDER
+        );
 
-
-        console.log("%c BallGravity : ", "color : green;",ballGravity);
-        
+        console.log("%c BallGravity : ", "color : green;", ballGravity);
 
         var sphereAggregate = applyForceToBall(
           ball,
@@ -408,7 +405,6 @@ async function main(): Promise<void> {
           if (swipeMusic) if (swipeMusic.isReady()) swipeMusic.play();
         }
 
-
         ball.removeBehavior(pointerDragBehavior);
         // Camera follow the ball
 
@@ -420,17 +416,16 @@ async function main(): Promise<void> {
 
         console.groupEnd();
 
-        console.group("Collisions")
+        console.group("Collisions");
 
         laneObserver.addOnce(() => {
           console.log("Collided with pitch");
-
-        })
+        });
 
         for (var i = 0; i < 3; ++i) {
           var stumpobserver = stumpAggregate[i].body.getCollisionObservable();
 
-          if(i < 2) {
+          if (i < 2) {
             var bailObserver = bailAggregate[i].body.getCollisionObservable();
 
             bailObserver.addOnce((collisionEvent) => {
@@ -441,12 +436,12 @@ async function main(): Promise<void> {
               while (id--) {
                 window.clearTimeout(id); // will do nothing if no timeout with id is present
               }
-  
+
               // Reset ball and stumps.
               setTimeout(() => {
                 resetBallStumps(sphereAggregate, pointerDragBehavior);
               }, configData.Levels[0].RESET_TIMER_ON_STUMP_COLLISION);
-  
+
               if (collisionFlag) {
                 if (hitMusic)
                   if (hitMusic.isReady()) {
@@ -456,8 +451,8 @@ async function main(): Promise<void> {
                 ++hitcount;
                 scoreText.text = `HITS : ${hitcount}`;
               }
-            })
-          } 
+            });
+          }
 
           stumpobserver.addOnce((collisionEvent) => {
             console.log(collisionEvent);
@@ -486,7 +481,6 @@ async function main(): Promise<void> {
           });
         }
 
-
         groundObserver.addOnce((collisionEvent) => {
           //clear all timeouts
           var id = window.setTimeout(function () {}, 0);
@@ -505,7 +499,6 @@ async function main(): Promise<void> {
       }
 
       console.groupEnd();
-      
 
       // // Reset ball and stumps.
       // setTimeout(() => {
@@ -538,11 +531,11 @@ async function main(): Promise<void> {
     ball.position = new Vector3(
       Math.random() * 0.6 - 0.3,
       0.3,
-      -configData.Levels[0].LANE_LENGTH *configData.Levels[0].LANE_LENGTH_MULTIPLE
+      -configData.Levels[0].LANE_LENGTH *
+        configData.Levels[0].LANE_LENGTH_MULTIPLE
     );
 
     ball.addBehavior(pointerDragBehavior);
-
 
     collisionFlag = true;
 
@@ -558,7 +551,7 @@ async function main(): Promise<void> {
   const calcPower = (duration: number, distance: number): number => {
     // var power = (distance / duration) * 500;
 
-    var swipeSpeed = (distance / (duration + 0.0001));
+    var swipeSpeed = distance / (duration + 0.0001);
 
     swipeSpeed = Math.ceil(swipeSpeed / 5) * 5;
 
@@ -581,12 +574,10 @@ async function main(): Promise<void> {
     //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
     // }
 
+    // if(power > 5000)
+    //   power = 5000;
 
-      // if(power > 5000) 
-      //   power = 5000;
-
-      console.log("%c SwipeSpeed : ", "color : red;", swipeSpeed);
-      
+    console.log("%c SwipeSpeed : ", "color : red;", swipeSpeed);
 
     // if(distance < 1) {
     //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 5
@@ -600,16 +591,15 @@ async function main(): Promise<void> {
     //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
     // }
 
+    if (power < configData.Levels[curLevel].MIN_POWER)
+      power = configData.Levels[curLevel].MIN_POWER;
 
-
-    if (power < configData.Levels[curLevel].MIN_POWER) power = configData.Levels[curLevel].MIN_POWER;
-
-    if(power > configData.Levels[curLevel].MAX_POWER) power = configData.Levels[curLevel].MAX_POWER
-
-    // power = 500;
+    if (power > configData.Levels[curLevel].MAX_POWER)
+      power = configData.Levels[curLevel].MAX_POWER;
 
     // power = 500;
 
+    // power = 500;
 
     console.log("Power is ", power);
 
@@ -656,13 +646,12 @@ async function main(): Promise<void> {
           ui = makeGameOverPopUp(hitcount, highHit, restartBtn, PopUp);
           // ui = levelScreen();
           ui.getControlByName("restart").onPointerDownObservable.add(() => {
-
-              //Preloading restart btn and popUp
-              restartBtn = Button.CreateImageOnlyButton(
-                "restart",
-                "assets/restart_btn.png"
-              );
-              PopUp = new Image("popUp", "assets/game_popup.png");
+            //Preloading restart btn and popUp
+            restartBtn = Button.CreateImageOnlyButton(
+              "restart",
+              "assets/restart_btn.png"
+            );
+            PopUp = new Image("popUp", "assets/game_popup.png");
 
             //clear all timeouts
             var id = window.setTimeout(function () {}, 0);

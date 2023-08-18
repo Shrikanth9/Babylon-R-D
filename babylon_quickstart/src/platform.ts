@@ -10,7 +10,7 @@ import {
 import { scene } from "./scene";
 import { configData } from "./config";
 
-export function makePlatform(laneLength: number, ballSize: number): PhysicsAggregate {
+export function makePlatform(laneLength: number, ballSize: number, curLevel : number): PhysicsAggregate {
   const gutterSize = ballSize * 0.5;
   const laneWidth = 5.8;
   const laneTrim = 1;
@@ -24,7 +24,7 @@ export function makePlatform(laneLength: number, ballSize: number): PhysicsAggre
     },
     scene
   );
-  laneBase.position.y = -1.5;
+  laneBase.position = configData.Levels[curLevel].PITCH_POSITION
   const gutterA = MeshBuilder.CreateCylinder("gutterA", {
     height: laneLength + 2,
     diameter: gutterSize,

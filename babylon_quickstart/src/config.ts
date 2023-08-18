@@ -125,12 +125,12 @@ export const configData = {
       //Size
       STUMP_SIZE: { diameter: 0.32, height: 3 },
       BALL_SIZE: 0.6,
-      LANE_LENGTH: 90,
+      LANE_LENGTH: 100,
       LANE_LENGTH_MULTIPLE: 0.17,
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
-      PITCH_POSITION : new Vector3(0, -1.5, 2.5),
+      PITCH_POSITION : new Vector3(0, -1.5, 5),
       GROUND_2_POSITION: new Vector3(0, -1.5, 85),
       STUMP_POSITIONS: [
         new Vector3(0, 0.5, 45),
@@ -183,12 +183,12 @@ export const configData = {
       //Size
       STUMP_SIZE: { diameter: 0.32, height: 3 },
       BALL_SIZE: 0.6,
-      LANE_LENGTH: 90,
+      LANE_LENGTH: 105,
       LANE_LENGTH_MULTIPLE: 0.17,
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
-      PITCH_POSITION : new Vector3(0, -1.5, 2.5),
+      PITCH_POSITION : new Vector3(0, -1.5, 7.5),
       GROUND_2_POSITION: new Vector3(0, -1.5, 90),
       STUMP_POSITIONS: [
         new Vector3(0, 0.5, 50),
