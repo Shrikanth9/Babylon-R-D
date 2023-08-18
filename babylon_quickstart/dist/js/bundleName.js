@@ -54,7 +54,8 @@ const makeSphere = (ballSize) => {
     var ball = _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.MeshBuilder.CreateSphere("sphere", { diameter: ballSize, segments: 32 }, _scene__WEBPACK_IMPORTED_MODULE_1__.scene);
     // Adding ball texture.
     var ballMat = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.StandardMaterial("ballTexture", _scene__WEBPACK_IMPORTED_MODULE_1__.scene);
-    ballMat.diffuseTexture = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Texture("assets/stump_texture.jpg");
+    ballMat.diffuseTexture = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Texture("assets/ball_texture.jpg");
+    ballMat.specularColor = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Color3(0, 0, 0);
     ball.material = ballMat;
     // sphere.physicsImpostor = new PhysicsImpostor(sphere, PhysicsImpostor.SphereImpostor, {mass : 10, restitution : 0.5}, scene);
     return ball;
@@ -88,6 +89,7 @@ const configData = {
             LANE_LENGTH_MULTIPLE: 0.17,
             //Positions
             GROUND_1_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 3),
+            PITCH_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 0),
             GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -3, 75),
             STUMP_POSITIONS: [
                 new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 35),
@@ -117,7 +119,7 @@ const configData = {
             POWER_MULTIPLE: 50,
             FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(8, 7000, 2.5),
             BOUNCINESS_MULTIPLE: 0.3,
-            BALL_GRAVITY_REDUCER: 400,
+            BALL_GRAVITY_DIVIDER: 400,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
             RESET_TIMER_ON_STUMP_COLLISION: 300,
@@ -130,19 +132,20 @@ const configData = {
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
             BALL_SIZE: 0.6,
-            LANE_LENGTH: 90,
+            LANE_LENGTH: 95,
             LANE_LENGTH_MULTIPLE: 0.17,
             //Positions
             GROUND_1_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 3),
-            GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -2, 75),
+            PITCH_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 2.5),
+            GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -2, 80),
             STUMP_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.5, 0.5, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.5, 0.5, 35),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 40),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.5, 0.5, 40),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.5, 0.5, 40),
             ],
             BAILS_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.25, 1.75, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.25, 1.75, 35),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.25, 1.75, 40),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.25, 1.75, 40),
             ],
             //Rotations
             GROUND_X_ROTATE: -90,
@@ -161,9 +164,9 @@ const configData = {
             MAX_POWER: 3000,
             POWER_ADDITIVE: 1500,
             POWER_MULTIPLE: 60,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 2),
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 2.5),
             BOUNCINESS_MULTIPLE: 0.3,
-            BALL_GRAVITY_REDUCER: 400,
+            BALL_GRAVITY_DIVIDER: 400,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
             RESET_TIMER_ON_STUMP_COLLISION: 300,
@@ -176,19 +179,20 @@ const configData = {
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
             BALL_SIZE: 0.6,
-            LANE_LENGTH: 90,
+            LANE_LENGTH: 100,
             LANE_LENGTH_MULTIPLE: 0.17,
             //Positions
             GROUND_1_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 3),
-            GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 75),
+            PITCH_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 5),
+            GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 85),
             STUMP_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.5, 0.5, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.5, 0.5, 35),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 45),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.5, 0.5, 45),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.5, 0.5, 45),
             ],
             BAILS_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.25, 1.75, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.25, 1.75, 35),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.25, 1.75, 45),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.25, 1.75, 45),
             ],
             //Rotations
             GROUND_X_ROTATE: -90,
@@ -207,9 +211,9 @@ const configData = {
             MAX_POWER: 3500,
             POWER_ADDITIVE: 2500,
             POWER_MULTIPLE: 100,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1),
-            BOUNCINESS_MULTIPLE: 0.03,
-            BALL_GRAVITY_REDUCER: 600,
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1.5),
+            BOUNCINESS_MULTIPLE: 0.15,
+            BALL_GRAVITY_DIVIDER: 600,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
             RESET_TIMER_ON_STUMP_COLLISION: 300,
@@ -222,19 +226,20 @@ const configData = {
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
             BALL_SIZE: 0.6,
-            LANE_LENGTH: 90,
+            LANE_LENGTH: 105,
             LANE_LENGTH_MULTIPLE: 0.17,
             //Positions
             GROUND_1_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 3),
-            GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 75),
+            PITCH_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 7.5),
+            GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 90),
             STUMP_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.5, 0.5, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.5, 0.5, 35),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 50),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.5, 0.5, 50),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.5, 0.5, 50),
             ],
             BAILS_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.25, 1.75, 35),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.25, 1.75, 35),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.25, 1.75, 50),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.25, 1.75, 50),
             ],
             //Rotations
             GROUND_X_ROTATE: -90,
@@ -253,9 +258,9 @@ const configData = {
             MAX_POWER: 4000,
             POWER_ADDITIVE: 3000,
             POWER_MULTIPLE: 100,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1),
-            BOUNCINESS_MULTIPLE: 0.03,
-            BALL_GRAVITY_REDUCER: 700,
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1.5),
+            BOUNCINESS_MULTIPLE: 0.2,
+            BALL_GRAVITY_DIVIDER: 700,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
             RESET_TIMER_ON_STUMP_COLLISION: 300,
@@ -318,7 +323,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-function makePlatform(laneLength, ballSize) {
+function makePlatform(laneLength, ballSize, curLevel) {
     const gutterSize = ballSize * 0.5;
     const laneWidth = 5.8;
     const laneTrim = 1;
@@ -327,7 +332,7 @@ function makePlatform(laneLength, ballSize) {
         height: 0.008,
         depth: laneLength,
     }, _scene__WEBPACK_IMPORTED_MODULE_1__.scene);
-    laneBase.position.y = -1.5;
+    laneBase.position = _config__WEBPACK_IMPORTED_MODULE_2__.configData.Levels[curLevel].PITCH_POSITION;
     const gutterA = _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.MeshBuilder.CreateCylinder("gutterA", {
         height: laneLength + 2,
         diameter: gutterSize,
@@ -540,7 +545,7 @@ const makeHomeUI = (image1, playBtn) => {
     return advancedTexture;
 };
 const makeGameUI = (backBtn) => {
-    advancedTexture = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.AdvancedDynamicTexture.CreateFullscreenUI("UI");
+    advancedTexture = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.AdvancedDynamicTexture.CreateFullscreenUI("Game");
     // var pointer = new Image("helper", "assets/pointer.png");
     // pointer.width = "150px";
     // pointer.height = "150px";
@@ -575,7 +580,7 @@ const makeGameUI = (backBtn) => {
     return [scoreText, timerText];
 };
 const makeGameOverPopUp = (score, high, restartBtn, PopUp) => {
-    var advancedTexture = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.AdvancedDynamicTexture.CreateFullscreenUI("UI");
+    var advancedTexture = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.AdvancedDynamicTexture.CreateFullscreenUI("GameOver");
     restartBtn.color = "transparent";
     PopUp.height = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 0.9}px`;
     PopUp.width = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 0.9}px`;
@@ -596,7 +601,7 @@ const makeGameOverPopUp = (score, high, restartBtn, PopUp) => {
     return advancedTexture;
 };
 const levelScreen = (levelsArray) => {
-    var advancedTexture = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.AdvancedDynamicTexture.CreateFullscreenUI("UI");
+    var advancedTexture = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.AdvancedDynamicTexture.CreateFullscreenUI("LevelScreen");
     var BG = new _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.Image("bg", "assets/black_screen.png");
     BG.alpha = 0.5;
     advancedTexture.addControl(BG);
@@ -308251,6 +308256,7 @@ function main() {
         // scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
         var curLevel = 0;
         var sphereAgg;
+        var laneAggregate;
         const assetsManager = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.AssetsManager(_scene__WEBPACK_IMPORTED_MODULE_1__.scene);
         const resetTimer = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].RESET_TIMER_DEFAULT;
         const distanceThreshold = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].DISTANCE_THRESHOLD;
@@ -308284,8 +308290,6 @@ function main() {
         ground2.visibility = 0;
         new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(ground1, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.MESH, _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].GROUND_PHYSICS);
         var groundAggregate = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(ground2, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.MESH, _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].GROUND_PHYSICS);
-        // Create Pitch
-        var laneAggregate = (0,_platform__WEBPACK_IMPORTED_MODULE_4__.makePlatform)(laneLength, ballSize);
         var image1 = new _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Image("logo", "assets/logo.png");
         var playBtn = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton("play", "assets/play.png");
         var levelBtnArr = [];
@@ -308301,6 +308305,11 @@ function main() {
         backBtn.height = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 8}px`;
         backBtn.top = "1%";
         backBtn.onPointerDownObservable.add(() => {
+            if (ui.name === "GameOver") {
+                //Preloading restart btn and popUp
+                restartBtn = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton("restart", "assets/restart_btn.png");
+                PopUp = new _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Image("popUp", "assets/game_popup.png");
+            }
             gameFlag = false;
             ui.dispose();
             ball.dispose();
@@ -308375,8 +308384,8 @@ function main() {
         var bailArray = [];
         var stumpAggregate = [];
         var bailAggregate = [];
-        var stumpPositions = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].STUMP_POSITIONS;
-        var bailsPositions = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].BAILS_POSITIONS;
+        var stumpPositions = [];
+        var bailsPositions = [];
         const rackStumps = () => {
             for (var i = 0; i < 3; i++) {
                 var stumpClone = stump.clone("cylinderClone" + i);
@@ -308414,6 +308423,10 @@ function main() {
         };
         const initGame = () => __awaiter(this, void 0, void 0, function* () {
             ball = (0,_ball__WEBPACK_IMPORTED_MODULE_2__.makeSphere)(ballSize);
+            // Create Pitch
+            laneAggregate = (0,_platform__WEBPACK_IMPORTED_MODULE_4__.makePlatform)(laneLength, ballSize, curLevel);
+            stumpPositions = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].STUMP_POSITIONS;
+            bailsPositions = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].BAILS_POSITIONS;
             ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.6 - 0.3, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH * 0.17);
             initBallSwipe();
             remainingSecs = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].REMAINING_SECS;
@@ -308481,7 +308494,7 @@ function main() {
                     let power = calcPower(duration, distance);
                     var angle;
                     angle = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(direction.x, direction.y * 2, _scene__WEBPACK_IMPORTED_MODULE_1__.camera.minZ * 14);
-                    var ballGravity = Math.ceil(power / _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].BALL_GRAVITY_REDUCER);
+                    var ballGravity = Math.ceil(power / _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].BALL_GRAVITY_DIVIDER);
                     console.log("%c BallGravity : ", "color : green;", ballGravity);
                     var sphereAggregate = (0,_scene__WEBPACK_IMPORTED_MODULE_1__.applyForceToBall)(ball, power, angle, SwipeStart, SwipeEnd, curLevel, ballGravity, distance, duration);
                     if (power > _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].MIN_POWER) {
@@ -308587,7 +308600,8 @@ function main() {
             // ball.physicsImpostor.dispose();
             sphereAggregate.dispose();
             ball.rotation = _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3.Zero();
-            ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.6 - 0.3, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH * _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH_MULTIPLE);
+            ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.6 - 0.3, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH *
+                _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH_MULTIPLE);
             ball.addBehavior(pointerDragBehavior);
             collisionFlag = true;
             stump = (0,_stump__WEBPACK_IMPORTED_MODULE_3__.makeStump)();
@@ -308600,7 +308614,7 @@ function main() {
         // Calculate power based on swiping duration.
         const calcPower = (duration, distance) => {
             // var power = (distance / duration) * 500;
-            var swipeSpeed = (distance / (duration + 0.0001));
+            var swipeSpeed = distance / (duration + 0.0001);
             swipeSpeed = Math.ceil(swipeSpeed / 5) * 5;
             // var power =
             //   configData.Levels[curLevel].MAX_POWER -
@@ -308616,7 +308630,7 @@ function main() {
             // if(distance < 3) {
             //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
             // }
-            // if(power > 5000) 
+            // if(power > 5000)
             //   power = 5000;
             console.log("%c SwipeSpeed : ", "color : red;", swipeSpeed);
             // if(distance < 1) {

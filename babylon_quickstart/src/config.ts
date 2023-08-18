@@ -105,7 +105,7 @@ export const configData = {
       MAX_POWER: 3000,
       POWER_ADDITIVE: 1500,
       POWER_MULTIPLE: 60,
-      FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 2),
+      FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 2.5),
 
       BOUNCINESS_MULTIPLE: 0.3,
 
@@ -163,9 +163,9 @@ export const configData = {
       MAX_POWER: 3500,
       POWER_ADDITIVE: 2500,
       POWER_MULTIPLE: 100,
-      FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 1),
+      FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 1.5),
 
-      BOUNCINESS_MULTIPLE: 0.03,
+      BOUNCINESS_MULTIPLE: 0.15,
 
       BALL_GRAVITY_DIVIDER: 600,
 
@@ -221,9 +221,9 @@ export const configData = {
       MAX_POWER: 4000,
       POWER_ADDITIVE: 3000,
       POWER_MULTIPLE: 100,
-      FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 1),
+      FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 1.5),
 
-      BOUNCINESS_MULTIPLE: 0.03,
+      BOUNCINESS_MULTIPLE: 0.2,
 
       BALL_GRAVITY_DIVIDER: 700,
 
