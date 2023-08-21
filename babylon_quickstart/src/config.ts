@@ -67,21 +67,21 @@ export const configData = {
       //Size
       STUMP_SIZE: { diameter: 0.32, height: 3 },
       BALL_SIZE: 0.6,
-      LANE_LENGTH: 105,
+      LANE_LENGTH: 120,
       LANE_LENGTH_MULTIPLE: 0.17,
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
-      PITCH_POSITION: new Vector3(0, -1.5, 7.5),
-      GROUND_2_POSITION: new Vector3(0, -1.5, 90),
+      PITCH_POSITION: new Vector3(0, -1.5, 20),
+      GROUND_2_POSITION: new Vector3(0, -1.5, 150),
       STUMP_POSITIONS: [
-        new Vector3(0, 0.5, 50),
-        new Vector3(-0.5, 0.5, 50),
-        new Vector3(0.5, 0.5, 50),
+        new Vector3(0, 0.5, 60),
+        new Vector3(-0.5, 0.5, 60),
+        new Vector3(0.5, 0.5, 60),
       ],
       BAILS_POSITIONS: [
-        new Vector3(0.25, 1.75, 50),
-        new Vector3(-0.25, 1.75, 50),
+        new Vector3(0.25, 1.75, 60),
+        new Vector3(-0.25, 1.75, 60),
       ],
 
       //Rotations

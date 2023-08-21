@@ -125,6 +125,53 @@ const configData = {
             RESET_TIMER_ON_STUMP_COLLISION: 300,
             RESET_TIMER_ON_GROUND_COLLISION: 10,
         },
+        // Fourth level
+        {
+            GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -25, 0),
+            MUSIC_LOAD_DELAY: 1000,
+            //Size
+            STUMP_SIZE: { diameter: 0.32, height: 3 },
+            BALL_SIZE: 0.6,
+            LANE_LENGTH: 120,
+            LANE_LENGTH_MULTIPLE: 0.17,
+            //Positions
+            GROUND_1_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 3),
+            PITCH_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 20),
+            GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 150),
+            STUMP_POSITIONS: [
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 60),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.5, 0.5, 60),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.5, 0.5, 60),
+            ],
+            BAILS_POSITIONS: [
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.25, 1.75, 60),
+                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.25, 1.75, 60),
+            ],
+            //Rotations
+            GROUND_X_ROTATE: -90,
+            //Physics
+            GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
+            STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
+            BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
+            BALL_PHYSICS: { mass: 11, restitution: 1.4 },
+            PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
+            REMAINING_SECS: 30,
+            // Thresholds
+            DISTANCE_THRESHOLD: 0.2,
+            DURATION_THRESHOLD: 0.6,
+            // Power
+            MIN_POWER: 500,
+            MAX_POWER: 4000,
+            POWER_ADDITIVE: 3000,
+            POWER_MULTIPLE: 100,
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1.5),
+            BOUNCINESS_MULTIPLE: 0.2,
+            BALL_GRAVITY_DIVIDER: 700,
+            // Reset timer
+            RESET_TIMER_DEFAULT: 5000,
+            RESET_TIMER_ON_STUMP_COLLISION: 300,
+            RESET_TIMER_ON_GROUND_COLLISION: 10,
+        },
         // Second level
         {
             GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -25, 0),
@@ -214,53 +261,6 @@ const configData = {
             FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1.5),
             BOUNCINESS_MULTIPLE: 0.15,
             BALL_GRAVITY_DIVIDER: 600,
-            // Reset timer
-            RESET_TIMER_DEFAULT: 5000,
-            RESET_TIMER_ON_STUMP_COLLISION: 300,
-            RESET_TIMER_ON_GROUND_COLLISION: 10,
-        },
-        // Fourth level
-        {
-            GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -25, 0),
-            MUSIC_LOAD_DELAY: 1000,
-            //Size
-            STUMP_SIZE: { diameter: 0.32, height: 3 },
-            BALL_SIZE: 0.6,
-            LANE_LENGTH: 105,
-            LANE_LENGTH_MULTIPLE: 0.17,
-            //Positions
-            GROUND_1_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 3),
-            PITCH_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 7.5),
-            GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 90),
-            STUMP_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 50),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.5, 0.5, 50),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.5, 0.5, 50),
-            ],
-            BAILS_POSITIONS: [
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0.25, 1.75, 50),
-                new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(-0.25, 1.75, 50),
-            ],
-            //Rotations
-            GROUND_X_ROTATE: -90,
-            //Physics
-            GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
-            STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
-            BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
-            BALL_PHYSICS: { mass: 11, restitution: 1.4 },
-            PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
-            REMAINING_SECS: 30,
-            // Thresholds
-            DISTANCE_THRESHOLD: 0.2,
-            DURATION_THRESHOLD: 0.6,
-            // Power
-            MIN_POWER: 500,
-            MAX_POWER: 4000,
-            POWER_ADDITIVE: 3000,
-            POWER_MULTIPLE: 100,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1.5),
-            BOUNCINESS_MULTIPLE: 0.2,
-            BALL_GRAVITY_DIVIDER: 700,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
             RESET_TIMER_ON_STUMP_COLLISION: 300,
@@ -455,7 +455,7 @@ const applyForceToBall = (sphere, power, angle, start, end, curLevel, ballGravit
     var sphereAggregate = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(sphere, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.SPHERE, { mass: 11, restitution: bounciness }, scene);
     // sphereAggregate.body.setLinearDamping(0.5);
     // sphereAggregate.body.setGravityFactor(4)
-    var spin = end.x > start.x ? -power * 2 : power * 2;
+    var spin = end.x > start.x ? -5000 : 5000;
     sphereAggregate.body.setAngularVelocity(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(1000, 1000, spin));
     sphereAggregate.body.applyForce(forceDir, sphere.getAbsolutePosition());
     sphereAggregate.body.setGravityFactor(ballGravity);
@@ -606,7 +606,7 @@ const levelScreen = (levelsArray) => {
     var BG = new _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.Image("bg", "assets/black_screen.png");
     BG.alpha = 0.5;
     advancedTexture.addControl(BG);
-    for (let i = 0; i < 4; ++i) {
+    for (let i = 0; i < 2; ++i) {
         advancedTexture.addControl(levelsArray[i]);
     }
     return advancedTexture;
@@ -308321,13 +308321,13 @@ function main() {
             for (let i = 0; i < bailArray.length; ++i) {
                 bailArray[i].dispose();
             }
-            for (let i = 1; i <= 4; ++i) {
-                var level = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`);
+            for (let i = 1; i <= 2; ++i) {
+                var level = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton(`level ${i}`, `assets/difficult_${i}.png`);
                 level.height = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 5}px`;
                 level.width = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 5}px`;
                 level.color = "transparent";
-                level.horizontalAlignment = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Control.HORIZONTAL_ALIGNMENT_LEFT;
-                level.left = `${3 + (i - 1) * 25}%`;
+                // level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
+                level.left = `${-10 + (i - 1) * 25}%`;
                 levelBtnArr[i - 1] = level;
             }
             //clear all timeouts
@@ -308336,8 +308336,8 @@ function main() {
                 window.clearTimeout(id); // will do nothing if no timeout with id is present
             }
             ui = (0,_ui__WEBPACK_IMPORTED_MODULE_7__.levelScreen)(levelBtnArr);
-            for (let i = 1; i <= 4; ++i) {
-                levelBtnArr[i - 1].onPointerDownObservable.add(() => {
+            for (let i = 1; i <= 2; ++i) {
+                levelBtnArr[i - 1].onPointerClickObservable.add(() => {
                     ui.dispose();
                     [scoreText, timerText] = (0,_ui__WEBPACK_IMPORTED_MODULE_7__.makeGameUI)(backBtn);
                     curLevel = i - 1;
@@ -308347,19 +308347,19 @@ function main() {
                 });
             }
         });
-        for (let i = 1; i <= 4; ++i) {
-            var level = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton(`level ${i}`, `assets/level_${i}.png`);
+        for (let i = 1; i <= 2; ++i) {
+            var level = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton(`level ${i}`, `assets/difficult_${i}.png`);
             level.height = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 5}px`;
             level.width = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 5}px`;
             level.color = "transparent";
-            level.horizontalAlignment = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Control.HORIZONTAL_ALIGNMENT_LEFT;
-            level.left = `${3 + (i - 1) * 25}%`;
+            // level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
+            level.left = `${-10 + (i - 1) * 25}%`;
             levelBtnArr[i - 1] = level;
         }
         restartBtn.color = "transparent";
         var PopUp = new _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Image("popUp", "assets/game_popup.png");
         // Play button event.
-        ui.getControlByName("play").onPointerDownObservable.add(() => {
+        ui.getControlByName("play").onPointerClickObservable.add(() => {
             // Load sound effects.
             setTimeout(() => {
                 swipeMusic = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Sound("swipe", "./assets/swipe.mp3", _scene__WEBPACK_IMPORTED_MODULE_1__.scene);
@@ -308368,8 +308368,8 @@ function main() {
             // Create GamePlay UI.
             ui.dispose();
             ui = (0,_ui__WEBPACK_IMPORTED_MODULE_7__.levelScreen)(levelBtnArr);
-            for (let i = 1; i <= 4; ++i) {
-                ui.getControlByName(`level ${i}`).onPointerDownObservable.add(() => {
+            for (let i = 1; i <= 2; ++i) {
+                ui.getControlByName(`level ${i}`).onPointerClickObservable.add(() => {
                     ui.dispose();
                     [scoreText, timerText] = (0,_ui__WEBPACK_IMPORTED_MODULE_7__.makeGameUI)(backBtn);
                     curLevel = i - 1;
@@ -308430,6 +308430,7 @@ function main() {
             stumpPositions = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].STUMP_POSITIONS;
             bailsPositions = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].BAILS_POSITIONS;
             ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.6 - 0.3, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH * 0.17);
+            // ball.rotation.z = Math.PI / 2;
             initBallSwipe();
             remainingSecs = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].REMAINING_SECS;
             stump = (0,_stump__WEBPACK_IMPORTED_MODULE_3__.makeStump)();
@@ -308604,6 +308605,7 @@ function main() {
             ball.rotation = _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3.Zero();
             ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.6 - 0.3, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH *
                 _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH_MULTIPLE);
+            // ball.rotation.z = Math.PI / 2;
             ball.addBehavior(pointerDragBehavior);
             collisionFlag = true;
             stump = (0,_stump__WEBPACK_IMPORTED_MODULE_3__.makeStump)();
@@ -308683,7 +308685,7 @@ function main() {
                         // Create game over Popup.
                         ui = (0,_ui__WEBPACK_IMPORTED_MODULE_7__.makeGameOverPopUp)(hitcount, highHit, restartBtn, PopUp);
                         // ui = levelScreen();
-                        ui.getControlByName("restart").onPointerDownObservable.add(() => {
+                        ui.getControlByName("restart").onPointerClickObservable.add(() => {
                             //Preloading restart btn and popUp
                             restartBtn = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton("restart", "assets/restart_btn.png");
                             PopUp = new _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Image("popUp", "assets/game_popup.png");
