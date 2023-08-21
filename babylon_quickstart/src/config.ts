@@ -7,6 +7,8 @@ export const configData = {
       GRAVITY: new Vector3(0, -20, 0),
       MUSIC_LOAD_DELAY: 1000,
 
+      SPIN : 7000,
+
       //Size
       STUMP_SIZE: { diameter: 0.32, height: 3 },
       BALL_SIZE: 0.6,
@@ -64,6 +66,8 @@ export const configData = {
       GRAVITY: new Vector3(0, -25, 0),
       MUSIC_LOAD_DELAY: 1000,
 
+      SPIN : 6000,
+
       //Size
       STUMP_SIZE: { diameter: 0.32, height: 3 },
       BALL_SIZE: 0.6,
@@ -72,7 +76,7 @@ export const configData = {
 
       //Positions
       GROUND_1_POSITION: new Vector3(0, -1.5, 3),
-      PITCH_POSITION: new Vector3(0, -1.5, 20),
+      PITCH_POSITION: new Vector3(0, -1.5, 30),
       GROUND_2_POSITION: new Vector3(0, -1.5, 150),
       STUMP_POSITIONS: [
         new Vector3(0, 0.5, 60),
@@ -91,7 +95,7 @@ export const configData = {
       GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
       STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
       BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
-      BALL_PHYSICS: { mass: 11, restitution: 1.4 },
+      BALL_PHYSICS: { mass: 11, restitution: 1 },
       PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
 
       REMAINING_SECS: 30,
@@ -103,11 +107,11 @@ export const configData = {
       // Power
       MIN_POWER: 500,
       MAX_POWER: 4000,
-      POWER_ADDITIVE: 3000,
+      POWER_ADDITIVE: 2500,
       POWER_MULTIPLE: 100,
       FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 1.5),
 
-      BOUNCINESS_MULTIPLE: 0.2,
+      BOUNCINESS_MULTIPLE: 0.01,
 
       BALL_GRAVITY_DIVIDER: 700,
 

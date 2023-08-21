@@ -128,7 +128,7 @@ export const applyForceToBall = (
   // sphereAggregate.body.setLinearDamping(0.5);
   // sphereAggregate.body.setGravityFactor(4)
 
-  var spin = end.x > start.x ? -5000 :  5000;
+  var spin = end.x > start.x ? -configData.Levels[curLevel].SPIN :  configData.Levels[curLevel].SPIN;
   
   sphereAggregate.body.setAngularVelocity(new Vector3(1000, 1000, spin))
   sphereAggregate.body.applyForce(forceDir, sphere.getAbsolutePosition())

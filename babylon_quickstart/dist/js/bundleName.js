@@ -82,6 +82,7 @@ const configData = {
         {
             GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -20, 0),
             MUSIC_LOAD_DELAY: 1000,
+            SPIN: 7000,
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
             BALL_SIZE: 0.6,
@@ -129,6 +130,7 @@ const configData = {
         {
             GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -25, 0),
             MUSIC_LOAD_DELAY: 1000,
+            SPIN: 6000,
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
             BALL_SIZE: 0.6,
@@ -136,7 +138,7 @@ const configData = {
             LANE_LENGTH_MULTIPLE: 0.17,
             //Positions
             GROUND_1_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 3),
-            PITCH_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 20),
+            PITCH_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 30),
             GROUND_2_POSITION: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -1.5, 150),
             STUMP_POSITIONS: [
                 new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, 0.5, 60),
@@ -153,7 +155,7 @@ const configData = {
             GROUND_PHYSICS: { mass: 0, restitution: 0.2, friction: 0.5 },
             STUMP_PHYSICS: { mass: 50, restitution: 0.0, friction: 0.5 },
             BAILS_PHYSICS: { mass: 5, restitution: 0.02, friction: 0.5 },
-            BALL_PHYSICS: { mass: 11, restitution: 1.4 },
+            BALL_PHYSICS: { mass: 11, restitution: 1 },
             PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
             REMAINING_SECS: 30,
             // Thresholds
@@ -162,10 +164,10 @@ const configData = {
             // Power
             MIN_POWER: 500,
             MAX_POWER: 4000,
-            POWER_ADDITIVE: 3000,
+            POWER_ADDITIVE: 2500,
             POWER_MULTIPLE: 100,
             FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1.5),
-            BOUNCINESS_MULTIPLE: 0.2,
+            BOUNCINESS_MULTIPLE: 0.01,
             BALL_GRAVITY_DIVIDER: 700,
             // Reset timer
             RESET_TIMER_DEFAULT: 5000,
@@ -455,7 +457,7 @@ const applyForceToBall = (sphere, power, angle, start, end, curLevel, ballGravit
     var sphereAggregate = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsAggregate(sphere, _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.PhysicsShapeType.SPHERE, { mass: 11, restitution: bounciness }, scene);
     // sphereAggregate.body.setLinearDamping(0.5);
     // sphereAggregate.body.setGravityFactor(4)
-    var spin = end.x > start.x ? -5000 : 5000;
+    var spin = end.x > start.x ? -_config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].SPIN : _config__WEBPACK_IMPORTED_MODULE_1__.configData.Levels[curLevel].SPIN;
     sphereAggregate.body.setAngularVelocity(new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(1000, 1000, spin));
     sphereAggregate.body.applyForce(forceDir, sphere.getAbsolutePosition());
     sphereAggregate.body.setGravityFactor(ballGravity);
@@ -308324,10 +308326,10 @@ function main() {
             for (let i = 1; i <= 2; ++i) {
                 var level = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton(`level ${i}`, `assets/difficult_${i}.png`);
                 level.height = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 5}px`;
-                level.width = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 5}px`;
+                level.width = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 4}px`;
                 level.color = "transparent";
                 // level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
-                level.left = `${-10 + (i - 1) * 25}%`;
+                level.left = `${-10 + (i - 1) * 30}%`;
                 levelBtnArr[i - 1] = level;
             }
             //clear all timeouts
@@ -308350,10 +308352,10 @@ function main() {
         for (let i = 1; i <= 2; ++i) {
             var level = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton(`level ${i}`, `assets/difficult_${i}.png`);
             level.height = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 5}px`;
-            level.width = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 5}px`;
+            level.width = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 4}px`;
             level.color = "transparent";
             // level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
-            level.left = `${-10 + (i - 1) * 25}%`;
+            level.left = `${-10 + (i - 1) * 30}%`;
             levelBtnArr[i - 1] = level;
         }
         restartBtn.color = "transparent";
