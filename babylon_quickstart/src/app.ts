@@ -116,7 +116,7 @@ async function main(): Promise<void> {
   backBtn.height = `${canvas.width / 8}px`;
   backBtn.top = "1%";
 
-  backBtn.onPointerDownObservable.add(() => {
+  backBtn.onPointerClickObservable.add(() => {
     if (ui.name === "GameOver") {
       //Preloading restart btn and popUp
       restartBtn = Button.CreateImageOnlyButton(
@@ -125,6 +125,8 @@ async function main(): Promise<void> {
       );
       PopUp = new Image("popUp", "assets/game_popup.png");
     }
+
+    backBtn.isEnabled = false;
 
     gameFlag = false;
     ui.dispose();
