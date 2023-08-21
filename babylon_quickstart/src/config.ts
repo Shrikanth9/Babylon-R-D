@@ -111,7 +111,7 @@ export const configData = {
       POWER_MULTIPLE: 100,
       FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 1.5),
 
-      BOUNCINESS_MULTIPLE: 0.01,
+      BOUNCINESS_MULTIPLE: 0.05,
 
       BALL_GRAVITY_DIVIDER: 700,
 
