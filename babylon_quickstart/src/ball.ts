@@ -15,7 +15,6 @@ export const makeSphere = (ballSize: number) => {
   ball.material = ballMat;
 
 
-
   // sphere.physicsImpostor = new PhysicsImpostor(sphere, PhysicsImpostor.SphereImpostor, {mass : 10, restitution : 0.5}, scene);
   return ball;
 };

@@ -29,7 +29,7 @@ async function main(): Promise<void> {
   var curLevel = 0;
 
   var sphereAgg: PhysicsAggregate;
-  var laneAggregate : PhysicsAggregate
+  var laneAggregate: PhysicsAggregate;
 
   const assetsManager = new AssetsManager(scene);
 
@@ -140,17 +140,17 @@ async function main(): Promise<void> {
       bailArray[i].dispose();
     }
 
-    for (let i = 1; i <= 4; ++i) {
+    for (let i = 1; i <= 2; ++i) {
       var level = Button.CreateImageOnlyButton(
         `level ${i}`,
-        `assets/level_${i}.png`
+        `assets/difficult_${i}.png`
       );
 
       level.height = `${canvas.width / 5}px`;
       level.width = `${canvas.width / 5}px`;
       level.color = "transparent";
-      level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
-      level.left = `${3 + (i - 1) * 25}%`;
+      // level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
+      level.left = `${-10 + (i - 1) * 25}%`;
 
       levelBtnArr[i - 1] = level;
     }
@@ -163,8 +163,8 @@ async function main(): Promise<void> {
 
     ui = levelScreen(levelBtnArr);
 
-    for (let i = 1; i <= 4; ++i) {
-      levelBtnArr[i - 1].onPointerDownObservable.add(() => {
+    for (let i = 1; i <= 2; ++i) {
+      levelBtnArr[i - 1].onPointerClickObservable.add(() => {
         ui.dispose();
         [scoreText, timerText] = makeGameUI(backBtn);
         curLevel = i - 1;
@@ -176,17 +176,17 @@ async function main(): Promise<void> {
     }
   });
 
-  for (let i = 1; i <= 4; ++i) {
+  for (let i = 1; i <= 2; ++i) {
     var level = Button.CreateImageOnlyButton(
       `level ${i}`,
-      `assets/level_${i}.png`
+      `assets/difficult_${i}.png`
     );
 
     level.height = `${canvas.width / 5}px`;
     level.width = `${canvas.width / 5}px`;
     level.color = "transparent";
-    level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
-    level.left = `${3 + (i - 1) * 25}%`;
+    // level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
+    level.left = `${-10 + (i - 1) * 25}%`;
 
     levelBtnArr[i - 1] = level;
   }
@@ -195,7 +195,7 @@ async function main(): Promise<void> {
   var PopUp = new Image("popUp", "assets/game_popup.png");
 
   // Play button event.
-  ui.getControlByName("play").onPointerDownObservable.add(() => {
+  ui.getControlByName("play").onPointerClickObservable.add(() => {
     // Load sound effects.
     setTimeout(() => {
       swipeMusic = new Sound("swipe", "./assets/swipe.mp3", scene);
@@ -205,8 +205,8 @@ async function main(): Promise<void> {
     // Create GamePlay UI.
     ui.dispose();
     ui = levelScreen(levelBtnArr);
-    for (let i = 1; i <= 4; ++i) {
-      ui.getControlByName(`level ${i}`).onPointerDownObservable.add(() => {
+    for (let i = 1; i <= 2; ++i) {
+      ui.getControlByName(`level ${i}`).onPointerClickObservable.add(() => {
         ui.dispose();
         [scoreText, timerText] = makeGameUI(backBtn);
         curLevel = i - 1;
@@ -301,6 +301,8 @@ async function main(): Promise<void> {
       0.3,
       -configData.Levels[0].LANE_LENGTH * 0.17
     );
+
+    // ball.rotation.z = Math.PI / 2;
 
     initBallSwipe();
     remainingSecs = configData.Levels[curLevel].REMAINING_SECS;
@@ -537,6 +539,8 @@ async function main(): Promise<void> {
         configData.Levels[0].LANE_LENGTH_MULTIPLE
     );
 
+    // ball.rotation.z = Math.PI / 2;
+
     ball.addBehavior(pointerDragBehavior);
 
     collisionFlag = true;
@@ -647,7 +651,7 @@ async function main(): Promise<void> {
           // Create game over Popup.
           ui = makeGameOverPopUp(hitcount, highHit, restartBtn, PopUp);
           // ui = levelScreen();
-          ui.getControlByName("restart").onPointerDownObservable.add(() => {
+          ui.getControlByName("restart").onPointerClickObservable.add(() => {
             //Preloading restart btn and popUp
             restartBtn = Button.CreateImageOnlyButton(
               "restart",

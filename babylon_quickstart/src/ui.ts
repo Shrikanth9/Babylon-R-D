@@ -138,7 +138,7 @@ export const levelScreen = (levelsArray : Button[]) => {
   BG.alpha = 0.5;
   advancedTexture.addControl(BG);
 
-  for(let i=0; i<4; ++i) {
+  for(let i=0; i<2; ++i) {
     advancedTexture.addControl(levelsArray[i]);
   }
 

@@ -565,6 +565,7 @@ const makeGameUI = (backBtn) => {
     // advancedTexture.addControl(pointer);
     // scene.beginAnimation(pointer, 0, 400, true)
     advancedTexture.addControl(backBtn);
+    backBtn.isEnabled = true;
     var scoreText = new _babylonjs_gui__WEBPACK_IMPORTED_MODULE_0__.TextBlock("scoreText", "HITS : 0");
     scoreText.color = "white";
     scoreText.width = 1;
@@ -308304,12 +308305,13 @@ function main() {
         backBtn.width = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 8}px`;
         backBtn.height = `${_scene__WEBPACK_IMPORTED_MODULE_1__.canvas.width / 8}px`;
         backBtn.top = "1%";
-        backBtn.onPointerDownObservable.add(() => {
+        backBtn.onPointerClickObservable.add(() => {
             if (ui.name === "GameOver") {
                 //Preloading restart btn and popUp
                 restartBtn = _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Button.CreateImageOnlyButton("restart", "assets/restart_btn.png");
                 PopUp = new _babylonjs_gui__WEBPACK_IMPORTED_MODULE_10__.Image("popUp", "assets/game_popup.png");
             }
+            backBtn.isEnabled = false;
             gameFlag = false;
             ui.dispose();
             ball.dispose();
