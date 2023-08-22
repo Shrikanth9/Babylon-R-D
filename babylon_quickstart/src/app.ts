@@ -55,6 +55,7 @@ async function main(): Promise<void> {
 
   var gameFlag = false;
 
+
   const laneLength = configData.Levels[0].LANE_LENGTH;
   const ballSize = configData.Levels[0].BALL_SIZE;
 
