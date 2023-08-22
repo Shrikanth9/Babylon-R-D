@@ -28,12 +28,8 @@ async function main(): Promise<void> {
 
   var curLevel = 0;
 
-  var sphereAgg: PhysicsAggregate;
   var laneAggregate: PhysicsAggregate;
 
-  const assetsManager = new AssetsManager(scene);
-
-  const resetTimer = configData.Levels[0].RESET_TIMER_DEFAULT;
   const distanceThreshold = configData.Levels[0].DISTANCE_THRESHOLD;
   const durationThreshold = configData.Levels[0].DURATION_THRESHOLD;
 

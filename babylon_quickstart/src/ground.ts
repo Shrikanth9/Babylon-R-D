@@ -1,5 +1,5 @@
 // import { PhysicsAggregate, PhysicsShapeType, Vector3 } from "@babylonjs/core";
-import { Color3, MeshBuilder, PhysicsAggregate, PhysicsShapeType, StandardMaterial } from "@babylonjs/core";
+import { Color3, MeshBuilder, PhysicsAggregate, PhysicsShapeType, StandardMaterial, Texture } from "@babylonjs/core";
 import { scene } from "./scene";
 
 export const makeGround = () => {
@@ -12,7 +12,8 @@ export const makeGround = () => {
   console.log("This is ground ", ground);
 
   // Add Material to ground.
-  var groundMat = new StandardMaterial("groundMat");
+  var groundMat = new StandardMaterial("groundMat", scene);
+  // groundMat.diffuseTexture = new Texture("assets/ground_texture.jpg");
   groundMat.diffuseColor = Color3.Green();
   ground.material = groundMat;
 
