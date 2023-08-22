@@ -295,8 +295,11 @@ const makeGround = () => {
     const ground = _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.MeshBuilder.CreateGround("ground", { width: 500, height: 500 }, _scene__WEBPACK_IMPORTED_MODULE_1__.scene);
     console.log("This is ground ", ground);
     // Add Material to ground.
-    var groundMat = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.StandardMaterial("groundMat");
-    groundMat.diffuseColor = _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Color3.Green();
+    var groundMat = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.StandardMaterial("groundMat", _scene__WEBPACK_IMPORTED_MODULE_1__.scene);
+    var groundTexture = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Texture("assets/grass_texture.jpg");
+    groundMat.diffuseTexture = groundTexture;
+    groundTexture.uScale = 100;
+    groundTexture.vScale = 100;
     ground.material = groundMat;
     // Set physics
     // ground.physicsImpostor = new PhysicsImpostor(
@@ -308260,10 +308263,7 @@ function main() {
         // const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
         // scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
         var curLevel = 0;
-        var sphereAgg;
         var laneAggregate;
-        const assetsManager = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.AssetsManager(_scene__WEBPACK_IMPORTED_MODULE_1__.scene);
-        const resetTimer = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].RESET_TIMER_DEFAULT;
         const distanceThreshold = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].DISTANCE_THRESHOLD;
         const durationThreshold = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].DURATION_THRESHOLD;
         const HK = yield (0,_babylonjs_havok__WEBPACK_IMPORTED_MODULE_9__["default"])();
