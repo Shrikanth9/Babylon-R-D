@@ -7,7 +7,7 @@ export const configData = {
       GRAVITY: new Vector3(0, -20, 0),
       MUSIC_LOAD_DELAY: 1000,
 
-      SPIN: 7000,
+      SPIN: 100,
 
       //Size
       STUMP_SIZE: { diameter: 0.32, height: 3 },
@@ -48,8 +48,8 @@ export const configData = {
       // Power
       MIN_POWER: 1000,
       MAX_POWER: 2500,
-      POWER_ADDITIVE: 1000,
-      POWER_MULTIPLE: 50,
+      POWER_ADDITIVE: 1500,
+      POWER_MULTIPLE: 70,
       FORCE_DIRECTION_MULTIPLES: new Vector3(8, 7000, 2.5),
 
       BOUNCINESS_MULTIPLE: 0.3,
@@ -66,7 +66,7 @@ export const configData = {
       GRAVITY: new Vector3(0, -25, 0),
       MUSIC_LOAD_DELAY: 1000,
 
-      SPIN : 100,
+      SPIN : 7000,
 
       //Size
       STUMP_SIZE: { diameter: 0.32, height: 3 },
@@ -109,7 +109,7 @@ export const configData = {
       MAX_POWER: 3000,
       POWER_ADDITIVE: 1500,
       POWER_MULTIPLE: 60,
-      FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 2.5),
+      FORCE_DIRECTION_MULTIPLES: new Vector3(8, 7000, 2.5),
 
       BOUNCINESS_MULTIPLE: 0.3,
 

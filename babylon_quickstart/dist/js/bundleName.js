@@ -82,7 +82,7 @@ const configData = {
         {
             GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -20, 0),
             MUSIC_LOAD_DELAY: 1000,
-            SPIN: 7000,
+            SPIN: 100,
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
             BALL_SIZE: 0.6,
@@ -116,8 +116,8 @@ const configData = {
             // Power
             MIN_POWER: 1000,
             MAX_POWER: 2500,
-            POWER_ADDITIVE: 1000,
-            POWER_MULTIPLE: 50,
+            POWER_ADDITIVE: 1500,
+            POWER_MULTIPLE: 70,
             FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(8, 7000, 2.5),
             BOUNCINESS_MULTIPLE: 0.3,
             BALL_GRAVITY_DIVIDER: 400,
@@ -130,7 +130,7 @@ const configData = {
         {
             GRAVITY: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(0, -25, 0),
             MUSIC_LOAD_DELAY: 1000,
-            SPIN: 100,
+            SPIN: 7000,
             //Size
             STUMP_SIZE: { diameter: 0.32, height: 3 },
             BALL_SIZE: 0.6,
@@ -166,7 +166,7 @@ const configData = {
             MAX_POWER: 3000,
             POWER_ADDITIVE: 1500,
             POWER_MULTIPLE: 60,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 2.5),
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(8, 7000, 2.5),
             BOUNCINESS_MULTIPLE: 0.3,
             BALL_GRAVITY_DIVIDER: 400,
             // Reset timer
@@ -308432,7 +308432,7 @@ function main() {
             laneAggregate = (0,_platform__WEBPACK_IMPORTED_MODULE_4__.makePlatform)(laneLength, ballSize, curLevel);
             stumpPositions = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].STUMP_POSITIONS;
             bailsPositions = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].BAILS_POSITIONS;
-            ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.6 - 0.3, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH * 0.17);
+            ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.5 - 0.25, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH * 0.17);
             // ball.rotation.z = Math.PI / 2;
             initBallSwipe();
             remainingSecs = _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[curLevel].REMAINING_SECS;
@@ -308606,7 +308606,7 @@ function main() {
             // ball.physicsImpostor.dispose();
             sphereAggregate.dispose();
             ball.rotation = _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3.Zero();
-            ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.6 - 0.3, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH *
+            ball.position = new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(Math.random() * 0.5 - 0.25, 0.3, -_config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH *
                 _config__WEBPACK_IMPORTED_MODULE_11__.configData.Levels[0].LANE_LENGTH_MULTIPLE);
             // ball.rotation.z = Math.PI / 2;
             ball.addBehavior(pointerDragBehavior);

@@ -297,7 +297,7 @@ async function main(): Promise<void> {
     bailsPositions = configData.Levels[curLevel].BAILS_POSITIONS;
 
     ball.position = new Vector3(
-      Math.random() * 0.6 - 0.3,
+      Math.random() * 0.5 - 0.25,
       0.3,
       -configData.Levels[0].LANE_LENGTH * 0.17
     );
@@ -533,7 +533,7 @@ async function main(): Promise<void> {
     sphereAggregate.dispose();
     ball.rotation = Vector3.Zero();
     ball.position = new Vector3(
-      Math.random() * 0.6 - 0.3,
+      Math.random() * 0.5 - 0.25,
       0.3,
       -configData.Levels[0].LANE_LENGTH *
         configData.Levels[0].LANE_LENGTH_MULTIPLE
