@@ -140,7 +140,7 @@ async function main(): Promise<void> {
       bailArray[i].dispose();
     }
 
-    for (let i = 1; i <= 2; ++i) {
+    for (let i = 1; i <= 3; ++i) {
       var level = Button.CreateImageOnlyButton(
         `level ${i}`,
         `assets/difficult_${i}.png`
@@ -149,8 +149,8 @@ async function main(): Promise<void> {
       level.height = `${canvas.width / 5}px`;
       level.width = `${canvas.width / 4}px`;
       level.color = "transparent";
-      // level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
-      level.left = `${-10 + (i - 1) * 30}%`;
+      level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
+      level.left = `${7 + (i - 1) * 30}%`;
 
       levelBtnArr[i - 1] = level;
     }
@@ -163,7 +163,7 @@ async function main(): Promise<void> {
 
     ui = levelScreen(levelBtnArr);
 
-    for (let i = 1; i <= 2; ++i) {
+    for (let i = 1; i <= 3; ++i) {
       levelBtnArr[i - 1].onPointerClickObservable.add(() => {
         ui.dispose();
         [scoreText, timerText] = makeGameUI(backBtn);
@@ -176,7 +176,7 @@ async function main(): Promise<void> {
     }
   });
 
-  for (let i = 1; i <= 2; ++i) {
+  for (let i = 1; i <= 3; ++i) {
     var level = Button.CreateImageOnlyButton(
       `level ${i}`,
       `assets/difficult_${i}.png`
@@ -185,8 +185,8 @@ async function main(): Promise<void> {
     level.height = `${canvas.width / 5}px`;
     level.width = `${canvas.width / 4}px`;
     level.color = "transparent";
-    // level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
-    level.left = `${-10 + (i - 1) * 30}%`;
+    level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
+    level.left = `${7 + (i - 1) * 30}%`;
 
     levelBtnArr[i - 1] = level;
   }
@@ -205,7 +205,7 @@ async function main(): Promise<void> {
     // Create GamePlay UI.
     ui.dispose();
     ui = levelScreen(levelBtnArr);
-    for (let i = 1; i <= 2; ++i) {
+    for (let i = 1; i <= 3; ++i) {
       ui.getControlByName(`level ${i}`).onPointerClickObservable.add(() => {
         ui.dispose();
         [scoreText, timerText] = makeGameUI(backBtn);
