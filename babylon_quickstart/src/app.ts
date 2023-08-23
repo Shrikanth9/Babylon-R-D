@@ -103,6 +103,8 @@ async function main(): Promise<void> {
     "assets/restart_btn.png"
   );
 
+  var PopUp = new Image("popUp", "assets/game_popup.png");
+
   var backBtn = Button.CreateImageOnlyButton(
     "back_btnn",
     "assets/back_btn.png"
@@ -120,7 +122,6 @@ async function main(): Promise<void> {
         "restart",
         "assets/restart_btn.png"
       );
-      PopUp = new Image("popUp", "assets/game_popup.png");
     }
 
     backBtn.isEnabled = false;
@@ -189,7 +190,6 @@ async function main(): Promise<void> {
   }
 
   restartBtn.color = "transparent";
-  var PopUp = new Image("popUp", "assets/game_popup.png");
 
   // Play button event.
   ui.getControlByName("play").onPointerClickObservable.add(() => {
@@ -660,7 +660,6 @@ async function main(): Promise<void> {
               "restart",
               "assets/restart_btn.png"
             );
-            PopUp = new Image("popUp", "assets/game_popup.png");
 
             //clear all timeouts
             var id = window.setTimeout(function () {}, 0);
