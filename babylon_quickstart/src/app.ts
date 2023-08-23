@@ -97,13 +97,15 @@ async function main(): Promise<void> {
   //Create HomeUI.
   var ui = makeHomeUI(image1, playBtn);
 
-  //Preloading restart btn and popUp
+  //Preloading assets
   var restartBtn = Button.CreateImageOnlyButton(
     "restart",
     "assets/restart_btn.png"
   );
-
   var PopUp = new Image("popUp", "assets/game_popup.png");
+  
+  var BG = new Image("bg", "assets/black_screen.png");
+  BG.alpha = 0.5;
 
   var backBtn = Button.CreateImageOnlyButton(
     "back_btnn",
@@ -116,14 +118,7 @@ async function main(): Promise<void> {
   backBtn.top = "1%";
 
   backBtn.onPointerClickObservable.add(() => {
-    if (ui.name === "GameOver") {
-      //Preloading restart btn and popUp
-      restartBtn = Button.CreateImageOnlyButton(
-        "restart",
-        "assets/restart_btn.png"
-      );
-    }
-
+    
     backBtn.isEnabled = false;
 
     gameFlag = false;
@@ -159,7 +154,7 @@ async function main(): Promise<void> {
       window.clearTimeout(id); // will do nothing if no timeout with id is present
     }
 
-    ui = levelScreen(levelBtnArr);
+    ui = levelScreen(levelBtnArr, BG);
 
     for (let i = 1; i <= 3; ++i) {
       levelBtnArr[i - 1].onPointerClickObservable.add(() => {
@@ -201,7 +196,7 @@ async function main(): Promise<void> {
 
     // Create GamePlay UI.
     ui.dispose();
-    ui = levelScreen(levelBtnArr);
+    ui = levelScreen(levelBtnArr, BG);
     for (let i = 1; i <= 3; ++i) {
       ui.getControlByName(`level ${i}`).onPointerClickObservable.add(() => {
         ui.dispose();
@@ -652,14 +647,11 @@ async function main(): Promise<void> {
           // ui = levelScreen();
 
           // Create game over Popup.
-          ui = makeGameOverPopUp(hitcount, highHit, restartBtn, PopUp);
+
+          var restartBtnClone = restartBtn.clone();
+          ui = makeGameOverPopUp(hitcount, highHit, restartBtnClone, PopUp);
           // ui = levelScreen();
           ui.getControlByName("restart").onPointerClickObservable.add(() => {
-            //Preloading restart btn and popUp
-            restartBtn = Button.CreateImageOnlyButton(
-              "restart",
-              "assets/restart_btn.png"
-            );
 
             //clear all timeouts
             var id = window.setTimeout(function () {}, 0);
@@ -668,6 +660,9 @@ async function main(): Promise<void> {
             }
 
             ui.dispose();
+            restartBtnClone.dispose();
+            console.log(restartBtn.image, PopUp);
+            
             [scoreText, timerText] = makeGameUI(backBtn);
             // Start the gamePlay.
             initGame();

@@ -97,7 +97,7 @@ export const makeGameUI = (backBtn : Button) => {
 export const makeGameOverPopUp = (
   score: number,
   high: number,
-  restartBtn: Button,
+  restartBtn: Control,
   PopUp: Image
 ) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("GameOver");
@@ -127,15 +127,15 @@ export const makeGameOverPopUp = (
   advancedTexture.addControl(scoreText);
   advancedTexture.addControl(highScoreText);
   advancedTexture.addControl(restartBtn);
+  
+  // restartBtn.zIndex = 100;
+  restartBtn.alpha = 1;
 
   return advancedTexture;
 };
 
-export const levelScreen = (levelsArray : Button[]) => {
+export const levelScreen = (levelsArray : Button[], BG : Image) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("LevelScreen");
-
-  var BG = new Image("bg", "assets/black_screen.png");
-  BG.alpha = 0.5;
   advancedTexture.addControl(BG);
 
   for(let i=0; i<3; ++i) {
