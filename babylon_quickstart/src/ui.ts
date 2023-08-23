@@ -134,7 +134,7 @@ export const makeGameOverPopUp = (
   return advancedTexture;
 };
 
-export const levelScreen = (levelsArray : Button[], BG : Image) => {
+export const levelScreen = (levelsArray : Control[], BG : Image) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("LevelScreen");
   advancedTexture.addControl(BG);
 

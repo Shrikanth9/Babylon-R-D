@@ -92,6 +92,21 @@ async function main(): Promise<void> {
 
   var levelBtnArr: Button[] = [];
 
+  for (let i = 1; i <= 3; ++i) {
+    var level = Button.CreateImageOnlyButton(
+      `level ${i}`,
+      `assets/difficult_${i}.png`
+    );
+
+    level.height = `${canvas.width / 5}px`;
+    level.width = `${canvas.width / 4}px`;
+    level.color = "transparent";
+    level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
+    level.left = `${7 + (i - 1) * 30}%`;
+
+    levelBtnArr[i - 1] = level;
+  }
+
   playBtn.color = "transparent";
 
   //Create HomeUI.
@@ -133,56 +148,38 @@ async function main(): Promise<void> {
       bailArray[i].dispose();
     }
 
-    for (let i = 1; i <= 3; ++i) {
-      var level = Button.CreateImageOnlyButton(
-        `level ${i}`,
-        `assets/difficult_${i}.png`
-      );
-
-      level.height = `${canvas.width / 5}px`;
-      level.width = `${canvas.width / 4}px`;
-      level.color = "transparent";
-      level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
-      level.left = `${7 + (i - 1) * 30}%`;
-
-      levelBtnArr[i - 1] = level;
-    }
-
     //clear all timeouts
     var id = window.setTimeout(function () {}, 0);
     while (id--) {
       window.clearTimeout(id); // will do nothing if no timeout with id is present
     }
 
-    ui = levelScreen(levelBtnArr, BG);
+    var levelBtnClone : Control[] = [];
 
     for (let i = 1; i <= 3; ++i) {
-      levelBtnArr[i - 1].onPointerClickObservable.add(() => {
+        levelBtnClone[i - 1] = levelBtnArr[i - 1].clone();
+    }
+
+
+    ui = levelScreen(levelBtnClone, BG);
+
+    for (let i = 1; i <= 3; ++i) {
+      levelBtnClone[i - 1].onPointerClickObservable.add(() => {
         ui.dispose();
+        
         [scoreText, timerText] = makeGameUI(backBtn);
         curLevel = i - 1;
         console.log("Config Data ", configData.Levels[curLevel]);
 
         // Start the gamePlay.
         initGame();
+
+        for(let i=0; i<3; ++i) {
+          levelBtnClone[i].dispose();
+        }
       });
     }
   });
-
-  for (let i = 1; i <= 3; ++i) {
-    var level = Button.CreateImageOnlyButton(
-      `level ${i}`,
-      `assets/difficult_${i}.png`
-    );
-
-    level.height = `${canvas.width / 5}px`;
-    level.width = `${canvas.width / 4}px`;
-    level.color = "transparent";
-    level.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
-    level.left = `${7 + (i - 1) * 30}%`;
-
-    levelBtnArr[i - 1] = level;
-  }
 
   restartBtn.color = "transparent";
 
@@ -196,10 +193,19 @@ async function main(): Promise<void> {
 
     // Create GamePlay UI.
     ui.dispose();
-    ui = levelScreen(levelBtnArr, BG);
+    var levelBtnClone : Control[] = [];
+
+    for (let i = 1; i <= 3; ++i) {
+        levelBtnClone[i - 1] = levelBtnArr[i - 1].clone();
+    }
+
+    ui = levelScreen(levelBtnClone, BG);
     for (let i = 1; i <= 3; ++i) {
       ui.getControlByName(`level ${i}`).onPointerClickObservable.add(() => {
         ui.dispose();
+
+     
+
         [scoreText, timerText] = makeGameUI(backBtn);
         curLevel = i - 1;
 
@@ -207,6 +213,10 @@ async function main(): Promise<void> {
 
         // Start the gamePlay.
         initGame();
+
+        for(let i=0; i<3; ++i) {
+          levelBtnClone[i].dispose();
+      }
       });
     }
   });

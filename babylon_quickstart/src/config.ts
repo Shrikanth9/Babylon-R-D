@@ -39,7 +39,7 @@ export const configData = {
       BALL_PHYSICS: { mass: 11, restitution: 1 },
       PLATFORM_PHYSICS: { mass: 0, restitution: 1, friction: 30 },
 
-      REMAINING_SECS: 1,
+      REMAINING_SECS: 30,
 
       // Thresholds
       DISTANCE_THRESHOLD: 0.2,
