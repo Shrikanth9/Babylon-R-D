@@ -308659,6 +308659,10 @@ function main() {
             console.log("Power is ", power);
             return power;
         };
+        _scene__WEBPACK_IMPORTED_MODULE_1__.scene.executeWhenReady(() => {
+            let node = document.getElementById("animate");
+            node.remove();
+        });
         // run the main render loop
         _scene__WEBPACK_IMPORTED_MODULE_1__.engine.runRenderLoop(() => {
             _scene__WEBPACK_IMPORTED_MODULE_1__.scene.render();

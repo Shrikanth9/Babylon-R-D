@@ -609,6 +609,12 @@ async function main(): Promise<void> {
     return power;
   };
 
+
+  scene.executeWhenReady(() => {
+    let node = document.getElementById("animate");
+    node.remove();
+  })
+
   // run the main render loop
   engine.runRenderLoop(() => {
     scene.render();
