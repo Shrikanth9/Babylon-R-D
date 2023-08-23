@@ -216,7 +216,10 @@ async function main(): Promise<void> {
     }
   });
 
-  var ball: Mesh;
+  // Preload ball asset
+  var ball = makeSphere(0.6);
+  ball.isVisible = false;
+  
   var stump: Mesh;
   var bail: Mesh;
   var stumpArray: Mesh[] = [];
@@ -285,7 +288,7 @@ async function main(): Promise<void> {
   };
 
   const initGame = async () => {
-    ball = makeSphere(ballSize);
+    ball.isVisible = true;
 
     // Create Pitch
     laneAggregate = makePlatform(laneLength, ballSize, curLevel);
