@@ -110,7 +110,7 @@ export const configData = {
       MAX_POWER: 4000,
       POWER_ADDITIVE: 3000,
       POWER_MULTIPLE: 100,
-      FORCE_DIRECTION_MULTIPLES: new Vector3(7, 7000, 1.5),
+      FORCE_DIRECTION_MULTIPLES: new Vector3(5, 7000, 1.5),
 
       BOUNCINESS_MULTIPLE: 0.1,
 
@@ -170,7 +170,7 @@ export const configData = {
       MAX_POWER: 4000,
       POWER_ADDITIVE: 3000,
       POWER_MULTIPLE: 100,
-      FORCE_DIRECTION_MULTIPLES: new Vector3(3.5, 7000, 1.5),
+      FORCE_DIRECTION_MULTIPLES: new Vector3(7, 7000, 1.5),
 
       BOUNCINESS_MULTIPLE: 0.1,
 

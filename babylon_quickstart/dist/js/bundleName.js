@@ -166,7 +166,7 @@ const configData = {
             MAX_POWER: 4000,
             POWER_ADDITIVE: 3000,
             POWER_MULTIPLE: 100,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(7, 7000, 1.5),
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(5, 7000, 1.5),
             BOUNCINESS_MULTIPLE: 0.1,
             BALL_GRAVITY_DIVIDER: 600,
             // Reset timer
@@ -214,7 +214,7 @@ const configData = {
             MAX_POWER: 4000,
             POWER_ADDITIVE: 3000,
             POWER_MULTIPLE: 100,
-            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(3.5, 7000, 1.5),
+            FORCE_DIRECTION_MULTIPLES: new _babylonjs_core__WEBPACK_IMPORTED_MODULE_0__.Vector3(7, 7000, 1.5),
             BOUNCINESS_MULTIPLE: 0.1,
             BALL_GRAVITY_DIVIDER: 700,
             // Reset timer
