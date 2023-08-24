@@ -224,6 +224,9 @@ async function main(): Promise<void> {
 
   var bailsPositions: Vector3[] = [];
 
+  ball = makeSphere(0.6);
+  ball.isVisible = false;
+
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
       var stumpClone = stump.clone("cylinderClone" + i);
@@ -280,13 +283,16 @@ async function main(): Promise<void> {
   };
 
   const initGame = async () => {
+
+    if(ball.isDisposed()) 
+       ball = makeSphere(ballSize);
+    else 
+      ball.isVisible = true;
     
     // Fetch or add highscore.
     localStorage[`${curLevel}`]
       ? (highHit = localStorage[`${curLevel}`])
       : (localStorage[`${curLevel}`] = highHit);
-
-    ball = makeSphere(ballSize);
 
     // Create Pitch
     laneAggregate = makePlatform(laneLength, ballSize, curLevel);
