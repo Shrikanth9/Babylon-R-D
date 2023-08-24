@@ -227,6 +227,9 @@ async function main(): Promise<void> {
   ball = makeSphere(0.6);
   ball.isVisible = false;
 
+  stump = makeStump();
+  stump.isVisible = false;
+
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
       var stumpClone = stump.clone("cylinderClone" + i);
@@ -283,12 +286,9 @@ async function main(): Promise<void> {
   };
 
   const initGame = async () => {
+    if (ball.isDisposed()) ball = makeSphere(ballSize);
+    else ball.isVisible = true;
 
-    if(ball.isDisposed()) 
-       ball = makeSphere(ballSize);
-    else 
-      ball.isVisible = true;
-    
     // Fetch or add highscore.
     localStorage[`${curLevel}`]
       ? (highHit = localStorage[`${curLevel}`])
@@ -310,7 +310,13 @@ async function main(): Promise<void> {
 
     initBallSwipe();
     remainingSecs = configData.Levels[curLevel].REMAINING_SECS;
-    stump = makeStump();
+
+    if (stump.isDisposed()) {
+      stump = makeStump();
+    } else {
+      stump.isVisible = true;
+    }
+  
     bail = makeBails();
     rackStumps();
     stump.dispose();
