@@ -5,7 +5,6 @@ const CopyPlugin = require("copy-webpack-plugin");
 const appDirectory = fs.realpathSync(process.cwd());
 
 module.exports = {
-  devtool: 'source-map',
   entry: path.resolve(appDirectory, "src/app.ts"), //path to the main .ts file
   output: {
     filename: "js/bundleName.js", //name for the js file that is created/compiled in memory
