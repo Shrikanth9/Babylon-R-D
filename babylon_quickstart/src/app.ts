@@ -220,6 +220,9 @@ async function main(): Promise<void> {
   stump = makeStump();
   stump.isVisible = false;
 
+  bail = makeBails();
+  bail.isVisible = false;
+
   // Create Pitch
   laneAggregate = makePlatform(laneLength, ballSize, curLevel);
 
@@ -291,7 +294,13 @@ async function main(): Promise<void> {
       stump.isVisible = true;
     }
 
-    bail = makeBails();
+    if(bail.isDisposed()) {
+      bail = makeBails();
+    }
+    else {
+      bail.isVisible = true;
+    }
+
     rackStumps();
     stump.dispose();
     rackBails();
