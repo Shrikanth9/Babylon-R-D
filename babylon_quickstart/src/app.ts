@@ -51,16 +51,10 @@ async function main(): Promise<void> {
 
   var gameFlag = false;
 
-
   const laneLength = configData.Levels[0].LANE_LENGTH;
   const ballSize = configData.Levels[0].BALL_SIZE;
 
   var highHit = 0;
-
-  // Fetch or add highscore.
-  localStorage.highHit
-    ? (highHit = localStorage.highHit)
-    : (localStorage.highHit = highHit);
 
   // Create a ground.
   var ground1: Mesh = makeGround();
@@ -118,7 +112,7 @@ async function main(): Promise<void> {
     "assets/restart_btn.png"
   );
   var PopUp = new Image("popUp", "assets/game_popup.png");
-  
+
   var BG = new Image("bg", "assets/black_screen.png");
   BG.alpha = 0.5;
 
@@ -133,7 +127,6 @@ async function main(): Promise<void> {
   backBtn.top = "1%";
 
   backBtn.onPointerClickObservable.add(() => {
-    
     backBtn.isEnabled = false;
 
     gameFlag = false;
@@ -154,19 +147,18 @@ async function main(): Promise<void> {
       window.clearTimeout(id); // will do nothing if no timeout with id is present
     }
 
-    var levelBtnClone : Control[] = [];
+    var levelBtnClone: Control[] = [];
 
     for (let i = 1; i <= 3; ++i) {
-        levelBtnClone[i - 1] = levelBtnArr[i - 1].clone();
+      levelBtnClone[i - 1] = levelBtnArr[i - 1].clone();
     }
-
 
     ui = levelScreen(levelBtnClone, BG);
 
     for (let i = 1; i <= 3; ++i) {
       levelBtnClone[i - 1].onPointerClickObservable.add(() => {
         ui.dispose();
-        
+
         [scoreText, timerText] = makeGameUI(backBtn);
         curLevel = i - 1;
         console.log("Config Data ", configData.Levels[curLevel]);
@@ -174,7 +166,7 @@ async function main(): Promise<void> {
         // Start the gamePlay.
         initGame();
 
-        for(let i=0; i<3; ++i) {
+        for (let i = 0; i < 3; ++i) {
           levelBtnClone[i].dispose();
         }
       });
@@ -193,18 +185,16 @@ async function main(): Promise<void> {
 
     // Create GamePlay UI.
     ui.dispose();
-    var levelBtnClone : Control[] = [];
+    var levelBtnClone: Control[] = [];
 
     for (let i = 1; i <= 3; ++i) {
-        levelBtnClone[i - 1] = levelBtnArr[i - 1].clone();
+      levelBtnClone[i - 1] = levelBtnArr[i - 1].clone();
     }
 
     ui = levelScreen(levelBtnClone, BG);
     for (let i = 1; i <= 3; ++i) {
       ui.getControlByName(`level ${i}`).onPointerClickObservable.add(() => {
         ui.dispose();
-
-     
 
         [scoreText, timerText] = makeGameUI(backBtn);
         curLevel = i - 1;
@@ -214,9 +204,9 @@ async function main(): Promise<void> {
         // Start the gamePlay.
         initGame();
 
-        for(let i=0; i<3; ++i) {
+        for (let i = 0; i < 3; ++i) {
           levelBtnClone[i].dispose();
-      }
+        }
       });
     }
   });
@@ -290,6 +280,12 @@ async function main(): Promise<void> {
   };
 
   const initGame = async () => {
+    
+    // Fetch or add highscore.
+    localStorage[`${curLevel}`]
+      ? (highHit = localStorage[`${curLevel}`])
+      : (localStorage[`${curLevel}`] = highHit);
+
     ball = makeSphere(ballSize);
 
     // Create Pitch
@@ -614,11 +610,10 @@ async function main(): Promise<void> {
     return power;
   };
 
-
   scene.executeWhenReady(() => {
     let node = document.getElementById("animate");
     node.remove();
-  })
+  });
 
   // run the main render loop
   engine.runRenderLoop(() => {
@@ -651,7 +646,7 @@ async function main(): Promise<void> {
 
           if (hitcount > highHit) {
             highHit = hitcount;
-            localStorage.highHit = highHit;
+            localStorage[`${curLevel}`] = highHit;
           }
 
           // ui = levelScreen();
@@ -662,7 +657,6 @@ async function main(): Promise<void> {
           ui = makeGameOverPopUp(hitcount, highHit, restartBtnClone, PopUp);
           // ui = levelScreen();
           ui.getControlByName("restart").onPointerClickObservable.add(() => {
-
             //clear all timeouts
             var id = window.setTimeout(function () {}, 0);
             while (id--) {
@@ -672,7 +666,7 @@ async function main(): Promise<void> {
             ui.dispose();
             restartBtnClone.dispose();
             console.log(restartBtn.image, PopUp);
-            
+
             [scoreText, timerText] = makeGameUI(backBtn);
             // Start the gamePlay.
             initGame();
