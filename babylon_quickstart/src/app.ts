@@ -230,6 +230,9 @@ async function main(): Promise<void> {
   stump = makeStump();
   stump.isVisible = false;
 
+    // Create Pitch
+    laneAggregate = makePlatform(laneLength, ballSize, curLevel);
+
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
       var stumpClone = stump.clone("cylinderClone" + i);
@@ -294,11 +297,11 @@ async function main(): Promise<void> {
       ? (highHit = localStorage[`${curLevel}`])
       : (localStorage[`${curLevel}`] = highHit);
 
-    // Create Pitch
-    laneAggregate = makePlatform(laneLength, ballSize, curLevel);
-
     stumpPositions = configData.Levels[curLevel].STUMP_POSITIONS;
     bailsPositions = configData.Levels[curLevel].BAILS_POSITIONS;
+
+     // Create Pitch
+     laneAggregate = makePlatform(laneLength, ballSize, curLevel);
 
     ball.position = new Vector3(
       Math.random() * 0.5 - 0.25,
