@@ -1,5 +1,10 @@
-import { Vector3, MeshBuilder, StandardMaterial, Texture} from "@babylonjs/core";
-import {scene} from "./scene"
+import {
+  Vector3,
+  MeshBuilder,
+  StandardMaterial,
+  Texture,
+} from "@babylonjs/core";
+import { scene } from "./scene";
 
 export const makeBails = () => {
   var bails = MeshBuilder.CreateCylinder(
@@ -11,13 +16,6 @@ export const makeBails = () => {
   bails.scaling.y = 1.5;
 
   bails.rotation.z = Math.PI / 2;
-
-  // bails.physicsImpostor = new PhysicsImpostor(
-  //   bails,
-  //   PhysicsImpostor.CylinderImpostor,
-  //   { mass: 0, restitution: 0.02, friction: 0.5 },
-  //   scene
-  // );
 
   var bailMat = new StandardMaterial("cylinderMat", scene);
   bailMat.diffuseTexture = new Texture("assets/stump_texture.jpg", scene);

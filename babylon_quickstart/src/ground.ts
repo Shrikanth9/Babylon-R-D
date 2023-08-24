@@ -1,12 +1,5 @@
 // import { PhysicsAggregate, PhysicsShapeType, Vector3 } from "@babylonjs/core";
-import {
-  Color3,
-  MeshBuilder,
-  PhysicsAggregate,
-  PhysicsShapeType,
-  StandardMaterial,
-  Texture,
-} from "@babylonjs/core";
+import { MeshBuilder, StandardMaterial, Texture } from "@babylonjs/core";
 import { scene } from "./scene";
 
 export const makeGround = () => {
@@ -25,14 +18,6 @@ export const makeGround = () => {
   groundTexture.uScale = 100;
   groundTexture.vScale = 100;
   ground.material = groundMat;
-
-  // Set physics
-  // ground.physicsImpostor = new PhysicsImpostor(
-  //   ground,
-  //   PhysicsImpostor.PlaneImpostor,
-  //   { mass: 0, restitution: 0.2, friction: 0.5 },
-  //   scene
-  // );
 
   return ground;
 };

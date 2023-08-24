@@ -6,17 +6,16 @@ import {
   TextBlock,
   Control,
 } from "@babylonjs/gui";
-import {canvas} from "./scene"
+import { canvas } from "./scene";
 var advancedTexture: AdvancedDynamicTexture;
 
+// Create HomeScreen UI.
 export const makeHomeUI = (image1: Image, playBtn: Button) => {
   var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("UI");
 
-  // var image = new Image("home_logo", "assets/home_logo.png")
-
   image1.height = `${canvas.width / 3}px`;
   image1.width = `${canvas.width / 3 + 250}px`;
-  image1.top = "2%"
+  image1.top = "2%";
 
   playBtn.width = `${canvas.width / 3.5}px`;
   playBtn.height = `${canvas.width / 3.5}px`;
@@ -26,50 +25,14 @@ export const makeHomeUI = (image1: Image, playBtn: Button) => {
   advancedTexture.addControl(image1);
   advancedTexture.addControl(playBtn);
 
-  // var button = Button.CreateSimpleButton("btn", "PLAY")
-  // button.background = "green";
-  // button.color = "white"
-  // button.width = "150px"
-  // button.height = "40px"
-
   console.log(advancedTexture);
-
-  // advancedTexture.addControl(button)
 
   return advancedTexture;
 };
 
-export const makeGameUI = (backBtn : Button) => {
+// Create GamePlay UI.
+export const makeGameUI = (backBtn: Button) => {
   advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("Game");
-
-  // var pointer = new Image("helper", "assets/pointer.png");
-
-  // pointer.width = "150px";
-  // pointer.height = "150px";
-
-  // pointer.animations = [];
-
-  // var animationHideText = new Animation("myAnimation", "alpha", 30, Animation.ANIMATIONTYPE_FLOAT, Animation.ANIMATIONLOOPMODE_CONSTANT);
-
-  // var keys = [];
-
-  //   keys.push({
-  //       frame: 0,
-  //       value: 1
-  //   });
-
-  //   keys.push({
-  //       frame: 30,
-  //       value: 0
-  //   });
-
-  //   animationHideText.setKeys(keys);
-
-  //   pointer.animations.push(animationHideText);
-
-  // advancedTexture.addControl(pointer);
-
-  // scene.beginAnimation(pointer, 0, 400, true)
 
   advancedTexture.addControl(backBtn);
 
@@ -94,6 +57,7 @@ export const makeGameUI = (backBtn : Button) => {
   return [scoreText, timerText];
 };
 
+// Create GameOver UI.
 export const makeGameOverPopUp = (
   score: number,
   high: number,
@@ -105,12 +69,11 @@ export const makeGameOverPopUp = (
   restartBtn.color = "transparent";
 
   PopUp.height = `${canvas.width / 0.9}px`;
-  PopUp.width = `${canvas.width / 0.9}px`
+  PopUp.width = `${canvas.width / 0.9}px`;
 
   // PopUp.autoScale = true;
 
   console.log(PopUp.scaleX, PopUp.scaleY, "popup scale");
-  
 
   var scoreText = new TextBlock("score", `SCORE : ${score}`);
   scoreText.fontSize = 30;
@@ -127,21 +90,22 @@ export const makeGameOverPopUp = (
   advancedTexture.addControl(scoreText);
   advancedTexture.addControl(highScoreText);
   advancedTexture.addControl(restartBtn);
-  
+
   // restartBtn.zIndex = 100;
   restartBtn.alpha = 1;
 
   return advancedTexture;
 };
 
-export const levelScreen = (levelsArray : Control[], BG : Image) => {
-  var advancedTexture = AdvancedDynamicTexture.CreateFullscreenUI("LevelScreen");
+// Create Intermediate level screen.
+export const levelScreen = (levelsArray: Control[], BG: Image) => {
+  var advancedTexture =
+    AdvancedDynamicTexture.CreateFullscreenUI("LevelScreen");
   advancedTexture.addControl(BG);
 
-  for(let i=0; i<3; ++i) {
+  for (let i = 0; i < 3; ++i) {
     advancedTexture.addControl(levelsArray[i]);
   }
-
 
   return advancedTexture;
 };

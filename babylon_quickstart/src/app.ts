@@ -6,26 +6,19 @@ import {
   HavokPlugin,
   PhysicsAggregate,
   PhysicsShapeType,
-  AssetsManager,
 } from "@babylonjs/core";
 import { scene, engine, applyForceToBall, camera, canvas } from "./scene";
 import { makeSphere } from "./ball";
 import { makeStump } from "./stump";
 import { makePlatform } from "./platform";
-import "@babylonjs/loaders";
 import { makeGround } from "./ground";
-import { TextBlock } from "@babylonjs/gui";
 import { makeHomeUI, makeGameUI, makeGameOverPopUp, levelScreen } from "./ui";
 import { makeBails } from "./bails";
 import HavokPhysics from "@babylonjs/havok";
-import { Button, Image, Control } from "@babylonjs/gui";
+import { Button, TextBlock, Image, Control } from "@babylonjs/gui";
 import { configData } from "./config";
 
 async function main(): Promise<void> {
-  // const ammo = await Ammo();
-  // const physics: AmmoJSPlugin = new AmmoJSPlugin(true, ammo);
-  // scene.enablePhysics(new Vector3(0, -30, 0), new AmmoJSPlugin(true, ammo));
-
   var curLevel = 0;
 
   var laneAggregate: PhysicsAggregate;
@@ -33,6 +26,7 @@ async function main(): Promise<void> {
   const distanceThreshold = configData.Levels[0].DISTANCE_THRESHOLD;
   const durationThreshold = configData.Levels[0].DURATION_THRESHOLD;
 
+  // Adding Havoc physics
   const HK = await HavokPhysics();
   const physics: HavokPlugin = new HavokPlugin(true, HK);
   scene.enablePhysics(configData.Levels[0].GRAVITY, physics);
@@ -58,15 +52,11 @@ async function main(): Promise<void> {
 
   // Create a ground.
   var ground1: Mesh = makeGround();
-
   ground1.position = configData.Levels[0].GROUND_1_POSITION;
 
   var ground2: Mesh = makeGround();
-
   ground2.position = configData.Levels[0].GROUND_2_POSITION;
-
   ground2.rotation.x = configData.Levels[0].GROUND_X_ROTATE;
-
   ground2.visibility = 0;
 
   new PhysicsAggregate(
@@ -81,6 +71,7 @@ async function main(): Promise<void> {
     configData.Levels[0].GROUND_PHYSICS
   );
 
+  //Preloading assets
   var image1 = new Image("logo", "assets/logo.png");
   var playBtn = Button.CreateImageOnlyButton("play", "assets/play.png");
 
@@ -106,7 +97,6 @@ async function main(): Promise<void> {
   //Create HomeUI.
   var ui = makeHomeUI(image1, playBtn);
 
-  //Preloading assets
   var restartBtn = Button.CreateImageOnlyButton(
     "restart",
     "assets/restart_btn.png"
@@ -126,6 +116,7 @@ async function main(): Promise<void> {
   backBtn.height = `${canvas.width / 8}px`;
   backBtn.top = "1%";
 
+  // Back button clicked event.
   backBtn.onPointerClickObservable.add(() => {
     backBtn.isEnabled = false;
 
@@ -221,7 +212,6 @@ async function main(): Promise<void> {
   var bailAggregate: PhysicsAggregate[] = [];
 
   var stumpPositions: Vector3[] = [];
-
   var bailsPositions: Vector3[] = [];
 
   ball = makeSphere(0.6);
@@ -230,22 +220,16 @@ async function main(): Promise<void> {
   stump = makeStump();
   stump.isVisible = false;
 
-    // Create Pitch
-    laneAggregate = makePlatform(laneLength, ballSize, curLevel);
+  // Create Pitch
+  laneAggregate = makePlatform(laneLength, ballSize, curLevel);
 
+  // Arrange the stumps.
   const rackStumps = () => {
     for (var i = 0; i < 3; i++) {
       var stumpClone = stump.clone("cylinderClone" + i);
       stumpClone.position.x = stumpPositions[i].x;
       stumpClone.position.z = stumpPositions[i].z;
       stumpClone.position.y = 0;
-
-      // stumpClone.physicsImpostor = new PhysicsImpostor(
-      //   stumpClone,
-      //   PhysicsImpostor.BoxImpostor,
-      //   { mass: 30, restitution: 0.0, friction: 0.5 },
-      //   scene
-      // );
       stumpAggregate[i] = new PhysicsAggregate(
         stumpClone,
         PhysicsShapeType.CYLINDER,
@@ -253,27 +237,17 @@ async function main(): Promise<void> {
         scene
       );
 
-      // stumpClone.physicsImpostor.soft = true
-
-      // stumpClone.physicsImpostor.positionIterations = 4;
-
       stumpArray[i] = stumpClone;
     }
   };
 
+  // Arrange the bails.
   const rackBails = () => {
     for (var i = 0; i < 2; i++) {
       var bailClone = bail.clone("bailClone" + i);
       bailClone.position.x = bailsPositions[i].x;
       bailClone.position.z = bailsPositions[i].z;
       bailClone.position.y = 1.5;
-
-      // bailClone.physicsImpostor = new PhysicsImpostor(
-      //   bailClone,
-      //   PhysicsImpostor.BoxImpostor,
-      //   { mass: 5, restitution: 0.02, friction: 0.5},
-      //   scene
-      // );
 
       bailAggregate[i] = new PhysicsAggregate(
         bailClone,
@@ -282,12 +256,11 @@ async function main(): Promise<void> {
         scene
       );
 
-      // bailClone.physicsImpostor.positionIterations = 4;
-
       bailArray[i] = bailClone;
     }
   };
 
+  // Start the game.
   const initGame = async () => {
     if (ball.isDisposed()) ball = makeSphere(ballSize);
     else ball.isVisible = true;
@@ -300,16 +273,14 @@ async function main(): Promise<void> {
     stumpPositions = configData.Levels[curLevel].STUMP_POSITIONS;
     bailsPositions = configData.Levels[curLevel].BAILS_POSITIONS;
 
-     // Create Pitch
-     laneAggregate = makePlatform(laneLength, ballSize, curLevel);
+    // Create Pitch
+    laneAggregate = makePlatform(laneLength, ballSize, curLevel);
 
     ball.position = new Vector3(
       Math.random() * 0.5 - 0.25,
       0.3,
       -configData.Levels[0].LANE_LENGTH * 0.17
     );
-
-    // ball.rotation.z = Math.PI / 2;
 
     initBallSwipe();
     remainingSecs = configData.Levels[curLevel].REMAINING_SECS;
@@ -319,7 +290,7 @@ async function main(): Promise<void> {
     } else {
       stump.isVisible = true;
     }
-  
+
     bail = makeBails();
     rackStumps();
     stump.dispose();
@@ -340,7 +311,7 @@ async function main(): Promise<void> {
     }
   };
 
-  // Ball swiping events.
+  // Initialize ball swiping events and collison checkings.
   const initBallSwipe = (): void => {
     console.group("Ball swipe");
     console.log("Ball init activated  ");
@@ -364,17 +335,6 @@ async function main(): Promise<void> {
       startTime = Date.now();
     });
 
-    // pointerDragBehavior.onDragObservable.add((event) => {
-    //   if (event.dragPlanePoint.x > -1 && event.dragPlanePoint.x < 1)
-    //     ball.position.x = event.dragPlanePoint.x;
-    // });
-
-    // scene.onPointerUp = function(p, pick) {
-    //   if(pick.hit) {
-    //     ball.position = pick.pickedPoint;
-    //   }
-    // }
-
     pointerDragBehavior.onDragEndObservable.add((event) => {
       SwipeEnd = event.dragPlanePoint;
 
@@ -391,7 +351,6 @@ async function main(): Promise<void> {
       console.log("Direction ", direction);
 
       if (
-        // (direction.y > 0.5 && SwipeEnd.y > 1 && Math.abs(direction.x) < 0.5) ||
         distance > distanceThreshold &&
         duration < durationThreshold &&
         SwipeEnd.z > SwipeStart.z
@@ -423,10 +382,6 @@ async function main(): Promise<void> {
         }
 
         ball.removeBehavior(pointerDragBehavior);
-        // Camera follow the ball
-
-        // camera.targetHost = ball;
-        // camera.alpha = Math.PI / 2;
         sphereAggregate.body.setCollisionCallbackEnabled(true);
         var laneObserver = laneAggregate.body.getCollisionObservable();
         var groundObserver = groundAggregate.body.getCollisionObservable();
@@ -498,7 +453,7 @@ async function main(): Promise<void> {
           });
         }
 
-        groundObserver.addOnce((collisionEvent) => {
+        groundObserver.addOnce(() => {
           //clear all timeouts
           var id = window.setTimeout(function () {}, 0);
           while (id--) {
@@ -516,14 +471,10 @@ async function main(): Promise<void> {
       }
 
       console.groupEnd();
-
-      // // Reset ball and stumps.
-      // setTimeout(() => {
-      //   resetBallStumps(sphereAggregate, pointerDragBehavior);
-      // }, resetTimer);
     });
   };
 
+  // Reset ball and stumps to its original state.
   const resetBallStumps = (
     sphereAggregate: PhysicsAggregate,
     pointerDragBehavior: PointerDragBehavior
@@ -531,8 +482,6 @@ async function main(): Promise<void> {
     if (!remainingSecs || !sphereAggregate) {
       return;
     }
-
-    // camera.restoreState();
 
     for (let i = 0; i < stumpArray.length; ++i) {
       stumpArray[i].dispose();
@@ -542,7 +491,6 @@ async function main(): Promise<void> {
       bailArray[i].dispose();
     }
 
-    // ball.physicsImpostor.dispose();
     sphereAggregate.dispose();
     ball.rotation = Vector3.Zero();
     ball.position = new Vector3(
@@ -551,8 +499,6 @@ async function main(): Promise<void> {
       -configData.Levels[0].LANE_LENGTH *
         configData.Levels[0].LANE_LENGTH_MULTIPLE
     );
-
-    // ball.rotation.z = Math.PI / 2;
 
     ball.addBehavior(pointerDragBehavior);
 
@@ -568,47 +514,14 @@ async function main(): Promise<void> {
 
   // Calculate power based on swiping duration.
   const calcPower = (duration: number, distance: number): number => {
-    // var power = (distance / duration) * 500;
-
     var swipeSpeed = distance / (duration + 0.0001);
 
     swipeSpeed = Math.ceil(swipeSpeed / 5) * 5;
-
-    // var power =
-    //   configData.Levels[curLevel].MAX_POWER -
-    //   duration * configData.Levels[curLevel].MAX_POWER;
     var power =
       configData.Levels[curLevel].POWER_ADDITIVE +
       swipeSpeed * configData.Levels[curLevel].POWER_MULTIPLE;
 
-    // if(distance < 1) {
-    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 5
-    // }
-
-    // if(distance < 2) {
-    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 15
-    // }
-
-    // if(distance < 3) {
-    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
-    // }
-
-    // if(power > 5000)
-    //   power = 5000;
-
     console.log("%c SwipeSpeed : ", "color : red;", swipeSpeed);
-
-    // if(distance < 1) {
-    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 5
-    // }
-
-    // if(distance < 2) {
-    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 15
-    // }
-
-    // if(distance < 3) {
-    //   power = configData.Levels[curLevel].POWER_ADDITIVE + (distance / duration) * 30
-    // }
 
     if (power < configData.Levels[curLevel].MIN_POWER)
       power = configData.Levels[curLevel].MIN_POWER;
@@ -616,15 +529,12 @@ async function main(): Promise<void> {
     if (power > configData.Levels[curLevel].MAX_POWER)
       power = configData.Levels[curLevel].MAX_POWER;
 
-    // power = 500;
-
-    // power = 500;
-
     console.log("Power is ", power);
 
     return power;
   };
 
+  // Remove loading UI when scene is completely loaded.
   scene.executeWhenReady(() => {
     let node = document.getElementById("animate");
     node.remove();
@@ -664,13 +574,10 @@ async function main(): Promise<void> {
             localStorage[`${curLevel}`] = highHit;
           }
 
-          // ui = levelScreen();
-
           // Create game over Popup.
 
           var restartBtnClone = restartBtn.clone();
           ui = makeGameOverPopUp(hitcount, highHit, restartBtnClone, PopUp);
-          // ui = levelScreen();
           ui.getControlByName("restart").onPointerClickObservable.add(() => {
             //clear all timeouts
             var id = window.setTimeout(function () {}, 0);
@@ -690,9 +597,6 @@ async function main(): Promise<void> {
       }
     }
   });
-
-  // Uncomment this To show the inspector panel
-  // Inspector.Show(scene, {});
 }
 
 main();

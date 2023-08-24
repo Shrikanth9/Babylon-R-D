@@ -87,66 +87,42 @@ export const applyForceToBall = (
   angle: Vector3,
   start: Vector3,
   end: Vector3,
-  curLevel : number,
-  ballGravity : number,
-  distance : number,
-  duration : number
+  curLevel: number,
+  ballGravity: number,
+  distance: number,
+  duration: number
 ) => {
-  // const forceDir = new Vector3(
-  //   angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x,
-  //   end.y * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y,
-  //   angle.z * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z
-  // );
-
 
   const forceDir = new Vector3(
     angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x,
     distance * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y,
     angle.z * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z
-  )
+  );
 
-  // sphere.physicsImpostor = new PhysicsImpostor(
-  //   sphere,
-  //   PhysicsImpostor.SphereImpostor,
-  //   { mass: 10, restitution: 5 },
-  //   scene
-  // );
-
-  var bounciness : number = 1 + power * configData.Levels[curLevel].BOUNCINESS_MULTIPLE / configData.Levels[curLevel].MAX_POWER
+  var bounciness: number =
+    1 +
+    (power * configData.Levels[curLevel].BOUNCINESS_MULTIPLE) /
+      configData.Levels[curLevel].MAX_POWER;
 
   console.log("Bouncines ", bounciness);
-  
 
   var sphereAggregate = new PhysicsAggregate(
     sphere,
     PhysicsShapeType.SPHERE,
-    {mass : 11, restitution : bounciness},
+    { mass: 11, restitution: bounciness },
     scene
   );
 
+  var spin =
+    end.x > start.x
+      ? -configData.Levels[curLevel].SPIN
+      : configData.Levels[curLevel].SPIN;
 
-  // sphereAggregate.body.setLinearDamping(0.5);
-  // sphereAggregate.body.setGravityFactor(4)
-
-  var spin = end.x > start.x ? -configData.Levels[curLevel].SPIN :  configData.Levels[curLevel].SPIN;
-  
-  sphereAggregate.body.setAngularVelocity(new Vector3(1000, 1000, spin))
-  sphereAggregate.body.applyForce(forceDir, sphere.getAbsolutePosition())
+  sphereAggregate.body.setAngularVelocity(new Vector3(1000, 1000, spin));
+  sphereAggregate.body.applyForce(forceDir, sphere.getAbsolutePosition());
   sphereAggregate.body.setGravityFactor(ballGravity);
 
   console.log(ballGravity);
-  
-  
-  // sphereAggregate.body.applyForce(forceDir, end.subtract(start))
-  // sphereAggregate.body.applyForce(forceDir, end.subtract(start));
-  // sphereAggregate.body.setLinearVelocity(new Vector3(angle.x * 50, end.y * 50, 150))
-  // sphereAggregate.body.setAngularDamping(15000);
-
-
-  // sphere.physicsImpostor.applyForce(
-  //   impulseDirection,
-  //   sphere.getAbsolutePosition()
-  // );
 
   return sphereAggregate;
 };

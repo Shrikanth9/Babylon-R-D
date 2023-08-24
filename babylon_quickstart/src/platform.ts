@@ -10,7 +10,11 @@ import {
 import { scene } from "./scene";
 import { configData } from "./config";
 
-export function makePlatform(laneLength: number, ballSize: number, curLevel : number): PhysicsAggregate {
+export function makePlatform(
+  laneLength: number,
+  ballSize: number,
+  curLevel: number
+): PhysicsAggregate {
   const gutterSize = ballSize * 0.5;
   const laneWidth = 5.8;
   const laneTrim = 1;
@@ -24,7 +28,7 @@ export function makePlatform(laneLength: number, ballSize: number, curLevel : nu
     },
     scene
   );
-  laneBase.position = configData.Levels[curLevel].PITCH_POSITION
+  laneBase.position = configData.Levels[curLevel].PITCH_POSITION;
   const gutterA = MeshBuilder.CreateCylinder("gutterA", {
     height: laneLength + 2,
     diameter: gutterSize,
@@ -54,13 +58,6 @@ export function makePlatform(laneLength: number, ballSize: number, curLevel : nu
   gutterA.dispose();
   gutterB.dispose();
 
-  // laneBase.physicsImpostor = new PhysicsImpostor(
-  //   laneBase,
-  //   PhysicsImpostor.PlaneImpostor,
-  //   { mass: 0, restitution: 0.2, friction: 10 },
-  //   scene
-  // );
-
   const laneAggregate = new PhysicsAggregate(
     laneBase,
     PhysicsShapeType.BOX,
@@ -68,5 +65,5 @@ export function makePlatform(laneLength: number, ballSize: number, curLevel : nu
     scene
   );
 
-  return laneAggregate
+  return laneAggregate;
 }

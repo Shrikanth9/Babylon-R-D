@@ -1,5 +1,4 @@
 import {
-  Vector3,
   MeshBuilder,
   StandardMaterial,
   Texture,
