@@ -18,8 +18,11 @@ import HavokPhysics from "@babylonjs/havok";
 import { Button, TextBlock, Image, Control } from "@babylonjs/gui";
 import { configData } from "./config";
 
+
 async function main(): Promise<void> {
   var curLevel = 0;
+
+  var stumpHitCount = 0;
 
   var laneAggregate: PhysicsAggregate;
 
@@ -436,6 +439,9 @@ async function main(): Promise<void> {
           }
 
           stumpobserver.addOnce((collisionEvent) => {
+
+            stumpHitCount++;
+            console.log(stumpHitCount);
             console.log(collisionEvent);
 
             //clear all timeouts
@@ -492,6 +498,7 @@ async function main(): Promise<void> {
       return;
     }
 
+    stumpHitCount = 0;
     for (let i = 0; i < stumpArray.length; ++i) {
       stumpArray[i].dispose();
     }
@@ -545,6 +552,7 @@ async function main(): Promise<void> {
 
   // Remove loading UI when scene is completely loaded.
   scene.executeWhenReady(() => {
+    let prg = document.getElementById("prg")
     let node = document.getElementById("animate");
     node.remove();
   });
