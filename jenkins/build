@@ -1,52 +1,20 @@
-# #!/bin/bash
-# #Please refer https://docs.google.com/document/d/1ipWb9rrulJ4rOJDJ1vee0QXP1X4L3mXJliOYrCvkUBE/edit?usp=sharing for more details
-export PROJECT_PATH="./babylon_quickstart/dist"        #Change this to relative path if your project doesn't reside in root
+#!/bin/bash -xe
 UPLOAD_TO_HTML_UPLOADER=true  #Change this to true if you want jenkins to upload the build to internal html uploader
 
-# COCOS_VERSION="$(node jenkins/get_cocos_version.js)"
 
-# ###############################################################################################################
-# ###############################################################################################################
-# #There shouldn't be anything to modify below this if you are changing somethng hope you know what you are doing
-# ###############################################################################################################
-# ###############################################################################################################
+npm install
 
+npm run build
 
+rm -rf jenkins-builds
+rm -rf web-build.zip
+mkdir -p jenkins-builds
 
-# #utility function to print coored output
-# jenkinsinfo() {
-#     echo "[Info]\033[1;33m $1 \033[0m"
-# }
+cp -r ./babylon_quickstart/dist* jenkins-builds
 
-# jenkinserror() {
-#     echo "[Error]\033[1;31m $1 \033[0m"
-# }
+zip -r web-build.zip jenkins-builds
 
-
-# if [ "$COCOS_VERSION" == "error" ]
-# then
-#     exit 1
-# fi
-
-# #Checking if specific version of cocos exist
-# if [ -e /Applications/CocosCreator/Creator/$COCOS_VERSION/CocosCreator.app/Contents/MacOS/CocosCreator ]
-# then
-#     /Applications/CocosCreator/Creator/$COCOS_VERSION/CocosCreator.app/Contents/MacOS/CocosCreator --path $PROJECT_PATH --build "platform=web-mobile;buildPath=build;"
-#     /Applications/CocosCreator/Creator/$COCOS_VERSION/CocosCreator.app/Contents/MacOS/CocosCreator --path $PROJECT_PATH --build "platform=web-desktop;buildPath=build/web-mobile;"
-
-    mkdir -p jenkins-builds
-    cp -r $PROJECT_PATH/* jenkins-builds
-
-    # zip -r web-build.zip . -i ./$PROJECT_PATH/*
-    # cp -r $PROJECT_PATH/build/web-desktop/* jenkins-builds/web-mobile
-
-    if  $UPLOAD_TO_HTML_UPLOADER 
-    then 
-       zip -r web-build.zip jenkins-builds 
-       curl --form "build=@web-build.zip" https://internal.juegostudio.net/htmlUploader/build/upload
-    fi   
-
-# else
-#     jenkinserror "Cocos creator version $COCOS_VERSION is not installed please contact admin for help"
-#     exit 1
-# fi  
+if  $UPLOAD_TO_HTML_UPLOADER 
+then 
+    curl --form "build=@web-build.zip" http://internal.juegostudio.net/htmlUploader/build/upload
+fi
