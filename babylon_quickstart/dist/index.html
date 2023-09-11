@@ -1,53 +1,55 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Crick-Bowling</title><link rel="icon" type="image/x-icon" href="assets/home_logo.png"/><script defer="defer" src="js/bundleName.js"></script></head><style>@keyframes load {
-      0% {
-        opacity: 0.08;
-        /*         font-size: 10px; */
-        /* 				font-weight: 400; */
-        filter: blur(5px);
-        letter-spacing: 3px;
-      }
-      100% {
-        /*         opacity: 1; */
-        /*         font-size: 12px; */
-        /* 				font-weight:600; */
-        /* 				filter: blur(0); */
-      }
+    0% {
+      opacity: 0.08;
+      /*         font-size: 10px; */
+      /* 				font-weight: 400; */
+      filter: blur(5px);
+      letter-spacing: 3px;
     }
 
-    #animate {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100%;
-      margin: auto;
-      /* 	width: 350px; */
-      /* 	font-size:26px; */
-      font-family: Helvetica, sans-serif, Arial;
-      /* animation: load 1.2s infinite 0s ease-in-out;
-      animation-direction: alternate; */
-      text-shadow: 0 0 1px white;
+    100% {
+      /*         opacity: 1; */
+      /*         font-size: 12px; */
+      /* 				font-weight:600; */
+      /* 				filter: blur(0); */
     }
-    body,
-    html {
-      height: 96vh;
-      background-color: rgb(24, 61, 61);
-      color: white;
-    }</style><body><div id="animate"><h2>Loading</h2><h2 id="progress">0%</h2></div></body><script>var current_progress = 0;
-    var step = 0;
-    interval = setInterval(function () {
-      current_progress += step;
-      progress =
-        Math.round((Math.atan(current_progress) / (Math.PI / 2)) * 100 * 1000) /
-        1000;
-      let prg = document.getElementById("progress");
-      if(prg)
-        prg.textContent = `${Math.round(progress)}%`
-      else 
-        progress = 100;
-      if(progress >= 100)
-         clearInterval();
-      else 
-        step = 0.1;
-      
-    }, 100);</script></html>
+  }
+
+  #animate {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    margin: auto;
+    /* 	width: 350px; */
+    /* 	font-size:26px; */
+    font-family: Helvetica, sans-serif, Arial;
+    /* animation: load 1.2s infinite 0s ease-in-out;
+      animation-direction: alternate; */
+    text-shadow: 0 0 1px white;
+  }
+
+  body,
+  html {
+    height: 96vh;
+    background-color: rgb(24, 61, 61);
+    color: white;
+  }</style><body><div id="animate"><h2>Loading</h2><h2 id="progress">0%</h2></div></body><script>var current_progress = 0;
+  var step = 0;
+  interval = setInterval(function () {
+    current_progress += step;
+    progress =
+      Math.round((Math.atan(current_progress) / (Math.PI / 2)) * 100 * 1000) /
+      1000;
+    let prg = document.getElementById("progress");
+    if (prg)
+      prg.textContent = `${Math.round(progress)}%`
+    else
+      progress = 100;
+    if (progress >= 100)
+      clearInterval();
+    else
+      step = 0.1;
+
+  }, 100);</script></html>
