@@ -93,8 +93,12 @@ export const applyForceToBall = (
   duration: number
 ) => {
 
+  let forceX = angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x
+  let sign = Math.sign(forceX);
+  let mod = sign * 500;
+
   const forceDir = new Vector3(
-    angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x,
+    forceX + mod,
     distance * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.y,
     angle.z * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.z
   );
@@ -102,7 +106,7 @@ export const applyForceToBall = (
   var bounciness: number =
     1 +
     (power * configData.Levels[curLevel].BOUNCINESS_MULTIPLE) /
-      configData.Levels[curLevel].MAX_POWER;
+    configData.Levels[curLevel].MAX_POWER;
 
   console.log("Bouncines ", bounciness);
 

@@ -136,7 +136,7 @@ async function main(): Promise<void> {
     }
 
     //clear all timeouts
-    var id = window.setTimeout(function () {}, 0);
+    var id = window.setTimeout(function () { }, 0);
     while (id--) {
       window.clearTimeout(id); // will do nothing if no timeout with id is present
     }
@@ -297,7 +297,7 @@ async function main(): Promise<void> {
       stump.isVisible = true;
     }
 
-    if(bail.isDisposed()) {
+    if (bail.isDisposed()) {
       bail = makeBails();
     }
     else {
@@ -362,11 +362,13 @@ async function main(): Promise<void> {
 
       console.log("Direction ", direction);
 
+      let isLeft = (direction.x <= 0) ? true : false;
+
       if (
         distance > distanceThreshold &&
         duration < durationThreshold &&
         SwipeEnd.z > SwipeStart.z
-      ) {
+      ) {// swipe is confirmed
         let power = calcPower(duration, distance);
 
         var angle: Vector3;
@@ -416,7 +418,7 @@ async function main(): Promise<void> {
               console.log(collisionEvent);
 
               //clear all timeouts
-              var id = window.setTimeout(function () {}, 0);
+              var id = window.setTimeout(function () { }, 0);
               while (id--) {
                 window.clearTimeout(id); // will do nothing if no timeout with id is present
               }
@@ -445,7 +447,7 @@ async function main(): Promise<void> {
             console.log(collisionEvent);
 
             //clear all timeouts
-            var id = window.setTimeout(function () {}, 0);
+            var id = window.setTimeout(function () { }, 0);
             while (id--) {
               window.clearTimeout(id); // will do nothing if no timeout with id is present
             }
@@ -470,7 +472,7 @@ async function main(): Promise<void> {
 
         groundObserver.addOnce(() => {
           //clear all timeouts
-          var id = window.setTimeout(function () {}, 0);
+          var id = window.setTimeout(function () { }, 0);
           while (id--) {
             window.clearTimeout(id); // will do nothing if no timeout with id is present
           }
@@ -513,7 +515,7 @@ async function main(): Promise<void> {
       Math.random() * 0.5 - 0.25,
       0.3,
       -configData.Levels[0].LANE_LENGTH *
-        configData.Levels[0].LANE_LENGTH_MULTIPLE
+      configData.Levels[0].LANE_LENGTH_MULTIPLE
     );
 
     ball.addBehavior(pointerDragBehavior);
@@ -597,7 +599,7 @@ async function main(): Promise<void> {
           ui = makeGameOverPopUp(hitcount, highHit, restartBtnClone, PopUp);
           ui.getControlByName("restart").onPointerClickObservable.add(() => {
             //clear all timeouts
-            var id = window.setTimeout(function () {}, 0);
+            var id = window.setTimeout(function () { }, 0);
             while (id--) {
               window.clearTimeout(id); // will do nothing if no timeout with id is present
             }
