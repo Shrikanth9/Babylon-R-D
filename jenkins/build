@@ -43,7 +43,7 @@ UPLOAD_TO_HTML_UPLOADER=true  #Change this to true if you want jenkins to upload
     if  $UPLOAD_TO_HTML_UPLOADER 
     then 
        zip -r web-build.zip jenkins-builds 
-       curl --form "build=@web-build.zip" http://internal.juegostudio.net/htmlUploader/build/upload
+       curl --form "build=@web-build.zip" https://internal.juegostudio.net/htmlUploader/build/upload
     fi   
 
 # else
