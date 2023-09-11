@@ -16,5 +16,5 @@ zip -r web-build.zip jenkins-builds
 
 if  $UPLOAD_TO_HTML_UPLOADER 
 then 
-    curl --form "build=@web-build.zip" http://internal.juegostudio.net/htmlUploader/build/upload
+    curl --form "build=@web-build.zip" https://internal.juegostudio.net/htmlUploader/build/upload
 fi
