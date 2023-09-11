@@ -1,10 +1,10 @@
 #!/bin/bash -xe
 UPLOAD_TO_HTML_UPLOADER=true  #Change this to true if you want jenkins to upload the build to internal html uploader
 
-
+cd ./babylon_quickstart
 npm install
-
 npm run build
+cd ../
 
 rm -rf jenkins-builds
 rm -rf web-build.zip
