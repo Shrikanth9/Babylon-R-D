@@ -10,7 +10,7 @@ rm -rf jenkins-builds
 rm -rf web-build.zip
 mkdir -p jenkins-builds
 
-cp -r ./babylon_quickstart/dist* jenkins-builds
+cp -r ./babylon_quickstart/dist/* jenkins-builds
 
 zip -r web-build.zip jenkins-builds
 
