@@ -57,19 +57,8 @@ async function main(): Promise<void> {
   var ground1: Mesh = makeGround();
   ground1.position = configData.Levels[0].GROUND_1_POSITION;
 
-  var ground2: Mesh = makeGround();
-  ground2.position = configData.Levels[0].GROUND_2_POSITION;
-  ground2.rotation.x = configData.Levels[0].GROUND_X_ROTATE;
-  ground2.visibility = 0;
-
-  new PhysicsAggregate(
-    ground1,
-    PhysicsShapeType.MESH,
-    configData.Levels[0].GROUND_PHYSICS
-  );
-
   var groundAggregate = new PhysicsAggregate(
-    ground2,
+    ground1,
     PhysicsShapeType.MESH,
     configData.Levels[0].GROUND_PHYSICS
   );
@@ -446,6 +435,8 @@ async function main(): Promise<void> {
             console.log(stumpHitCount);
             console.log(collisionEvent);
 
+            dampenStumpVel(stumpAggregate);//stop stump from flying off on collision 
+
             //clear all timeouts
             var id = window.setTimeout(function () { }, 0);
             while (id--) {
@@ -551,6 +542,14 @@ async function main(): Promise<void> {
 
     return power;
   };
+
+  const dampenStumpVel = (stumpAggregate: PhysicsAggregate[]) => {
+    for (let i = 0; i < 3; i++) {
+      stumpAggregate[i].body.setLinearDamping(100);
+      stumpAggregate[i].body.setAngularDamping(10);
+      stumpAggregate[i].body.setGravityFactor(50);
+    }
+  }
 
   // Remove loading UI when scene is completely loaded.
   scene.executeWhenReady(() => {

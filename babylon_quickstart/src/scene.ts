@@ -114,7 +114,7 @@ export const applyForceToBall = (
   var sphereAggregate = new PhysicsAggregate(
     sphere,
     PhysicsShapeType.SPHERE,
-    { mass: 11, restitution: bounciness },
+    configData.Levels[0].BALL_PHYSICS,
     scene
   );
 
