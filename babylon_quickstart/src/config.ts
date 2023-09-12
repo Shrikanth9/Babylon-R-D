@@ -6,6 +6,7 @@ export const configData = {
     {
       GRAVITY: new Vector3(0, -20, 0),
       MUSIC_LOAD_DELAY: 1000,
+      FORCE_X_MOD: 2000,
 
       SPIN: 0,
 
@@ -66,6 +67,7 @@ export const configData = {
     {
       GRAVITY: new Vector3(0, -15, 0),
       MUSIC_LOAD_DELAY: 1000,
+      FORCE_X_MOD: 7500,
 
       SPIN: 6000,
 
@@ -126,6 +128,7 @@ export const configData = {
     {
       GRAVITY: new Vector3(0, -25, 0),
       MUSIC_LOAD_DELAY: 1000,
+      FORCE_X_MOD: 7000,
 
       SPIN: 6000,
 

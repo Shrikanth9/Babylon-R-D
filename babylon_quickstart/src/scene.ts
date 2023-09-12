@@ -95,8 +95,7 @@ export const applyForceToBall = (
 
   let forceX = angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x
   let sign = Math.sign(forceX);
-  let mod = sign * 800;
-  console.log('mod is ', mod)
+  let mod = sign * configData.Levels[curLevel].FORCE_X_MOD;
 
   const forceDir = new Vector3(
     forceX + mod,
