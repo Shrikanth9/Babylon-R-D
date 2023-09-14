@@ -93,7 +93,7 @@ export const applyForceToBall = (
   duration: number
 ) => {
 
-  let forceX = angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x
+  let forceX = angle.x * power * configData.Levels[curLevel].FORCE_DIRECTION_MULTIPLES.x;
   let sign = Math.sign(forceX);
   let mod = sign * configData.Levels[curLevel].FORCE_X_MOD;
 
