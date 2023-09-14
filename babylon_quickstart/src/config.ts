@@ -59,8 +59,8 @@ export const configData = {
 
       // Reset timer
       RESET_TIMER_DEFAULT: 5000,
-      RESET_TIMER_ON_STUMP_COLLISION: 420,
-      RESET_TIMER_ON_GROUND_COLLISION: 700,
+      RESET_TIMER_ON_STUMP_COLLISION: 500,
+      RESET_TIMER_ON_GROUND_COLLISION: 300,
     },
 
     // Medium
@@ -120,8 +120,8 @@ export const configData = {
 
       // Reset timer
       RESET_TIMER_DEFAULT: 5000,
-      RESET_TIMER_ON_STUMP_COLLISION: 420,
-      RESET_TIMER_ON_GROUND_COLLISION: 700,
+      RESET_TIMER_ON_STUMP_COLLISION: 500,
+      RESET_TIMER_ON_GROUND_COLLISION: 300,
     },
 
     // Hard
@@ -181,8 +181,8 @@ export const configData = {
 
       // Reset timer
       RESET_TIMER_DEFAULT: 5000,
-      RESET_TIMER_ON_STUMP_COLLISION: 420,
-      RESET_TIMER_ON_GROUND_COLLISION: 700,
+      RESET_TIMER_ON_STUMP_COLLISION: 500,
+      RESET_TIMER_ON_GROUND_COLLISION: 300,
     },
   ],
 };
